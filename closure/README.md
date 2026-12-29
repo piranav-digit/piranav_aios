@@ -6300,3 +6300,34 @@ The logs were checked for secrets before committing: none found.
 
 **GitHub:** see commit. Not pushed.
 **Status:** OPEN (static PASS; browser test + live push pending)
+
+---
+
+**Requirement ID:** SEO-COLL-DESC-2026-12-29-001
+
+**Task:** LEDSone UK /collections/dc-24v-transformer. Fix the Screaming Frog "Meta Description outside <head>" issue. Cause: a pasted full HTML document in the collection description (meta `<p>` blocks, global style, duplicate guide, wrong alt text). Also explained the 141 × 429 "4xx" Screaming Frog results (rate limiting, false positives).
+
+| # | Asset | Path | Status |
+|---|---|---|---|
+| 1 | Prompt | `prompts/seo/shopify-blog-article-html-cleanup.md` (Collection descriptions + 429 sections added) | DONE |
+| 2 | Evidence | `evidence/seo/ledsone-uk-dc-24v-transformer-collection-description-2026-12-29.md` | DONE |
+| 3 | Capability | N/A: content fix | N/A |
+| 4 | Closure | this entry | DONE |
+| 5 | PROMPT_REGISTER | existing row updated | DONE |
+| 6 | Validation | `validation/piranav/ledsone-uk-dc-24v-transformer-collection-description-2026-12-29.md` (3 PASS / 6 PENDING) | DONE |
+| 7 | Source-map | N/A: Shopify admin content | N/A |
+| 8 | Docs | N/A | N/A |
+| 9 | Handover | N/A: Piranav continues | N/A |
+| 10 | Reports | N/A | N/A |
+| 11 | Duplicate-risk | N/A: existing prompt extended | N/A |
+
+**Queryability:** YES
+**Blockers:** ledsone.co.uk returns 429/403 to automated fetches, so the live check needs Piranav's view-source counts.
+**Next step:**
+1. View-source counts: `name="description"`=1, `font-family: Arial`=0, `Ultimate Guide to Choosing`=1, `rope pendant light`=0.
+2. Optional: a cleaned, merged description (no style, correct alt text, `<em>`, last link → /collections/led-drivers).
+3. Screaming Frog: Max Threads 1, 1–2 URL/s, Re-Spider the 4xx list. Then the 5xx URL and 5 × missing alt text.
+4. SEO-CAT-SIZE-2026-12-29-001 Phase B is still open.
+
+**GitHub:** see commit. Not pushed.
+**Status:** OPEN (meta block removed; live verification pending)

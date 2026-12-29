@@ -27,3 +27,17 @@
 ## Reuse notes
 - Script used first time: `evidence/seo/ledsone-uk-blog-table-lamp-html-cleanup-2026-12-29/clean_article.py` (input = saved live HTML, output = clean HTML).
 - After pasting: re-crawl the URL in Screaming Frog (List mode) and confirm the canonical / meta description issues are gone.
+
+## Extension — Collection descriptions (added 2026-12-29, SEO-COLL-DESC-2026-12-29-001)
+The same cleanup applies to **collection descriptions** (Shopify admin → Products → Collections → Description → `<>` Show HTML). They render through the theme's collection heading section, inside `<body>`.
+Extra checks for collection descriptions:
+1. Remove any `<p>`/`<meta>` block that holds `<meta name="description">` or a canonical. View-source `name="description"` must return **1** (the theme's `<head>` tag only).
+2. Remove global `<style>` rules (`body`, `h1`, `h2`, `p`, `a`, `img`); scope them under a wrapper class or delete them.
+3. If the guide is pasted twice, keep one copy and merge the unique points (view-source count of the guide H2 = 1).
+4. Every image gets an alt text that matches it. Do not copy one alt (e.g. "rope pendant light") onto every image.
+5. Convert markdown `*word*` to `<em>word</em>`.
+6. Internal links point to the relevant collection, not the homepage, and have no `target="_blank"`.
+7. **Live check fallback:** if Shopify returns 429/403 to automated fetches, ask Piranav for view-source Ctrl+F counts instead of re-fetching.
+
+## Screaming Frog note — 429 "Too Many Requests"
+A 4xx list where every row is `429 Too Many Requests` is Shopify rate limiting, not broken pages. Wait 1–2 h. Set Configuration → Speed → Max Threads 1, Limit URL/s 1–2. Select all rows in the 4xx filter → right-click → Re-Spider. Only the URLs that still return 404 are real issues.
