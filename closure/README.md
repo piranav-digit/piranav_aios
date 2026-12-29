@@ -6229,4 +6229,5 @@ The logs were checked for secrets before committing: none found.
 4. Optional: check the 70 4xx URLs live, slowly, to rule out false results from 429 rate-limiting.
 
 **GitHub:** see commit for this entry. Not pushed.
-**Status:** OPEN (output ready; live paste and verification pending)
+**Update 2026-12-29:** Piranav pasted the clean HTML. Live re-fetch confirms 1 canonical (head, self), 1 meta description, 0 in body, 0 `bis_size`. Piranav sent the SEO worker the fix summary and the prevention rule.
+**Status:** PASS for the fix. Optional follow-ups: Screaming Frog List-mode re-crawl, GSC URL Inspection, the 2nd "Meta Description: Multiple" URL.

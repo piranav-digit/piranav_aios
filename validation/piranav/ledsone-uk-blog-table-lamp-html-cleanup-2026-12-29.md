@@ -16,9 +16,9 @@
 | 9 | H2 structure unchanged | 12 → 12 | PASS |
 | 10 | All CSS selectors scoped under `.lg-guide` | script regex check: "unscoped: NONE" | PASS |
 | 11 | HTML `<div>` balance | 64 open / 64 close | PASS |
-| 12 | Pasted into Shopify and saved | Piranav | PENDING |
+| 12 | Pasted into Shopify and saved | Live re-fetch 2026-12-29: 1 canonical (head, self), 1 meta description (head), 0 in body, 0 `bis_size`, `.lg-guide` present, 1 `<main>`, 1 `<h1>` | PASS |
 | 13 | Visual check in browser (theme header, footer, title unaffected; article looks the same) | Piranav | PENDING |
 | 14 | Screaming Frog re-crawl (List mode) shows no canonical or meta-description issues for this URL | Piranav | PENDING |
 | 15 | GSC URL Inspection: Google-selected canonical = self | Piranav | PENDING |
 
-**Total:** 11 PASS / 0 FAIL / 4 PENDING (need Piranav)
+**Total:** 12 PASS / 0 FAIL / 3 PENDING (visual check, Screaming Frog re-crawl, GSC inspection)
