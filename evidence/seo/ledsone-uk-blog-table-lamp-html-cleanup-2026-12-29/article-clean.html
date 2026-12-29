@@ -1,0 +1,413 @@
+<div class="lg-guide">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap");
+.lg-guide{
+  --ink:#14182b;--ink-2:#1d2340;--glow:#ffb23e;--glow-deep:#c97a00;--paper:#f6f7fb;--card:#ffffff;
+  --text:#1c2033;--muted:#5b617a;--line:#dfe2ee;--tint:#fff3dc;--link:#a85f00;--on-hero:#f4f5fb;
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"Figtree","Segoe UI",system-ui,-apple-system,sans-serif;
+  background:var(--paper);color:var(--text);font-family:var(--font-body);font-size:18px;line-height:1.7;
+}
+.lg-guide *{box-sizing:border-box}
+.lg-guide img{max-width:100%;display:block}
+.lg-guide a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+.lg-guide a:hover{text-decoration-thickness:2px}
+.lg-guide :focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:4px}
+.lg-guide .wrap{padding-left:16px;padding-right:16px}
+.lg-guide .inner{max-width:1080px;margin:0 auto}
+.lg-guide .bar{background:var(--ink);color:var(--on-hero);font-size:14px}
+.lg-guide .bar .inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:12px}
+.lg-guide .bar a{color:var(--on-hero);text-decoration:none}
+.lg-guide .bar a:hover{color:var(--glow)}
+.lg-guide .crumbs{opacity:.85}
+.lg-guide .hero{background:radial-gradient(60% 90% at 82% 40%,rgba(255,178,62,.34),rgba(255,178,62,0) 70%),var(--ink);color:var(--on-hero);padding-block:clamp(36px,6vw,76px)}
+.lg-guide .hero .inner{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,64px);align-items:center}
+.lg-guide .eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--glow);margin:0 0 14px}
+.lg-guide .dek{font-size:clamp(17px,2vw,20px);color:#cdd1e6;margin:0 0 22px;max-width:34em}
+.lg-guide .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#aab0cc}
+.lg-guide .hero-img{aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle,rgba(255,178,62,.35),rgba(255,178,62,.05) 70%);display:grid;place-items:center;overflow:hidden;max-width:380px;justify-self:center;width:100%}
+.lg-guide .hero-img img{width:74%;height:74%;object-fit:contain;border-radius:12px}
+.lg-guide .layout{display:grid;grid-template-columns:230px minmax(0,720px);gap:clamp(24px,4vw,56px);justify-content:center;padding-block:48px 24px}
+.lg-guide .toc{position:sticky;top:20px;align-self:start;font-size:15px}
+.lg-guide .toc h2{font-family:var(--font-display);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.lg-guide .toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.lg-guide .toc li a{display:block;padding:6px 14px;color:var(--text);text-decoration:none;line-height:1.35}
+.lg-guide .toc li a:hover{color:var(--link);background:var(--tint)}
+.lg-guide article{min-width:0}
+.lg-guide article h2{font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.12;letter-spacing:-.015em;margin:56px 0 14px;text-wrap:balance;scroll-margin-top:20px}
+.lg-guide article h2:first-of-type{margin-top:0}
+.lg-guide article h3{font-family:var(--font-display);font-weight:700;font-size:21px;margin:30px 0 6px}
+.lg-guide article p{margin:0 0 18px}
+.lg-guide .answer{background:var(--tint);border:1px solid var(--glow);border-radius:14px;padding:20px 22px;margin:0 0 28px}
+.lg-guide .answer b.t{display:block;font-family:var(--font-display);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--glow-deep);margin-bottom:6px}
+.lg-guide .answer p{margin:0}
+.lg-guide ul.tips{padding-left:1.2em;margin:0 0 20px}
+.lg-guide ul.tips li{margin-bottom:10px}
+.lg-guide .tipgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 24px}
+.lg-guide .tip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.lg-guide .tip strong{display:block;font-family:var(--font-display);font-size:17px;margin-bottom:4px}
+.lg-guide .tip span{font-size:16px;color:var(--muted);line-height:1.55;display:block}
+.lg-guide .tbl{overflow-x:auto;margin:0 0 24px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.lg-guide table{border-collapse:collapse;width:100%;min-width:520px;font-size:16px}
+.lg-guide th,.lg-guide td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.lg-guide th{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lg-guide tr:last-child td{border-bottom:0}
+.lg-guide .shelf{margin:28px 0 34px}
+.lg-guide .shelf-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lg-guide .shelf-head b{font-family:var(--font-display);font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lg-guide .shelf-head a{font-size:15px;font-weight:600}
+.lg-guide .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.lg-guide .pc{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .18s,box-shadow .18s}
+.lg-guide .pc:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(20,24,43,.16)}
+.lg-guide .pc .im{aspect-ratio:1/1;background:#fff;display:grid;place-items:center;position:relative}
+.lg-guide .pc .im img{width:100%;height:100%;object-fit:contain}
+.lg-guide .pc .im .tag{position:absolute;top:10px;left:10px;background:var(--ink);color:var(--glow);font-size:12px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:99px}
+.lg-guide .pc .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.lg-guide .pc h3{font-family:var(--font-display);font-size:16px;line-height:1.3;margin:0;font-weight:700}
+.lg-guide .pc h3 a{color:var(--text);text-decoration:none}
+.lg-guide .pc h3 a:hover{color:var(--link)}
+.lg-guide .pc .sp{font-size:14px;color:var(--muted);line-height:1.45;margin:0}
+.lg-guide .pc .pr{margin-top:auto;padding-top:8px;font-size:15px;color:var(--muted)}
+.lg-guide .pc .pr b{font-family:var(--font-display);font-size:21px;color:var(--text)}
+.lg-guide .btn{display:inline-block;text-align:center;background:var(--glow);color:#1a1300;font-weight:700;font-size:15px;text-decoration:none;border-radius:10px;padding:10px 14px;margin-top:6px;border:0;min-height:0;letter-spacing:normal;text-transform:none}
+.lg-guide .btn:hover{background:#ffc266}
+.lg-guide .cta{background:var(--ink);color:var(--on-hero);border-radius:18px;padding:28px clamp(20px,4vw,40px);margin:48px 0 0;background-image:radial-gradient(70% 120% at 100% 0,rgba(255,178,62,.3),rgba(255,178,62,0) 65%)}
+.lg-guide .cta h2{margin:0 0 8px!important;color:#fff;font-size:28px!important}
+.lg-guide .cta p{color:#cdd1e6;margin:0 0 16px}
+.lg-guide .cta .btn{margin-right:8px}
+.lg-guide .cta a.ghost{color:#fff;font-weight:600}
+.lg-guide .related{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:0 0 8px;padding:0;list-style:none}
+.lg-guide .related a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--text);font-weight:600;font-size:15px}
+.lg-guide .related a:hover{border-color:var(--glow);color:var(--link)}
+.lg-guide details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:0 18px}
+.lg-guide summary{cursor:pointer;font-family:var(--font-display);font-weight:700;font-size:18px;padding:15px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.lg-guide summary::-webkit-details-marker{display:none}
+.lg-guide summary::after{content:"+";color:var(--glow-deep);font-size:22px;line-height:1}
+.lg-guide details[open] summary::after{content:"2"}
+.lg-guide details p{margin:0 0 16px;font-size:17px}
+.lg-guide .lg-foot{padding-block:36px 48px;margin:0;font-size:14px;color:var(--muted);text-align:center}
+@media (max-width:900px){
+.lg-guide .hero .inner{grid-template-columns:1fr}
+.lg-guide .hero-img{max-width:260px;order:-1}
+.lg-guide .layout{grid-template-columns:minmax(0,1fr)}
+.lg-guide .toc{position:static}
+.lg-guide .toc ol{display:flex;flex-wrap:wrap;gap:6px;border:0}
+.lg-guide .toc li a{border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:var(--card)}
+}
+@media (max-width:560px){.lg-guide .tipgrid{grid-template-columns:1fr}.lg-guide{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.lg-guide .pc{transition:none}.lg-guide .pc:hover{transform:none}}
+</style>
+<div class="bar wrap">
+<div class="inner">
+<span class="crumbs"><a href="https://ledsone.co.uk">Home</a> / <a href="https://ledsone.co.uk/blogs/new">Blog</a> / Table lamps</span> <a href="https://ledsone.co.uk/collections/table-lamps">Shop all table lamps →</a>
+</div>
+</div>
+<div class="hero wrap">
+<div class="inner">
+<div>
+<p class="eyebrow">LEDSone buying guide</p>
+<p class="dek">What a table lamp is, how to size and style one, which bulb it takes, whether you can dim it, and our favourite lamps for the living room, bedside and desk.</p>
+<div class="meta">
+<span>Updated 3 November 2026</span><span>9 min read</span><span>By the LEDSone lighting team</span>
+</div>
+</div>
+<div class="hero-img"><img src="https://ledsone.co.uk/cdn/shop/files/5023_conv.webp?v=1781074935" alt="Colourful mosaic glass table lamp with wooden base glowing on a table" width="520" height="520"></div>
+</div>
+</div><div class="wrap">
+<div class="inner layout">
+<nav class="toc" aria-label="In this guide">
+<h2>In this guide</h2>
+<ol>
+<li><a href="#what-is">What is a table lamp?</a></li>
+<li><a href="#how-to-choose">How to choose one</a></li>
+<li><a href="#living-room">Best for a living room</a></li>
+<li><a href="#uk-picks">Best table lamps in the UK</a></li>
+<li><a href="#bedside">Bedside and reading</a></li>
+<li><a href="#e27">What is an E27 bulb?</a></li>
+<li><a href="#dimming">Can you dim an E27 bulb?</a></li>
+<li><a href="#checklist">Buying checklist</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ol>
+</nav>
+<article>
+<h2 id="what-is">What is a table lamp?</h2>
+<div class="answer">
+<b class="t">The short answer</b>
+<p>A table lamp is a freestanding light with a base, a bulb holder and, usually, a shade. It sits on a table, shelf, sideboard or bedside cabinet and plugs into a normal UK socket. There is no wiring or installation, so you can move it whenever you change the room around.</p>
+</div>
+<p>People use plenty of other names for the same thing. Depending on where it sits you may hear <strong>bedside lamp</strong>, <strong>desk lamp</strong>, <strong>accent lamp</strong> or <strong>side lamp</strong>. If you have ever asked what to call those lamps you put on a table, the answer is simply table lamps. The difference between them is mostly size, height and the way the light is directed.</p>
+<p>A good table lamp does three jobs at once. It gives you light at the height where you actually sit, read or work. It adds a warm pool of light that makes a room feel finished. And it is a piece of decor in its own right, which is why a lamp's base, shade and finish matter as much as its bulb. You can browse the full range in our <a href="https://ledsone.co.uk/collections/table-lamps">table lamps collection</a>.</p>
+<h2 id="how-to-choose">How to choose the right table lamp</h2>
+<div class="answer">
+<b class="t">The short answer</b>
+<p>Decide what the lamp is for, measure the surface it will sit on, then match the height and shade to how you sit or lie nearby. Finish by checking the bulb fitting, the switch and the plug.</p>
+</div>
+<p>If you are wondering how to decide which table lamp to buy, work through these seven points in order. Most mistakes come from skipping the first two.</p>
+<div class="tipgrid">
+<div class="tip">
+<strong>1. Purpose first</strong><span>Reading, working and relaxing need different light. A task lamp wants a brighter, more directed beam. A living room lamp is there to soften the room.</span>
+</div>
+<div class="tip">
+<strong>2. Measure the surface</strong><span>The base should sit comfortably on the table without hanging over the edge. Leave room for a phone, a glass or a book.</span>
+</div>
+<div class="tip">
+<strong>3. Mind the height</strong><span>A common rule of thumb is that the bottom of the shade sits near eye level when you are seated, so you see the glow and not the bare bulb.</span>
+</div>
+<div class="tip">
+<strong>4. Pick the shade</strong><span>Fabric shades diffuse light softly. Open metal cages and glass show more of the bulb and throw patterned light around the room.</span>
+</div>
+<div class="tip">
+<strong>5. Match the style</strong><span>Warm brass and mosaic glass suit traditional or eclectic rooms. Black metal and pipe finishes suit industrial spaces. Ceramic and fabric suit minimalist ones.</span>
+</div>
+<div class="tip">
+<strong>6. Check the switch</strong><span>An inline switch on the cable is easy to reach from a sofa or bed. A switch on the lamp body suits a desk.</span>
+</div>
+<div class="tip">
+<strong>7. Check the bulb</strong><span>Look at the socket type, maximum wattage and whether a bulb is supplied. More on this in the E27 section below.</span>
+</div>
+</div>
+<p>One more tip that is easy to forget: buy the lamp for the bulb you plan to use. A warm white LED around 2700K gives the cosy light most people want in a lounge or bedroom. A cooler white suits a study.</p>
+<p>If you like a lamp's base but want to change its look, our <a href="https://ledsone.co.uk/collections/lampshades">lampshades</a> and <a href="https://ledsone.co.uk/collections/easy-fit-shades">easy fit shades</a> are an inexpensive way to refresh it. For wider style ideas, see our <a href="https://ledsone.co.uk/collections/lighting-trends-2026">lighting trends 2026</a> edit.</p>
+<h2 id="living-room">Best table lamps for a living room</h2>
+<div class="answer">
+<b class="t">The short answer</b>
+<p>For a lounge, choose a lamp with a soft, decorative glow: mosaic glass for colour, antique brass for warmth or a ceramic and fabric lamp for a calm, minimalist look. Place one at each end of a sofa or on a sideboard, rather than relying on a single ceiling light.</p>
+</div>
+<p>Living rooms are where layering pays off. A ceiling light does the hard work, but table lamps give the room depth and let you set the mood in the evening. If you are looking for lounge lamp suggestions, these four are the ones we would start with.</p>
+<div class="shelf">
+<div class="shelf-head">
+<b>Living room picks</b><a href="https://ledsone.co.uk/collections/table-lamps">See all table lamps →</a>
+</div>
+<div class="cards">
+<div class="pc">
+<a class="im" href="https://ledsone.co.uk/products/colorful-mosaic-lamp-for-uk" aria-label="Colourful Mosaic Glass Table Lamp"><span class="tag">Statement piece</span><img loading="lazy" src="https://ledsone.co.uk/cdn/shop/files/5023_conv.webp?v=1781074935" alt="Colourful mosaic glass table lamp with wooden base" width="400" height="400"></a>
+<div class="bd">
+<h3><a href="https://ledsone.co.uk/products/colorful-mosaic-lamp-for-uk">Colourful Mosaic Glass Table Lamp, E27, Wooden Base</a></h3>
+<p class="sp">Shade 14.5cm high, 19cm wide. On/off switch. Bulb optional.</p>
+<div class="pr">From <b>£31.19</b>
+</div>
+<a class="btn" href="https://ledsone.co.uk/products/colorful-mosaic-lamp-for-uk">View lamp</a>
+</div>
+</div>
+<div class="pc">
+<a class="im" href="https://ledsone.co.uk/products/antique-bedroom-lamps" aria-label="Handcrafted Globe Mosaic Table Lamp"><span class="tag">Handcrafted</span><img loading="lazy" src="https://ledsone.co.uk/cdn/shop/files/table_lamp_for_bedroom.jpg?v=1739178510" alt="Handcrafted globe mosaic glass table lamp" width="400" height="400"></a>
+<div class="bd">
+<h3><a href="https://ledsone.co.uk/products/antique-bedroom-lamps">Handcrafted Globe Mosaic Table Lamp, E27, Multi-coloured Glass</a></h3>
+<p class="sp">Compact 18cm shade. Built-in on/off switch. Up to 60W.</p>
+<div class="pr">From <b>£28.89</b>
+</div>
+<a class="btn" href="https://ledsone.co.uk/products/antique-bedroom-lamps">View lamp</a>
+</div>
+</div>
+<div class="pc">
+<a class="im" href="https://ledsone.co.uk/products/antique-brass-table-lamp" aria-label="Antique Brass Table Lamp with Black Cage"><span class="tag">Warm brass</span><img loading="lazy" src="https://ledsone.co.uk/cdn/shop/products/Lighting_Table_Lamp.jpg?v=1726216757" alt="Antique brass table lamp with black cage design" width="400" height="400"></a>
+<div class="bd">
+<h3><a href="https://ledsone.co.uk/products/antique-brass-table-lamp">Antique Brass Table Lamp, Black Cage Design</a></h3>
+<p class="sp">E27 socket, up to 60W. Inline on/off switch on the cord.</p>
+<div class="pr">From <b>£34.99</b>
+</div>
+<a class="btn" href="https://ledsone.co.uk/products/antique-brass-table-lamp">View lamp</a>
+</div>
+</div>
+<div class="pc">
+<a class="im" href="https://ledsone.co.uk/products/creative-plugin-fabric-shade-ceramic-table-lamp-light" aria-label="Modern Minimalist Table Lamp"><span class="tag">Minimalist</span><img loading="lazy" src="https://ledsone.co.uk/cdn/shop/files/download_24__conv_459479c0-7dd5-4fcb-94fe-451713717330.webp?v=1788775060" alt="Modern minimalist table lamp with fabric shade and ceramic base" width="400" height="400"></a>
+<div class="bd">
+<h3><a href="https://ledsone.co.uk/products/creative-plugin-fabric-shade-ceramic-table-lamp-light">Modern Minimalist Table Lamp, Fabric Shade, Ceramic Base</a></h3>
+<p class="sp">E27, up to 60W. Easy-reach on/off switch. 3-year warranty.</p>
+<div class="pr">From <b>£19.46</b>
+</div>
+<a class="btn" href="https://ledsone.co.uk/products/creative-plugin-fabric-shade-ceramic-table-lamp-light">View lamp</a>
+</div>
+</div>
+</div>
+</div>
+<p>Mosaic glass lamps throw a patterned, multi-coloured glow, so one is usually enough in a room. They suit a shelf or sideboard where the light can spill onto a wall. The antique brass cage lamp is the easier choice for traditional rooms. The ceramic and fabric lamp is the quiet option if your room is already busy.</p>
+<p>If you prefer your lighting to feel vintage rather than modern, have a look through our <a href="https://ledsone.co.uk/collections/vintage-lighting">vintage lighting</a> and <a href="https://ledsone.co.uk/collections/modern-lighting">modern lighting</a> collections to keep the style consistent across the room.</p>
+<h2 id="uk-picks">The best table lamps in the UK: industrial and vintage styles</h2>
+<div class="answer">
+<b class="t">The short answer</b>
+<p>The best table lamp for a UK home is one that fits your space, uses a bulb you can easily buy and plugs straight into a 3-pin socket. Industrial pipe and wire cage lamps are the most popular style in our range because they work in lounges, studies and hallways alike.</p>
+</div>
+<p>When people search for the top-rated table lamps in Britain, they are usually comparing style first and practicality second. Both matter. Every lamp below plugs into a standard UK socket and takes a common E27 LED bulb, so you are never stuck sourcing a special part. Prices start well under £20, which makes a pair affordable.</p>
+<div class="shelf">
+<div class="shelf-head">
+<b>Industrial and vintage favourites</b><a href="https://ledsone.co.uk/collections/table-lamps">See all table lamps →</a>
+</div>
+<div class="cards">
+<div class="pc">
+<a class="im" href="https://ledsone.co.uk/products/industrial-iron-water-pipe-style-table-lamps-e27" aria-label="Industrial Steampunk Water Pipe Table Lamp"><span class="tag">From £17.49</span><img loading="lazy" src="https://ledsone.co.uk/cdn/shop/products/Table-Pipe-Lighting-18_545380dd-02ad-4250-92ad-f0f262858cde.jpg?v=1706854484" alt="Industrial steampunk water pipe table lamp" width="400" height="400"></a>
+<div class="bd">
+<h3><a href="https://ledsone.co.uk/products/industrial-iron-water-pipe-style-table-lamps-e27">Industrial Steampunk Water Pipe Table Lamp, E27</a></h3>
+<p class="sp">40cm tall. Four finishes: black, rustic red, brushed copper, brushed silver.</p>
+<div class="pr">From <b>£17.49</b>
+</div>
+<a class="btn" href="https://ledsone.co.uk/products/industrial-iron-water-pipe-style-table-lamps-e27">View lamp</a>
+</div>
+</div>
+<div class="pc">
+<a class="im" href="https://ledsone.co.uk/products/wooden-stand-metal-bulb-guard-wire-cage-plugin-on-off-switch-table-lamp" aria-label="Industrial Metal Wire Cage Table Lamp"><span class="tag">6 colours</span><img loading="lazy" src="https://ledsone.co.uk/cdn/shop/files/9.44.jpg?v=1707213687" alt="Industrial metal wire cage table lamp on a wooden stand" width="400" height="400"></a>
+<div class="bd">
+<h3><a href="https://ledsone.co.uk/products/wooden-stand-metal-bulb-guard-wire-cage-plugin-on-off-switch-table-lamp">Industrial Metal Wire Cage Table Lamp, E27</a></h3>
+<p class="sp">85cm lamp height. Inline on/off switch. Choose with or without a bulb.</p>
+<div class="pr">From <b>£22.89</b>
+</div>
+<a class="btn" href="https://ledsone.co.uk/products/wooden-stand-metal-bulb-guard-wire-cage-plugin-on-off-switch-table-lamp">View lamp</a>
+</div>
+</div>
+<div class="pc">
+<a class="im" href="https://ledsone.co.uk/products/vintage-black-table-lamp-bs-plug-with-on-off-e27-desk-light-4563" aria-label="Vintage Black Table Lamp"><span class="tag">Compact</span><img loading="lazy" src="https://ledsone.co.uk/cdn/shop/files/Vintage_Black_Table_Lamp_E27_OnOff_Switch_2.png?v=1777542380" alt="Vintage black table lamp with wood stand" width="400" height="400"></a>
+<div class="bd">
+<h3><a href="https://ledsone.co.uk/products/vintage-black-table-lamp-bs-plug-with-on-off-e27-desk-light-4563">Vintage Black Table Lamp, E27, On/Off Switch</a></h3>
+<p class="sp">27cm tall with a wood stand. UK plug cable included.</p>
+<div class="pr">From <b>£17.89</b>
+</div>
+<a class="btn" href="https://ledsone.co.uk/products/vintage-black-table-lamp-bs-plug-with-on-off-e27-desk-light-4563">View lamp</a>
+</div>
+</div>
+<div class="pc">
+<a class="im" href="https://ledsone.co.uk/products/black-raven-shape-rasin-bird-table-lamps-desk-lamp" aria-label="Crow Table Lamp"><span class="tag">Free E27 bulb</span><img loading="lazy" src="https://ledsone.co.uk/cdn/shop/files/4780_conv.webp?v=1781074825" alt="Black resin crow table lamp" width="400" height="400"></a>
+<div class="bd">
+<h3><a href="https://ledsone.co.uk/products/black-raven-shape-rasin-bird-table-lamps-desk-lamp">Crow Table Lamp with Free E27 Bulb</a></h3>
+<p class="sp">Black resin bird, 18cm high, 30cm long. Works on a desk or mounted on a wall.</p>
+<div class="pr">From <b>£24.89</b>
+</div>
+<a class="btn" href="https://ledsone.co.uk/products/black-raven-shape-rasin-bird-table-lamps-desk-lamp">View lamp</a>
+</div>
+</div>
+</div>
+</div>
+<p>The steampunk water pipe lamps are our best-known style. The exposed metal pipe work looks right on a shelf, a home office desk or a hallway console, and the compact 40cm height means it never crowds a surface. The wire cage lamps are taller and give a more open, airy look, because the cage lets light escape in every direction.</p>
+<p>Want to see more? Our <a href="https://ledsone.co.uk/collections/plugin-lighting">plugin lighting</a> range covers other lights that need no wiring, and our <a href="https://ledsone.co.uk/collections/wall-light">wall lights</a> and <a href="https://ledsone.co.uk/collections/pendant-lights">pendant lights</a> make good partners for a table lamp in the same room.</p>
+<h2 id="bedside">Bedside and reading lamps</h2>
+<p>A bedside lamp has slightly different priorities. It should be easy to switch off from bed, low enough not to dazzle you when you lie down, and gentle enough to wind down by. A fabric shade is the safest choice because it softens the light. Our wooden base and reading lamps are both designed for this job.</p>
+<div class="shelf">
+<div class="shelf-head">
+<b>Bedside picks</b><a href="https://ledsone.co.uk/collections/table-lamps">See all table lamps →</a>
+</div>
+<div class="cards">
+<div class="pc">
+<a class="im" href="https://ledsone.co.uk/products/antique-brass-table-lamp-wooden-base-lamp-light" aria-label="Wooden Base Bedside Table Lamp"><span class="tag">85cm tall</span><img loading="lazy" src="https://ledsone.co.uk/cdn/shop/files/3.34.jpg?v=1707275631" alt="Wooden base bedside table lamp with fabric shade" width="400" height="400"></a>
+<div class="bd">
+<h3><a href="https://ledsone.co.uk/products/antique-brass-table-lamp-wooden-base-lamp-light">Wooden Base Bedside Table Lamp, E27, On/Off Switch</a></h3>
+<p class="sp">Shade height 24cm. Inline on/off switch. Bulb optional.</p>
+<div class="pr">From <b>£22.17</b>
+</div>
+<a class="btn" href="https://ledsone.co.uk/products/antique-brass-table-lamp-wooden-base-lamp-light">View lamp</a>
+</div>
+</div>
+<div class="pc">
+<a class="im" href="https://ledsone.co.uk/products/bedside-reading-lamps-desk-lamp-buy" aria-label="Bedside Reading Table Lamp"><span class="tag">Reading</span><img loading="lazy" src="https://ledsone.co.uk/cdn/shop/files/App7_4_11zon.webp?v=1702553648" alt="Bedside reading table lamp with fabric shade" width="400" height="400"></a>
+<div class="bd">
+<h3><a href="https://ledsone.co.uk/products/bedside-reading-lamps-desk-lamp-buy">Bedside Reading Table Lamp, E27, Fabric Shade</a></h3>
+<p class="sp">Up to 60W. Easy-reach on/off switch. 3-year warranty.</p>
+<div class="pr">From <b>£19.99</b>
+</div>
+<a class="btn" href="https://ledsone.co.uk/products/bedside-reading-lamps-desk-lamp-buy">View lamp</a>
+</div>
+</div>
+</div>
+</div>
+<h2 id="e27">What is an E27 bulb?</h2>
+<div class="answer">
+<b class="t">The short answer</b>
+<p>E27 is the Edison screw fitting with a 27mm diameter. The “E” stands for Edison and 27 is the width of the screw thread in millimetres. An E27 lamp base is the socket that this bulb screws into.</p>
+</div>
+<p>If you have asked what an E27 lamp base means, that is it: a round screw socket, wider than the small E14 candle fitting and different from the bayonet fitting you will find on many older British lights. Most of the table lamps on this page use an E27 socket, which is why they work with such a wide range of LED bulbs.</p>
+<div class="tbl">
+<table>
+<thead>
+<tr>
+<th>Fitting</th>
+<th>Type</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://ledsone.co.uk/collections/e27-base-bulb">E27</a></td>
+<td>Large screw (27mm)</td>
+<td>Table lamps, floor lamps, pendants</td>
+</tr>
+<tr>
+<td><a href="https://ledsone.co.uk/collections/e14-base-bulb">E14</a></td>
+<td>Small screw (14mm)</td>
+<td>Candle bulbs, chandeliers, small lamps</td>
+</tr>
+<tr>
+<td><a href="https://ledsone.co.uk/collections/b22-base-bulb">B22</a></td>
+<td>Bayonet (push and twist)</td>
+<td>Traditional British fittings</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Always check the fitting before you buy a bulb. The lamps above are rated for a maximum of 60W, so choose an LED bulb well below that. An 8 to 10W LED gives roughly the light of an old 60W filament bulb while using a fraction of the power, which is why our <a href="https://ledsone.co.uk/collections/energy-saving-led-light-bulbs">energy-saving LED bulbs</a> are the sensible default. Browse the full <a href="https://ledsone.co.uk/collections/e27-base-bulb">E27 bulb collection</a> or all <a href="https://ledsone.co.uk/collections/led-bulbs">LED bulbs</a>. For a deeper explanation, read our <a href="https://ledsone.co.uk/blogs/new/e27-bulb-guide">complete E27 bulb guide</a>.</p>
+<p>A practical note on what is in the box: many of our lamps are sold with or without a bulb. Check the option you have selected before checkout. The crow lamp is the exception, as it comes with a free E27 bulb. If you want to upgrade the socket or build your own lamp, our <a href="https://ledsone.co.uk/collections/metal-holders">lamp holders</a> are worth a look.</p>
+<h2 id="dimming">Can you dim an E27 bulb?</h2>
+<div class="answer">
+<b class="t">The short answer</b>
+<p>Yes, but only if the bulb is labelled dimmable and the dimmer is designed for LEDs. The E27 fitting itself has nothing to do with dimming. It only describes the screw base.</p>
+</div>
+<p>People often ask whether E27 bulbs work with dimmer switches, or whether E27 lamps are compatible with dimmers. The fitting makes no difference. What matters is the bulb and the dimmer together:</p>
+<ul class="tips">
+<li>
+<strong>The bulb must be dimmable.</strong> A standard non-dimmable LED on a dimmer will flicker, buzz or fail early. Look for the word “dimmable” on the box.</li>
+<li>
+<strong>The dimmer must suit LEDs.</strong> Dimmers made for old filament bulbs can struggle with the low wattage of an LED. Use one rated for LED loads.</li>
+<li>
+<strong>The lamp must allow it.</strong> The table lamps in our range use a simple on/off switch, and some listings say plainly that the lamp itself is not dimmable. To dim one, fit a dimmable bulb and use a plug-in or inline dimmer designed for LEDs.</li>
+</ul>
+<p>Shop our <a href="https://ledsone.co.uk/collections/dimmable-led-bulbs">dimmable LED bulbs</a> if you want adjustable light, or our <a href="https://ledsone.co.uk/collections/non-dimmable-led-bulbs">non-dimmable LED bulbs</a> if a simple on/off lamp is all you need. Not sure which one suits you? Our guide to <a href="https://ledsone.co.uk/blogs/new/dimmable-vs-non-dimmable-led-bulbs-which-one-do-you-actually-need">dimmable vs non-dimmable LED bulbs</a> explains the difference in plain English.</p>
+<h2 id="checklist">Table lamp buying checklist</h2>
+<p>Before you order, run through this list. It takes a minute and prevents most returns.</p>
+<ul class="tips">
+<li>Measure the table or shelf and compare it with the lamp's base and height.</li>
+<li>Decide whether you need a task light or a soft accent glow.</li>
+<li>Confirm the socket is E27 and the maximum wattage is 60W or higher than your bulb.</li>
+<li>Check whether a bulb is included, and choose a warm white LED around 2700K for living spaces.</li>
+<li>Choose a dimmable bulb and an LED dimmer if you want adjustable light.</li>
+<li>Check the switch position and cable length reach your socket from where the lamp will sit.</li>
+<li>Buy in pairs for bedsides and either end of a sofa, and keep the finishes consistent.</li>
+</ul>
+<h2 id="faq">Frequently asked questions</h2>
+<details>
+<summary>What is a table lamp?</summary>
+<p>A table lamp is a freestanding, plug-in light with a base, a bulb holder and usually a shade, designed to sit on a table, shelf, sideboard or bedside cabinet.</p>
+</details>
+<details>
+<summary>What does an E27 bulb refer to?</summary>
+<p>It refers to a screw-in bulb with a 27mm Edison thread. It is the most common large screw fitting for table lamps, floor lamps and pendants.</p>
+</details>
+<details>
+<summary>Do E27 bulbs work with dimmer switches?</summary>
+<p>They do when the bulb is labelled dimmable and the dimmer is rated for LEDs. A non-dimmable bulb will not dim properly, whatever its fitting.</p>
+</details>
+<details>
+<summary>What are the top table lamps for a living room?</summary>
+<p>Mosaic glass lamps for a colourful accent, antique brass cage lamps for warmth, and ceramic and fabric lamps for a minimalist look. Place them near seating at about eye level.</p>
+</details>
+<details>
+<summary>What is the best way to pick out a table lamp?</summary>
+<p>Start with what it is for, then check the size of the surface, the height of the shade against your seated eye level, the bulb fitting and the switch position.</p>
+</details>
+<details>
+<summary>Are LEDSone table lamps suitable for UK homes?</summary>
+<p>Yes. They plug into a standard UK socket and take common E27 LED bulbs. Check each listing for the plug type, bulb option and any warranty details.</p>
+</details>
+<section class="cta">
+<h2>Find your table lamp</h2>
+<p>Browse the full range of plug-in table lamps, then pair yours with the right E27 LED bulb.</p>
+<a class="btn" href="https://ledsone.co.uk/collections/table-lamps">Shop table lamps</a> <a class="ghost" href="https://ledsone.co.uk/collections/e27-base-bulb">Shop E27 bulbs →</a></section>
+<h2 style="font-size: 22px; margin-top: 48px;">Keep exploring</h2>
+<ul class="related">
+<li><a href="https://ledsone.co.uk/collections/lampshades">Lampshades</a></li>
+<li><a href="https://ledsone.co.uk/collections/vintage-lighting">Vintage lighting</a></li>
+<li><a href="https://ledsone.co.uk/collections/modern-lighting">Modern lighting</a></li>
+<li><a href="https://ledsone.co.uk/collections/dimmable-led-bulbs">Dimmable LED bulbs</a></li>
+<li><a href="https://ledsone.co.uk/blogs/new/e27-bulb-guide">E27 bulb guide</a></li>
+<li><a href="https://ledsone.co.uk/blogs/new">More from the blog</a></li>
+</ul>
+</article>
+</div>
+</div><p class="lg-foot wrap">LEDSone UK · Prices and availability as listed on ledsone.co.uk on 3 November 2026.</p>
+</div>

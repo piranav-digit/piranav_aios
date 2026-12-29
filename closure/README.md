@@ -6201,3 +6201,32 @@ The logs were checked for secrets before committing: none found.
 3. Browser test on a plafonniers product and an abat-jour product.
 
 **Status:** OPEN
+
+---
+
+## Session: 2026-12-29 — Screaming Frog walkthrough + LEDSone UK blog (table lamp) HTML cleanup
+
+**Requirement ID:** SEO-BLOG-HTML-2026-12-29-001
+
+**Task:** Explained how Screaming Frog works, ran a demo mini-crawl of ledsone.de, and reviewed Piranav's Screaming Frog (free) Issues tab for ledsone.co.uk. Traced "Canonical outside head", "Non-indexable canonical" and "Multiple meta description" to a full HTML page pasted into the blog article body (its canonical points to a 404). Produced a cleaned, CSS-scoped article body ready to paste.
+
+| # | Asset | Path | Status |
+|---|---|---|---|
+| 1 | Prompt | `prompts/seo/shopify-blog-article-html-cleanup.md` (saved before the cleanup) | DONE |
+| 2 | Evidence | `evidence/seo/ledsone-uk-blog-table-lamp-html-cleanup-2026-12-29.md` + folder (before HTML, script, scoped CSS, clean output) | DONE |
+| 3 | Capability | N/A: content fix; the reusable pattern lives in the prompt and script | N/A |
+| 4 | Closure | this entry | DONE |
+| 5 | PROMPT_REGISTER | `shopify-blog-article-html-cleanup` row added | DONE |
+| 6 | Validation | `validation/piranav/ledsone-uk-blog-table-lamp-html-cleanup-2026-12-29.md` (11 PASS / 4 PENDING) | DONE |
+| 7–11 | Source-map / Docs / Handover / Reports / Duplicate-risk | N/A: no new data source; the ledsone.de demo crawl was scratchpad-only, not a report; Piranav continues; no duplicate | N/A |
+
+**Queryability:** YES
+**Blockers:** None for Claude. The Shopify paste is Piranav's action (no Shopify write was made).
+**Next step:**
+1. Piranav pastes `article-clean.html` into the article's `<>` HTML view and saves.
+2. Re-crawl the URL in Screaming Frog List mode and check GSC URL Inspection.
+3. Apply the same cleanup to the 2nd URL listed under "Meta Description: Multiple".
+4. Optional: check the 70 4xx URLs live, slowly, to rule out false results from 429 rate-limiting.
+
+**GitHub:** see commit for this entry. Not pushed.
+**Status:** OPEN (output ready; live paste and verification pending)
