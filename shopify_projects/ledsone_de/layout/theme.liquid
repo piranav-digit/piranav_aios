@@ -130,6 +130,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       }
     </script>
     {%- render 'head-assets' -%}
+    {%- comment -%} piranav 2026-12-29: energy label card CSS loaded globally — product-item renders energy-label-card in predictive search, recommendations, wishlist, recently viewed {%- endcomment -%}
+    {{ 'energy-label-card.css' | asset_url | stylesheet_tag }}
     {%- comment -%}
       swiper is needed on homepage (carousels below fold) and product/collection pages.
       easydlg is a dialog library needed globally. Both are deferred so they don't block render.

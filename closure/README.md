@@ -6266,3 +6266,37 @@ The logs were checked for secrets before committing: none found.
 
 **GitHub:** see commit. Not pushed.
 **Status:** REF: PASS. CAT-SIZE: OPEN (Phase A PASS live, 4.73 MB; Phase B pending to get under 2 MB).
+
+---
+
+## Session: 2026-12-29 (cont.) — LEDSone DE: energy label broken in header search popup
+
+**Requirement ID:** LEDSONE-DE-2026-12-29-001
+
+**Task:** Understand the DE theme (Umino) energy label code. Then fix the broken badge in the header predictive-search popup: a black pill and an unstyled Produktdatenblatt link. Root cause: `search-predictive-grid.liquid` renders `product-item` → `energy-label-card` but never loaded `energy-label-card.css`. The 2026-11-02 fix covered only `main-search.liquid`. Fix (Option B, approved): load the CSS globally in `layout/theme.liquid` after `head-assets`.
+
+| # | Asset | Path | Status |
+|---|---|---|---|
+| 1 | Prompt | `prompts/shopify/ledsone-de-search-energy-label-css-fix.md` (Phase 2 section added before the edit) | DONE |
+| 2 | Evidence | `evidence/shopify/ledsone_de/energy-label-global-css-fix-2026-12-29.md` | DONE |
+| 3 | Capability | N/A: theme CSS fix | N/A |
+| 4 | Closure | this entry | DONE |
+| 5 | PROMPT_REGISTER | existing row updated (Phase 2) | DONE |
+| 6 | Validation | `validation/piranav/ledsone-de-energy-label-global-css-2026-12-29.md` | DONE |
+| 7 | Source-map | N/A: no new source | N/A |
+| 8 | Docs | N/A | N/A |
+| 9 | Handover | N/A: Piranav continues | N/A |
+| 10 | Reports | N/A | N/A |
+| 11 | Duplicate-risk | N/A: existing prompt extended, no parallel copy | N/A |
+
+**Theme file (local only, not pushed):** `shopify_projects/ledsone_de/layout/theme.liquid`
+**Queryability:** YES
+**Blockers:** Not pushed. The local theme.liquid was not re-pulled from live before the edit.
+**Next step:**
+1. Pull live `layout/theme.liquid` and diff it against the local copy.
+2. Push to a duplicate DE theme and browser-test the header search popup, /search, collection, cart, recommendations and wishlist.
+3. Push to live.
+4. Open question: should the badge use `custom.energy_class` instead of the hard-coded red "G"?
+
+**GitHub:** see commit. Not pushed.
+**Status:** OPEN (static PASS; browser test + live push pending)
