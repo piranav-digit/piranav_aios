@@ -6331,3 +6331,29 @@ The logs were checked for secrets before committing: none found.
 
 **GitHub:** see commit. Not pushed.
 **Status:** OPEN (meta block removed; live verification pending)
+
+---
+
+**Requirement ID:** SHOP-EMAIL-ASSEMBLY-PDF-2026-12-29-001
+
+**Task:** Read Piranav's report "Shopify Order Confirmation: Assembly Instructions PDF Integration" (LEDSone UK) and record it in AIOS. The docx was moved from Downloads to `docs/`.
+
+| # | Asset | Path | Status |
+|---|---|---|---|
+| 1 | Prompt | `prompts/shopify/shopify-order-confirmation-assembly-pdf-email.md` | DONE |
+| 2 | Evidence | `evidence/shopify/ledsone-uk-order-confirmation-assembly-pdf-email-2026-12-29.md` | DONE |
+| 3 | Capability | N/A: notification template feature, documented in docs | N/A |
+| 4 | Closure | this entry | DONE |
+| 5 | PROMPT_REGISTER | new row | DONE |
+| 6 | Validation | `validation/piranav/ledsone-uk-order-confirmation-assembly-pdf-email-2026-12-29.md` (6 PASS / 4 PENDING) | DONE |
+| 7 | Source-map | Reference Documents row added | DONE |
+| 8 | Docs | `docs/shopify/ledsone-uk-order-confirmation-assembly-instructions-email-2026-12-29.docx` (moved from Downloads) + `.md` text companion | DONE |
+| 9 | Handover | N/A: Piranav continues | N/A |
+| 10 | Reports | N/A: the report is kept in docs/shopify (same precedent as the vintagelite guide) | N/A |
+| 11 | Duplicate-risk | N/A: no prior assembly-email asset found (searched) | N/A |
+
+**Queryability:** YES
+**Blockers:** None. Live test cases are not covered by the report.
+**Next step:** Test: correct PDF opens; no-PDF order; mixed order; mobile/Outlook. Fill the metafield on the other products that have instructions. Optional: the Shipping confirmation email.
+**GitHub:** see commit. Not pushed.
+**Status:** PASS (implemented + documented; 4 live test cases pending)

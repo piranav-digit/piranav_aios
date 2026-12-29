@@ -103,6 +103,7 @@ The source map is the single place to look up "where does this file live?"
 |---|---|---|---|---|
 | PostgreSQL on Contabo Ubuntu — Setup Guide | `C:\Users\PC\Downloads\PostgreSQL on Contabo Ubuntu — Setup Guide.pdf` | PDF | NO — Downloads folder | Standalone install guide: apt install, DB/user setup, pg_dump restore, Nginx, troubleshooting. Source HTML at `docs/infrastructure/postgresql-on-contabo-ubuntu-guide.html` |
 | PostgreSQL on Contabo — Source HTML | `piranav_aios/docs/infrastructure/postgresql-on-contabo-ubuntu-guide.html` | HTML | YES | Print-to-PDF source for the guide above |
+| LEDSone UK Order Confirmation — Assembly Instructions PDF report | `piranav_aios/docs/shopify/ledsone-uk-order-confirmation-assembly-instructions-email-2026-12-29.docx` (+ `.md` text companion) | DOCX + MD | YES | Metafield `custom.assembly_instructions_pdf_link` (Product, URL) + Liquid block in Shopify Admin → Notifications → Order confirmation. Live template lives in Shopify admin only, not in any theme folder |
 
 ---
 
