@@ -6231,3 +6231,38 @@ The logs were checked for secrets before committing: none found.
 **GitHub:** see commit for this entry. Not pushed.
 **Update 2026-12-29:** Piranav pasted the clean HTML. Live re-fetch confirms 1 canonical (head, self), 1 meta description, 0 in body, 0 `bis_size`. Piranav sent the SEO worker the fix summary and the prevention rule.
 **Status:** PASS for the fix. Optional follow-ups: Screaming Frog List-mode re-crawl, GSC URL Inspection, the 2nd "Meta Description: Multiple" URL.
+
+---
+
+## Session: 2026-12-29 (cont.) — LEDSone UK: `?ref=wholesale_trendy` removal + `/pages/all-product-cat` size trim (Phase A)
+
+**Requirement IDs:** SEO-REF-PARAM-2026-12-29-001, SEO-CAT-SIZE-2026-12-29-001
+
+**Task:**
+1. Screaming Frog "Non-Indexable Canonical" was traced to homepage `wholesale-trendy-discovery` links carrying `?ref=wholesale_trendy`. The target was probably flagged because of 429 rate-limiting. Piranav removed the param in the live theme.
+2. Screaming Frog "HTML Document Over 2MB" on `/pages/all-product-cat` (template `page.cat_universal.liquid`, 9.45 MB, 4,110 cards). Claude trimmed the card loop (catalogue-only `data-collection`, no product tags in `data-title`, whitespace trimming). Piranav applied it manually in the live theme. Result: 4.73 MB live, and internal staff tags no longer public.
+
+| # | Asset | Path | Status |
+|---|---|---|---|
+| 1 | Prompt | `prompts/seo/shopify-remove-internal-link-tracking-param.md`, `prompts/seo/shopify-catalogue-page-html-size-trim.md` (both saved before the edits) | DONE |
+| 2 | Evidence | `evidence/seo/ledsone-uk-all-product-cat-size-trim-2026-12-29.md` + folder (before/after template, loop block) | DONE |
+| 3 | Capability | N/A: theme fixes; reusable patterns are in the prompts | N/A |
+| 4 | Closure | this entry | DONE |
+| 5 | PROMPT_REGISTER | 2 rows added | DONE |
+| 6 | Validation | `validation/piranav/ledsone-uk-all-product-cat-size-trim-2026-12-29.md` | DONE |
+| 7 | Source-map | N/A: no new source | N/A |
+| 8 | Docs | N/A | N/A |
+| 9 | Handover | N/A: Piranav continues | N/A |
+| 10 | Reports | N/A | N/A |
+| 11 | Duplicate-risk | N/A | N/A |
+
+**Theme files (local, matched to live):** `shopify_projects/ledsone-uk-theme/templates/page.cat_universal.liquid`, `shopify_projects/ledsone-uk-theme/sections/wholesale-trendy-discovery.liquid`
+**Queryability:** YES
+**Blockers:** The Shopify CLI has no access to `ledsone.myshopify.com` with the current login, so Piranav applies edits manually.
+**Next step:**
+1. Piranav browser-tests the catalogue page (search, filters, category links, Clear All).
+2. Phase B: batch loading on a duplicate theme to get under 2 MB.
+3. Re-crawl in Screaming Frog at Max Threads 1 and 2 URI/s with `.*\?.*` excluded before acting on the 4xx list.
+
+**GitHub:** see commit. Not pushed.
+**Status:** REF: PASS. CAT-SIZE: OPEN (Phase A PASS live, 4.73 MB; Phase B pending to get under 2 MB).

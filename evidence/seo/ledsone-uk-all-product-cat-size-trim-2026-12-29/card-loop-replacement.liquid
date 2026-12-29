@@ -1,0 +1,103 @@
+        {%- for product in collections[handle].products -%}
+          {%- comment -%} Only the catalogue categories the filter uses (keeps HTML small) {%- endcomment -%}
+          {%- assign prod_cats = '' -%}
+          {%- for c in product.collections -%}
+            {%- if catalogue_handles contains c.handle -%}
+              {%- assign prod_cats = prod_cats | append: c.handle | append: ' ' -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+          {%- if product.variants.size > 1 -%}
+            {%- for variant in product.variants -%}
+              {%- assign var_id_str = variant.id | append: ',' -%}
+              {%- if seen_variants contains var_id_str -%}{%- continue -%}{%- endif -%}
+              {%- assign seen_variants = seen_variants | append: var_id_str -%}
+              {%- assign compare = variant.compare_at_price -%}
+              {%- assign price = variant.price -%}
+              {%- if variant.image -%}
+                {%- assign img_src = variant.image | image_url: width: 600 -%}
+              {%- else -%}
+                {%- assign img_src = product.images.first | image_url: width: 600 -%}
+              {%- endif -%}
+              {%- assign qty = variant.inventory_quantity -%}
+              {%- if qty <= 0 -%}
+                {%- assign stock_label = 'Out of stock' -%}
+                {%- assign stock_class = 'pl-card__stock--out' -%}
+              {%- elsif qty <= 5 -%}
+                {%- assign stock_label = 'Only ' | append: qty | append: ' left' -%}
+                {%- assign stock_class = 'pl-card__stock--low' -%}
+              {%- else -%}
+                {%- assign stock_label = 'In stock' -%}
+                {%- assign stock_class = 'pl-card__stock--in' -%}
+              {%- endif -%}
+
+              {%- assign var_color = '' -%}
+              {%- assign var_size = '' -%}
+              {%- assign var_bulb = '' -%}
+              {%- assign var_watt = '' -%}
+              {%- assign var_volt = '' -%}
+              {%- assign var_type = '' -%}
+              {%- for option in product.options -%}
+                {%- assign opt_name = option | downcase -%}
+                {%- assign val = variant.options[forloop.index0] -%}
+                {%- if opt_name contains 'color' or opt_name contains 'colour' -%}
+                  {%- assign var_color = val -%}
+                {%- elsif opt_name contains 'size' -%}
+                  {%- assign var_size = val -%}
+                {%- elsif opt_name contains 'bulb' -%}
+                  {%- assign var_bulb = val -%}
+                {%- elsif opt_name contains 'watt' -%}
+                  {%- assign var_watt = val -%}
+                {%- elsif opt_name contains 'volt' -%}
+                  {%- assign var_volt = val -%}
+                {%- elsif opt_name contains 'type' or opt_name contains 'dimmable' or opt_name contains 'model' -%}
+                  {%- assign var_type = val -%}
+                {%- endif -%}
+              {%- endfor -%}
+<article class="pl-card" data-collection="{{ prod_cats | strip }}" data-color="{{ var_color | escape }}" data-size="{{ var_size | escape }}" data-bulb="{{ var_bulb | escape }}" data-watt="{{ var_watt | escape }}" data-volt="{{ var_volt | escape }}" data-type="{{ var_type | escape }}" data-title="{{ product.title | escape }} {{ variant.title | escape }} {{ product.type | escape }}"><a href="{{ variant.url }}" class="pl-card__img-wrap"><img src="{{ img_src }}" alt="{{ product.title }} – {{ variant.title }}" loading="lazy" width="600" height="600">{% unless variant.title == 'Default Title' %}<div class="pl-card__variant">{{ variant.title }}</div>{% endunless %}</a><div class="pl-card__body"><span class="pl-card__stock {{ stock_class }}">{{ stock_label }}</span><div class="pl-card__pricing"><span class="pl-card__price">{{ price | money }}</span>{% if compare and compare > price %} <span class="pl-card__compare">{{ compare | money }}</span>{% endif %}</div><a href="{{ variant.url }}" class="pl-card__cta">View Product</a></div></article>
+            {%- endfor -%}
+          {%- else -%}
+            {%- assign variant = product.variants.first -%}
+            {%- assign var_id_str = variant.id | append: ',' -%}
+            {%- if seen_variants contains var_id_str -%}{%- continue -%}{%- endif -%}
+            {%- assign seen_variants = seen_variants | append: var_id_str -%}
+            {%- assign compare = variant.compare_at_price -%}
+            {%- assign price = variant.price -%}
+            {%- assign qty = variant.inventory_quantity -%}
+            {%- if qty <= 0 -%}
+              {%- assign stock_label = 'Out of stock' -%}
+              {%- assign stock_class = 'pl-card__stock--out' -%}
+            {%- elsif qty <= 5 -%}
+              {%- assign stock_label = 'Only ' | append: qty | append: ' left' -%}
+              {%- assign stock_class = 'pl-card__stock--low' -%}
+            {%- else -%}
+              {%- assign stock_label = 'In stock' -%}
+              {%- assign stock_class = 'pl-card__stock--in' -%}
+            {%- endif -%}
+
+            {%- assign var_color = '' -%}
+            {%- assign var_size = '' -%}
+            {%- assign var_bulb = '' -%}
+            {%- assign var_watt = '' -%}
+            {%- assign var_volt = '' -%}
+            {%- assign var_type = '' -%}
+            {%- for option in product.options -%}
+              {%- assign opt_name = option | downcase -%}
+              {%- assign val = variant.options[forloop.index0] -%}
+              {%- if opt_name contains 'color' or opt_name contains 'colour' -%}
+                {%- assign var_color = val -%}
+              {%- elsif opt_name contains 'size' -%}
+                {%- assign var_size = val -%}
+              {%- elsif opt_name contains 'bulb' -%}
+                {%- assign var_bulb = val -%}
+              {%- elsif opt_name contains 'watt' -%}
+                {%- assign var_watt = val -%}
+              {%- elsif opt_name contains 'volt' -%}
+                {%- assign var_volt = val -%}
+              {%- elsif opt_name contains 'type' or opt_name contains 'dimmable' or opt_name contains 'model' -%}
+                {%- assign var_type = val -%}
+              {%- endif -%}
+            {%- endfor -%}
+<article class="pl-card" data-collection="{{ prod_cats | strip }}" data-color="{{ var_color | escape }}" data-size="{{ var_size | escape }}" data-bulb="{{ var_bulb | escape }}" data-watt="{{ var_watt | escape }}" data-volt="{{ var_volt | escape }}" data-type="{{ var_type | escape }}" data-title="{{ product.title | escape }} {{ product.type | escape }}"><a href="{{ product.url }}" class="pl-card__img-wrap"><img src="{{ product.images.first | image_url: width: 600 }}" alt="{{ product.title }}" loading="lazy" width="600" height="600"></a><div class="pl-card__body"><span class="pl-card__stock {{ stock_class }}">{{ stock_label }}</span><div class="pl-card__pricing"><span class="pl-card__price">{{ price | money }}</span>{% if compare and compare > price %} <span class="pl-card__compare">{{ compare | money }}</span>{% endif %}</div><a href="{{ product.url }}" class="pl-card__cta">View Product</a></div></article>
+          {%- endif -%}
+        {%- endfor -%}
