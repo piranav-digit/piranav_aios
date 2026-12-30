@@ -6383,3 +6383,34 @@ The logs were checked for secrets before committing: none found.
 | 11 | Duplicate-risk | N/A — searched; no existing full electricalsone site analysis (2026-06 layout audits and 2026-11-27 competitor report are narrower and are cross-referenced) |
 
 **Status:** OPEN (analysis PASS; fixes awaiting Piranav approval)
+
+---
+
+## Session: 2026-12-30 (cont.) — Electricalsone active listing count + UK sales gap (Amazon / eBay / websites)
+
+| Field | Value |
+|---|---|
+| Requirement ID | ES-UK-SALES-GAP-2026-12-30-001 |
+| Task | Count Electricalsone active listings (799 products / 3,706 variants); list UK SKUs sold last 6 months on Amazon/eBay/websites not active on Electricalsone with per-platform units + ASIN/eBay/Shopify IDs |
+| Asset path | `reports/electricalsone/electricalsone-uk-sales-gap-2026-12-30.xlsx` |
+| Evidence path | `evidence/electricalsone/electricalsone-uk-sales-gap-2026-12-30.md` |
+| GitHub commit | see git log (aios 2026-12-30 electricalsone UK sales gap) |
+| Queryability | YES — SQL in prompt Variant B |
+| Blockers | None |
+| Next step | Piranav to pick which gap SKUs to list on Electricalsone (start with 281 SKUs at 50+ units, 131 already draft) |
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | DONE — extended `prompts/discovery/amazon-shopify-us-gap-analysis.md` (Variant B) |
+| 2 | Evidence | DONE |
+| 3 | Capability | N/A — reuse of existing DB gap-analysis capability |
+| 4 | Closure | DONE |
+| 5 | PROMPT_REGISTER | DONE — existing row extended |
+| 6 | Validation | DONE — `validation/piranav/electricalsone-uk-sales-gap-2026-12-30.md` |
+| 7 | Source-map | N/A — ledsone DB tables already mapped |
+| 8 | Docs | N/A |
+| 9 | Handover | N/A — no handover |
+| 10 | Reports | DONE |
+| 11 | Duplicate-risk | N/A — prompt extended, not duplicated; no prior UK sales gap report |
+
+**Status:** PASS

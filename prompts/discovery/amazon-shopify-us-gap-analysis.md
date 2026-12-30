@@ -60,3 +60,24 @@ Total stock in gap: 146,783 units
 ## Output File
 
 `reports/amazon-shopify-us-gap-full-export-2026-11-27.csv`
+
+---
+
+## Variant B — Sales-based gap: UK sold SKUs not listed on a target Shopify store (added 2026-12-30, ES-UK-SALES-GAP-2026-12-30-001)
+
+Use when the question is "what sells on Amazon / eBay / our other websites in [country] but is NOT listed on [Shopify store]" — sales-driven, not listing-driven.
+
+```
+Using the ledsone DB (order_management + listings schemas), last [N] months:
+
+1. Target store active SKU set: listings.shopify_listings WHERE channel='[Store]' AND status='active' — take upper(trim()) of BOTH sku and mapped_sku. Also build the same set for status='draft' (flag only).
+2. Sales set: order_management.orders o JOIN order_item_info oi ON oi.order_id=o.id JOIN sub_source ss ON ss.id=o.sub_source_id JOIN source src ON src.id=ss.source_id
+   WHERE o.order_date >= [start] AND o.market_place='[mp id]' (UK = '23', DE = '10', FR = '9', US = '24')
+   AND src.source_name IN ('AMAZON','EBAY','SHOPIFY') AND ss.id <> [target store's own Shopify sub_source, Electricalsone = 112]
+   AND o.status NOT IN ('Cancelled','Refunded','Deleted').
+3. Match key = upper(trim(oi.item_sku)) (listing SKU; real_sku can carry suffixes like ' AM').
+4. Per SKU NOT in the active set: title, units per platform (amazon / ebay / web), total units, orders, string_agg ASINs (oi.item_asin), eBay item IDs (oi.item_id), Shopify product IDs (oi.product_id), selling accounts, draft-on-target flag.
+5. Order by total units DESC; export to xlsx under reports/[store]/ with a Summary sheet (period, filters, totals).
+```
+
+**Notes:** `item_quantity` is varchar — cast with regexp cleanup, default 1. Result is large (8k+ rows) — MCP output spills to a tool-results file; parse it with Python → openpyxl.
