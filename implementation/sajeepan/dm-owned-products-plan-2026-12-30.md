@@ -1,6 +1,6 @@
 # Plan — Sajeepan pages: "DM campaigns — your owned products" section
 
-**Date:** 2026-12-30 · **Status:** PLAN ONLY — waiting for Piranav OK · **Prompt:** `prompts/sajeepan/dm-owned-products-on-staff-pages.md`
+**Date:** 2026-12-30 · **Status:** BUILT 2026-12-30 — 5 commits on `piranv` (517dd17b, 02ebc9e8, 38552c1c, 6723d827, 0e825047), not pushed · **Prompt:** `prompts/sajeepan/dm-owned-products-on-staff-pages.md`
 **Repo:** `websitetecteam-arch/dm-dashboard`, branch `piranv`
 
 ---
@@ -81,9 +81,9 @@ Each push: backend tests, `npm run build`, local browser check, AIOS evidence + 
 
 ## 7. Open questions (answer before Push 2)
 
-1. **ROAS bands for DM products (R3):** use the same bands as his own campaigns (400 / 300 / 250 / 100)? *(Recommended: yes.)*
+1. **ROAS bands for DM products (R3):** DECIDED 2026-12-30 — same bands as his own campaigns (400 / 300 / 250 / 100).
 2. **Who sees it:** only Sajeepan's pages, or should admin also see the same section in User View? *(It comes with the page, so admin sees it in User View automatically.)*
-3. **"In both" flag (R3):** when one of his products runs in his own campaign *and* a DM campaign, show it as information only, or as a red "duplicate spend" warning?
+3. **"In both" flag (R3):** DECIDED 2026-12-30 — red "duplicate spend" warning.
 4. **Later phase:** DC Voltage (329 IDs + SJDCGB campaigns) and the same pattern for other staff (Sonya also has DM product-owned sales).
 
 ## 8. Risks
