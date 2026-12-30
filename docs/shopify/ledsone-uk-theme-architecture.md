@@ -13,7 +13,7 @@ metadata:
 **Store:** ledsone.co.uk (`ledsone.myshopify.com`)
 **Theme base:** Umino v1.6.0 by Blueskytechco (ThemeForest) — section-based, NOT Dawn
 **Local path:** `shopify_projects/ledsone-uk-theme/`
-**Git repo:** `piranavakanandigitweblanka-lgtm/piranav_aios` (main branch)
+**Git repo:** `piranav-digit/piranav_aios` (main branch)
 **Deploy method:** Shopify CLI — NOT via git push
 **Related:** `docs/shopify-projects-dev-knowledge.md` (multi-theme overview), `docs/shopify/ledsone-de-theme-architecture.md` (DE sibling, same Umino base)
 

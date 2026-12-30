@@ -2,7 +2,7 @@
 
 **Staff:** Sajeepan  
 **Deployed:** https://staff-requirements-02.vercel.app/pages/sajeepan.html  
-**Repo:** https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios  
+**Repo:** https://github.com/piranav-digit/piranav_aios  
 **Last Updated:** 2026-07-17  
 **Commit:** 9b4cfdd
 

@@ -31,7 +31,7 @@ jobs:
       - name: Checkout piranav_aios (for the update script)
         uses: actions/checkout@v4
         with:
-          repository: piranavakanandigitweblanka-lgtm/piranav_aios
+          repository: piranav-digit/piranav_aios
           path: piranav_aios
           token: ${{ secrets.GITHUB_TOKEN }}
 

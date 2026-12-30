@@ -92,7 +92,7 @@ This is the **current active repo** for new development. Use this for all new wo
 | Item | Value |
 |---|---|
 | **Local folder** | `C:\Users\PC\Documents\piranav_aios\Staff-requirements-02` |
-| **Git repo** | `https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios` (branch: `main`) |
+| **Git repo** | `https://github.com/piranav-digit/piranav_aios` (branch: `main`) |
 | **Subfolder in repo** | `Staff-requirements-02/` |
 | **Vercel project** | `staff-requirements-02` |
 | **Live URL** | `https://staff-requirements-02.vercel.app` |

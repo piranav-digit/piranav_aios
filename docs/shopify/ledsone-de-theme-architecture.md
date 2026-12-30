@@ -13,7 +13,7 @@ metadata:
 **Store:** ledsone.de (Germany)
 **Theme base:** Umino / Bluesky theme (heavily customised)
 **Local path:** `shopify_projects/ledsone_de/`
-**Git repo:** `piranavakanandigitweblanka-lgtm/piranav_aios` (main branch)
+**Git repo:** `piranav-digit/piranav_aios` (main branch)
 **Deploy method:** Shopify CLI — NOT via git push
 
 ---

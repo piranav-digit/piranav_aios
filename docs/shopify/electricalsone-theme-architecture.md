@@ -13,7 +13,7 @@ metadata:
 **Store:** electricalsone.co.uk (admin: `admin.shopify.com/store/electricalsoneuk`)
 **Theme base:** **Grocee v1.3.0 by Hook Theme** (risingtheme.com) — NOT Dawn, NOT Umino. Uses Dawn-style conventions (`global.js`, `base.css`, `product-form.js`, `window.routes`) but section set is Grocee's.
 **Local path:** `shopify_projects/electricalsone-theme/`
-**Git repo:** `piranavakanandigitweblanka-lgtm/piranav_aios` (main)
+**Git repo:** `piranav-digit/piranav_aios` (main)
 **Deploy:** Shopify CLI / Admin upload — NOT via git push
 **Related:** `docs/shopify-projects-dev-knowledge.md` (multi-theme overview), `docs/shopify/ledsone-uk-theme-architecture.md` (different base — Umino)
 **Prompt:** `prompts/shopify/shopify-theme-architecture-discovery.md`

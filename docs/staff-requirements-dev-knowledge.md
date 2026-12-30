@@ -16,7 +16,7 @@ Detailed documentation lives inside the project itself:
 | Repo | Git remote | GitHub |
 |---|---|---|
 | Staff-requirements (SR-01) | inside `Staff-requirements/` | `digitalmarketing69140951-sys/Staff-requirements` |
-| Staff-requirements-02 | inside `piranav_aios/` root | `piranavakanandigitweblanka-lgtm/piranav_aios` |
+| Staff-requirements-02 | inside `piranav_aios/` root | `piranav-digit/piranav_aios` |
 
 **Never push SR-01 from the piranav_aios root.** Always `cd Staff-requirements` first.
 SR-02 is a subfolder of the main AIOS repo — push from `piranav_aios/` root.

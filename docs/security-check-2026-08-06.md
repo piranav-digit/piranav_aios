@@ -1,7 +1,7 @@
 # Repository Security Check Report
 
 **Date:** 2026-08-06
-**Repo:** github.com/piranavakanandigitweblanka-lgtm/piranav_aios
+**Repo:** github.com/piranav-digit/piranav_aios
 **Checked by:** Claude Code (Sonnet 4.6)
 
 ---

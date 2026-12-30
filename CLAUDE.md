@@ -21,10 +21,10 @@ Claude Code does NOT change files outside `piranav_aios` without Piranav approva
 
 | Folder | GitHub | Notes |
 |---|---|---|
-| `piranav_aios` (main) | https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios | Branch: main |
+| `piranav_aios` (main) | https://github.com/piranav-digit/piranav_aios | Branch: main |
 | `Staff-requirements-02` | Same repo as above (subfolder) | Same remote, deployed to Vercel |
 | `Staff-requirements` (SR-01) | https://github.com/digitalmarketing69140951-sys/Staff-requirements | Separate repo, separate account, deployed to Vercel |
-| `dm-dashboard` | Local only | React 19 + Vite frontend, Python backend. Runs via VS Code Dev Tunnel. NOT on Vercel. |
+| `dm-dashboard` | https://github.com/websitetecteam-arch/dm-dashboard | React 19 + Vite frontend, Python FastAPI backend. Production on Contabo VPS (nginx + systemd), deployed by GitHub Actions when `main` changes. NOT on Vercel. Work branch: `piranv`. Repo rules: `dm-dashboard/CONTRACT.md` (Kuberan, 2026-12-14). |
 | `shopify_projects/` | Via Shopify CLI | 3 active themes: ledsone-uk, ledsone-fr, electricalsone |
 | `Piranav-work/` | https://github.com/ledsone-tech/Piranav-work | Daily work log repo — theme file copies + dm-dashboard notes. Account: `ledsone-tech` |
 
@@ -55,10 +55,10 @@ Each project has its own separate git remote. Never run `git push` from the wron
 
 | Project | Directory to run git from | Remote |
 |---|---|---|
-| AIOS docs (evidence, closure, capability, prompts) | `piranav_aios/` | `piranavakanandigitweblanka-lgtm/piranav_aios` |
+| AIOS docs (evidence, closure, capability, prompts) | `piranav_aios/` | `piranav-digit/piranav_aios` |
 | dm-dashboard | `piranav_aios/dm-dashboard/` | `websitetecteam-arch/dm-dashboard` |
 | Staff-requirements (SR-01) | `piranav_aios/Staff-requirements/` | `digitalmarketing69140951-sys/Staff-requirements` |
-| Staff-requirements-02 | `piranav_aios/` (subfolder of main repo) | `piranavakanandigitweblanka-lgtm/piranav_aios` |
+| Staff-requirements-02 | `piranav_aios/` (subfolder of main repo) | `piranav-digit/piranav_aios` |
 | Piranav-work (work log) | `piranav_aios/Piranav-work/` | `ledsone-tech/Piranav-work` |
 
 **Before any `git push` — confirm which directory you are in and which remote it points to.**
@@ -69,7 +69,7 @@ Before every `git push`, Claude must tell Piranav exactly which GitHub account t
 
 | Project | Push from | GitHub Account to Select |
 |---|---|---|
-| AIOS docs + Staff-requirements-02 | `piranav_aios/` | `piranavakanandigitweblanka-lgtm` |
+| AIOS docs + Staff-requirements-02 | `piranav_aios/` | `piranav-digit` |
 | dm-dashboard | `piranav_aios/dm-dashboard/` | `websitetecteam-arch` |
 | Staff-requirements (SR-01) | `piranav_aios/Staff-requirements/` | `digitalmarketing69140951-sys` |
 | Shopify themes | Shopify CLI only — no git push | N/A |
@@ -188,5 +188,5 @@ Session **FAILS** if:
 |---|---|---|
 | Staff-requirements | Node.js, Neon Postgres, HTML pages | Vercel (`digital-marketing-member-pages`) |
 | Staff-requirements-02 | Node.js, Neon Postgres | Vercel (`staff-requirements-02`) |
-| dm-dashboard | React 19 + Vite (frontend), Python (backend) | Local via VS Code Dev Tunnel |
+| dm-dashboard | React 19 + Vite (frontend), Python FastAPI (backend), Postgres | Contabo VPS — merge to `main` → GitHub Actions → `deploy.sh`. Local dev: backend :8499, frontend :5173, `DISABLE_BACKGROUND_JOBS=1` |
 | Shopify themes | Liquid, CSS, JSON | Shopify (ledsone-uk, ledsone-fr, electricalsone) |

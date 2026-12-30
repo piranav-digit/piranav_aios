@@ -10,8 +10,8 @@
 | Assigned Subfolder | `C:\Users\PC\Documents\piranav_aios` |
 | Parent Domain | Website Tec team |
 | Coordinator | Piranav (self-coordinated) |
-| GitHub Repository | https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios |
-| Git Remote (verified 2026-08-14) | `https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios.git` |
+| GitHub Repository | https://github.com/piranav-digit/piranav_aios |
+| Git Remote (verified 2026-08-14) | `https://github.com/piranav-digit/piranav_aios.git` |
 | Local Path | `C:\Users\PC\Documents\piranav_aios` |
 | Current Branch | main |
 | Staff-requirements-02 | Subfolder of this repo — same remote |

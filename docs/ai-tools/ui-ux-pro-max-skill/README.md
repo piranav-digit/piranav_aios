@@ -83,7 +83,7 @@ For Shopify-specific execution steps, see `SHOPIFY_WORKFLOW.md`.
 
 | Field | Value |
 |---|---|
-| Repository | `https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios` |
+| Repository | `https://github.com/piranav-digit/piranav_aios` |
 | Branch | `main` |
 | Path in repo | `docs/ai-tools/ui-ux-pro-max-skill/` |
 

@@ -17,7 +17,7 @@ Staff-requirements (SR-01) is the first staff dashboard repository. It is a **se
 
 | Aspect | SR-01 | SR-02 |
 |---|---|---|
-| Repo | `digitalmarketing69140951-sys/Staff-requirements` | `piranavakanandigitweblanka-lgtm/piranav_aios` (subfolder) |
+| Repo | `digitalmarketing69140951-sys/Staff-requirements` | `piranav-digit/piranav_aios` (subfolder) |
 | Primary purpose | Admin + manager layer, full staff suite | Piranav's own tooling: SEO, organic revenue, member dashboards |
 | Auth | Neon DB-backed (`api/auth.js`) | Neon DB-backed (`api/auth.js`) — separate instance |
 | Vercel project | `digital-marketing-member-pages` | `staff-requirements-02` |

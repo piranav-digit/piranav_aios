@@ -41,7 +41,7 @@ AIOS records (in repo root):
 | Item | Value |
 |---|---|
 | **Local path** | `C:\Users\PC\Documents\piranav_aios\Staff-requirements-02` |
-| **Git repo** | `https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios` |
+| **Git repo** | `https://github.com/piranav-digit/piranav_aios` |
 | **Branch** | `main` |
 | **Subfolder in repo** | `Staff-requirements-02/` |
 | **Vercel project** | `staff-requirements-02` |

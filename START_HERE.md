@@ -33,7 +33,7 @@ This document defines the mandatory workflow for every Claude Code session insid
 
 | Folder | GitHub | Notes |
 |---|---|---|
-| `piranav_aios` (main) | https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios | Branch: main |
+| `piranav_aios` (main) | https://github.com/piranav-digit/piranav_aios | Branch: main |
 | `Staff-requirements-02` | Same repo as above (subfolder) | Same remote |
 | `Staff-requirements` (SR-01) | https://github.com/digitalmarketing69140951-sys/Staff-requirements | Separate repo, separate account |
 

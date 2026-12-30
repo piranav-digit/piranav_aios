@@ -1,7 +1,7 @@
 # SEO Intelligence Dashboard — Full Technical Reference
 **Last updated:** 2026-08-03  
 **Dashboard URL:** https://staff-requirements-02.vercel.app/pages/seo.html  
-**Repo:** https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios  
+**Repo:** https://github.com/piranav-digit/piranav_aios  
 **Repo path:** `Staff-requirements-02/`
 
 ---
@@ -365,7 +365,7 @@ Manage at: https://claude.ai/code/routines
 **Agent runtime:**
 - Model: `claude-sonnet-4-6`
 - Environment: `env_01TdLC2qEj1RZF4KfdswVr5x` (Anthropic Cloud Default)
-- Repo: `https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios`
+- Repo: `https://github.com/piranav-digit/piranav_aios`
 - Tools: Bash, Read, Write, Edit, Glob, Grep
 - Each agent: `cd Staff-requirements-02 && npm install` then runs Node.js script with `pg` package
 

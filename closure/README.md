@@ -6495,3 +6495,34 @@ The logs were checked for secrets before committing: none found.
 | 11 | Duplicate-risk | N/A — existing `req2-availability-fix` prompt covers a different fix |
 
 **Status:** OPEN — pushed to `piranv`; browser check confirmation and PR to `main` pending
+
+---
+
+## Session: 2026-12-30 (cont.) — GitHub username rename
+
+| Field | Value |
+|---|---|
+| Requirement ID | AIOS-GH-RENAME-2026-12-30-001 |
+| Task | Piranav renamed GitHub account `piranavakanandigitweblanka-lgtm` → `piranav-digit` (confirmed by GitHub API: new 200, old 404). AIOS remote set to `https://github.com/piranav-digit/piranav_aios.git` (ls-remote OK). Old name replaced in 18 living reference files (CLAUDE.md Repo Map + Rules 5/6, README, START_HERE, source-map, prompts/gpt-platform-context.md, workflows/sajeepan-daily.yml, docs/*) and in memory `piranav-workflow-rules.md` |
+| Asset path | `CLAUDE.md` |
+| Evidence path | this row |
+| GitHub commit | see git log (aios 2026-12-30 github username rename) |
+| Queryability | YES — `grep -r piranav-digit` |
+| Blockers | Old name is now free for anyone to claim: GitHub redirects stop if someone takes it |
+| Next step | Historical records (closure/evidence/validation/reports/handover/capability, 27 files) keep the old name as written at the time. Parent repo `C:\Users\PC` remote `aios` (`aios-piranav.git`) still uses the old name — outside piranav_aios, needs Piranav approval. Check one Vercel deploy of `staff-requirements-02` |
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | N/A — one-off account change, no reusable prompt |
+| 2 | Evidence | DONE — in this row |
+| 3 | Capability | N/A |
+| 4 | Closure | DONE |
+| 5 | PROMPT_REGISTER | N/A — no prompt |
+| 6 | Validation | DONE — API check new 200 / old 404; `git ls-remote` on new URL returns `main` |
+| 7 | Source-map | DONE — repo URLs updated |
+| 8 | Docs | DONE — docs/* URLs updated |
+| 9 | Handover | N/A |
+| 10 | Reports | N/A |
+| 11 | Duplicate-risk | N/A |
+
+**Status:** PASS
