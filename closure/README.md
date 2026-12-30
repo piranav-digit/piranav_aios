@@ -6357,3 +6357,29 @@ The logs were checked for secrets before committing: none found.
 **Next step:** Test: correct PDF opens; no-PDF order; mixed order; mobile/Outlook. Fill the metafield on the other products that have instructions. Optional: the Shipping confirmation email.
 **GitHub:** see commit. Not pushed.
 **Status:** PASS (implemented + documented; 4 live test cases pending)
+
+---
+
+## Session: 2026-12-30 — electricalsone.co.uk live website analysis
+
+| Req ID | Task | Asset | Evidence | Commit | Queryable | Blockers | Next step | Status |
+|---|---|---|---|---|---|---|---|---|
+| ES-SITE-ANALYSIS-2026-12-30-001 | Read-only live analysis of electricalsone.co.uk: crawl/index, on-page, schema, performance, UX, CRO, trust. 30 URLs, robots, 6 sitemaps. Score 58/100. Key: robots.txt 2,459 lines/32 unique rules (theme loop bug), feed/test pages indexable, duplicate collections, EXCL VAT pricing, 1.2–1.8 MB collection HTML, all images lazy. | `reports/electricalsone/electricalsone-website-analysis-2026-12-30.md` | `evidence/audits/electricalsone-website-analysis-2026-12-30.md` | Pending commit | YES | PSI quota exceeded (no lab/CrUX data); VAT display needs Piranav confirmation; local robots.txt.liquid differs from live | Piranav to choose fixes. Recommended first: robots.txt.liquid fix (pull live theme first), hide feed/test pages | OPEN |
+
+**10-folder asset check**
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | DONE — `prompts/seo/electricalsone-live-website-analysis.md` |
+| 2 | Evidence | DONE — `evidence/audits/electricalsone-website-analysis-2026-12-30.md` |
+| 3 | Capability | N/A — reuses existing live-audit capability (no new system capability) |
+| 4 | Closure | DONE — this entry |
+| 5 | PROMPT_REGISTER | DONE — row added |
+| 6 | Validation | DONE — `validation/piranav/electricalsone-website-analysis-2026-12-30.md` (10 PASS / 3 NOT TESTED) |
+| 7 | Source-map | N/A — no new data source (public site already known) |
+| 8 | Docs | N/A — report covers it; no new topic area |
+| 9 | Handover | N/A — no handover required |
+| 10 | Reports | DONE — `reports/electricalsone/electricalsone-website-analysis-2026-12-30.md` |
+| 11 | Duplicate-risk | N/A — searched; no existing full electricalsone site analysis (2026-06 layout audits and 2026-11-27 competitor report are narrower and are cross-referenced) |
+
+**Status:** OPEN (analysis PASS; fixes awaiting Piranav approval)
