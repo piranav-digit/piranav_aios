@@ -6494,7 +6494,9 @@ The logs were checked for secrets before committing: none found.
 | 10 | Reports | N/A |
 | 11 | Duplicate-risk | N/A — existing `req2-availability-fix` prompt covers a different fix |
 
-**Status:** OPEN — pushed to `piranv`; browser check confirmation and PR to `main` pending
+**Update 2026-12-30:** PR #764 (`piranv` → `main`) merged by the repo owner — Product ID column is live (main `fce3bce7`).
+
+**Status:** PASS
 
 ---
 
