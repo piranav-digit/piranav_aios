@@ -6415,3 +6415,21 @@ The logs were checked for secrets before committing: none found.
 | 11 | Duplicate-risk | N/A — prompt extended, not duplicated; no prior UK sales gap report |
 
 **Status:** PASS
+
+---
+
+## Session: 2026-12-30 (cont.) — FAQs + FAQPage schema for B0DH4KYFPD (WCDTBM2PK+RPR44WH2PK)
+
+| Field | Value |
+|---|---|
+| Requirement ID | ES-FAQ-B0DH4KYFPD-2026-12-30-001 |
+| Task | Minimum FAQ set + FAQPage JSON-LD from Amazon UK listing B0DH4KYFPD |
+| Asset path | `docs/seo/product-faqs/WCDTBM2PK-RPR44WH2PK-B0DH4KYFPD.md` |
+| Evidence path | same file — fact source map table (listing id 836394) |
+| Validation | JSON-LD parses; 6 questions; visible answers = schema answers (exact match) PASS |
+| Queryability | YES |
+| Blockers | Lamp holder type (E27/B22), max wattage, RPR44WH part not stated in listing — flagged |
+| Next step | Piranav confirms flagged items; product not yet on Electricalsone Shopify — add FAQs when listed |
+| Assets | Prompt NEW · Evidence/Validation in closure + doc · Capability N/A · Source-map N/A · Handover N/A · Reports N/A · Duplicate-risk N/A (no existing FAQ prompt) |
+
+**Status:** PASS
