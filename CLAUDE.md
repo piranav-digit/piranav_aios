@@ -70,7 +70,7 @@ Before every `git push`, Claude must tell Piranav exactly which GitHub account t
 | Project | Push from | GitHub Account to Select |
 |---|---|---|
 | AIOS docs + Staff-requirements-02 | `piranav_aios/` | `piranav-digit` |
-| dm-dashboard | `piranav_aios/dm-dashboard/` | `websitetecteam-arch` |
+| dm-dashboard | `piranav_aios/dm-dashboard/` | `piranav-digit` (collaborator on `websitetecteam-arch/dm-dashboard` since 2026-12-30; remote URL carries `piranav-digit@`) |
 | Staff-requirements (SR-01) | `piranav_aios/Staff-requirements/` | `digitalmarketing69140951-sys` |
 | Shopify themes | Shopify CLI only — no git push | N/A |
 | Piranav-work (work log) | `piranav_aios/Piranav-work/` | `ledsone-tech` |
