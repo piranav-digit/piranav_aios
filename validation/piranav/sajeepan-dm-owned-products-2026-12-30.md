@@ -10,7 +10,7 @@
 | 6 | Old response keys unchanged | PASS — only `dm_owned` added; band and level rules extracted into functions with identical logic (band test pins all 10 bands) |
 | 7 | Push size (CONTRACT §6.3) | PASS — each push < 400 lines, < 30 files |
 | 8 | DC Voltage excluded | PASS — `marketplace` uk / NULL only |
-| 9 | Local browser check | PENDING — needs backend restart; first settings read inserts the one new setting row into the live app DB (`ON CONFLICT DO NOTHING`) |
+| 9 | Local browser check | PASS — Piranav checked all 4 Sajeepan pages on local dashboard (backend restarted with new code, background jobs off) and confirmed "ok" |
 | 10 | Pushed | PENDING — waiting for "push" |
 
-Overall: 8 PASS / 2 PENDING
+Overall: 9 PASS / 1 PENDING
