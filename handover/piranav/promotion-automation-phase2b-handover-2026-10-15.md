@@ -53,7 +53,7 @@ Also added in this phase session:
 | `PROMPT_REGISTER.md` | MODIFIED |
 | `closure/README.md` | MODIFIED |
 
-**Push:** select **websitetecteam-arch** account for dm-dashboard files, **piranavakanandigitweblanka-lgtm** for AIOS docs.
+**Push:** select **websitetecteam-arch** account for dm-dashboard files, **piranav-digit** for AIOS docs.
 
 ---
 

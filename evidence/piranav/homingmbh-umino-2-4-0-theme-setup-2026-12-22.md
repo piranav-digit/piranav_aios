@@ -106,4 +106,4 @@ The existing `main-menu`, `footer` and `hauptnavigation` menus were not edited.
 ## GitHub
 
 - All commits are local on `main`.
-- **Not pushed.** Pushing requires Piranav to say "push", and to select account **piranavakanandigitweblanka-lgtm**.
+- **Not pushed.** Pushing requires Piranav to say "push", and to select account **piranav-digit**.

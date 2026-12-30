@@ -9,8 +9,8 @@
 
 | Folder | Local Path | GitHub URL | Notes |
 |---|---|---|---|
-| Main AIOS | `C:\Users\PC\Documents\piranav_aios` | https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios | Branch: main |
-| Staff-requirements-02 | `C:\Users\PC\Documents\piranav_aios\Staff-requirements-02` | https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios (subfolder) | Same repo as main AIOS |
+| Main AIOS | `C:\Users\PC\Documents\piranav_aios` | https://github.com/piranav-digit/piranav_aios | Branch: main |
+| Staff-requirements-02 | `C:\Users\PC\Documents\piranav_aios\Staff-requirements-02` | https://github.com/piranav-digit/piranav_aios (subfolder) | Same repo as main AIOS |
 | Staff-requirements (SR-01) | `C:\Users\PC\Documents\piranav_aios\Staff-requirements` | https://github.com/digitalmarketing69140951-sys/Staff-requirements | Separate repo, separate GitHub account |
 
 ---

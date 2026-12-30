@@ -68,8 +68,8 @@ On 2026-08-10, a massive sync commit (a4033b8) brought 32 files from the aios-2 
 
 | Repo | GitHub URL |
 |---|---|
-| Main AIOS (piranav_aios) | https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios |
-| Staff-requirements-02 | https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios (subfolder, same repo) |
+| Main AIOS (piranav_aios) | https://github.com/piranav-digit/piranav_aios |
+| Staff-requirements-02 | https://github.com/piranav-digit/piranav_aios (subfolder, same repo) |
 | Staff-requirements (SR-01) | https://github.com/digitalmarketing69140951-sys/Staff-requirements |
 
 ## Evidence Path

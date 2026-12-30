@@ -15,7 +15,7 @@
 | Production URL | https://staff-requirements-02.vercel.app/pages/seo.html |
 | Vercel Project | staff-requirements-02 |
 | Vercel Team | digitalmarketing69140951-sys-projects |
-| Repo | piranavakanandigitweblanka-lgtm/piranav_aios |
+| Repo | piranav-digit/piranav_aios |
 | File — HTML | Staff-requirements-02/pages/seo.html |
 | File — API | Staff-requirements-02/api/seo.js |
 

@@ -20,13 +20,13 @@ Bulk update shipping rates for 9 EU countries on the LEDSone UK Shopify store (l
 - No GPT review evidence — GPT REVIEW EVIDENCE MISSING
 
 ## GitHub Path / Commit
-Repo: https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios
+Repo: https://github.com/piranav-digit/piranav_aios
 Commit: NONE — file is untracked. Git status confirms:
 ```
 ?? capability/2026/08/2026-08-11/shopify-shipping-rate-update-2026-08-11.md
 ```
 Once committed, the file will appear at:
-https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios/blob/main/capability/2026/08/2026-08-11/shopify-shipping-rate-update-2026-08-11.md
+https://github.com/piranav-digit/piranav_aios/blob/main/capability/2026/08/2026-08-11/shopify-shipping-rate-update-2026-08-11.md
 
 ## Countries Updated
 | Country | Before | After |

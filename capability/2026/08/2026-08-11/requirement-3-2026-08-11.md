@@ -14,7 +14,7 @@ Adds a third tab "Revenue Protection & PPC Actions" to the Sajeepan Google Ads P
 - `Staff-requirements-02/pages/sajeepan.html` — R3 tab button + sections A–D HTML + JS (+149 lines, -0 lines)
 
 ## Git Commit
-`717f3d8` — https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios/commit/717f3d8
+`717f3d8` — https://github.com/piranav-digit/piranav_aios/commit/717f3d8
 
 ---
 

@@ -32,9 +32,9 @@ Build a full EOD (End-of-Day) report viewing suite for the Staff-requirements-02
 - No GPT review evidence — GPT REVIEW EVIDENCE MISSING
 
 ## GitHub Path / Commit
-Repo: https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios
-Build: https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios/commit/d1fc7c9
-Month filter: https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios/commit/5525080
+Repo: https://github.com/piranav-digit/piranav_aios
+Build: https://github.com/piranav-digit/piranav_aios/commit/d1fc7c9
+Month filter: https://github.com/piranav-digit/piranav_aios/commit/5525080
 
 ## Architecture
 - Source: `https://github.com/digitalmarketing69140951-sys/eod-reports` (data repo, 1,517 markdown files)

@@ -111,4 +111,4 @@
 
 ## Git Status
 - Not committed — pending Piranav instruction to commit and push
-- Account to select: `piranavakanandigitweblanka-lgtm`
+- Account to select: `piranav-digit`

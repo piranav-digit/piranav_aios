@@ -103,7 +103,7 @@ Canvas ID: `chart-backlinks`. Chart.js dual-axis:
 
 ## Cloud Agents Created
 
-All agents: Monday 3am UTC (`0 3 * * 1`), model `claude-sonnet-4-6`, env `env_01TdLC2qEj1RZF4KfdswVr5x`, repo `piranavakanandigitweblanka-lgtm/piranav_aios`, MCP: Semrush connector `56a453d4-a573-4213-8e58-130c6a68c10c`.
+All agents: Monday 3am UTC (`0 3 * * 1`), model `claude-sonnet-4-6`, env `env_01TdLC2qEj1RZF4KfdswVr5x`, repo `piranav-digit/piranav_aios`, MCP: Semrush connector `56a453d4-a573-4213-8e58-130c6a68c10c`.
 
 | Agent Name | Trigger ID | Task |
 |---|---|---|

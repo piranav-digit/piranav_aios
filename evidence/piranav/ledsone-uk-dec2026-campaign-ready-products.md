@@ -85,4 +85,4 @@ Most combo SKUs showed 0 warehouse stock because `physical_product_stock` tracks
 
 ## GitHub / Commit
 
-Pending commit — AIOS docs to be committed to `piranavakanandigitweblanka-lgtm/piranav_aios`
+Pending commit — AIOS docs to be committed to `piranav-digit/piranav_aios`

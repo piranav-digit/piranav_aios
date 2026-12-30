@@ -39,9 +39,9 @@ Consolidate 11 individual member serverless functions into a single `members-api
 - No GPT review evidence — GPT REVIEW EVIDENCE MISSING
 
 ## GitHub Path / Commit
-Repo: https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios
-Consolidation: https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios/commit/d12c3ee
-Docs update: https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios/commit/7945500
+Repo: https://github.com/piranav-digit/piranav_aios
+Consolidation: https://github.com/piranav-digit/piranav_aios/commit/d12c3ee
+Docs update: https://github.com/piranav-digit/piranav_aios/commit/7945500
 
 ## Vercel Function Count (Post-Consolidation)
 | Function | Route | Purpose |

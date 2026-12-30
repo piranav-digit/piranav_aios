@@ -33,9 +33,9 @@ Replace hardcoded SHA-256 password hashes with a Neon Postgres–backed authenti
 - No GPT review evidence — GPT REVIEW EVIDENCE MISSING
 
 ## GitHub Path / Commit
-Repo: https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios
-Primary: https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios/commit/d1fc7c9
-Admin unlock: https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios/commit/18888cb
+Repo: https://github.com/piranav-digit/piranav_aios
+Primary: https://github.com/piranav-digit/piranav_aios/commit/d1fc7c9
+Admin unlock: https://github.com/piranav-digit/piranav_aios/commit/18888cb
 
 ## Architecture
 - `dashboard_credentials` table in Neon DB — stores username, hashed password, page_key, role

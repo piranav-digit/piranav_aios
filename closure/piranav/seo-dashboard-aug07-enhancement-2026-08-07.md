@@ -19,8 +19,8 @@ Add reactive week selector and full 26-week data history table to the SEO Intell
 - No GPT review evidence for Aug 7 session — GPT REVIEW EVIDENCE MISSING
 
 ## GitHub Path / Commit
-Repo: https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios
-Commit: https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios/commit/6e94b70
+Repo: https://github.com/piranav-digit/piranav_aios
+Commit: https://github.com/piranav-digit/piranav_aios/commit/6e94b70
 
 ## Features Added (Aug 7)
 1. **`window._renderWeekly(ci, pi)` function** — replaces static curW/prevW render with parameterised renderer

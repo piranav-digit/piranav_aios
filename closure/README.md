@@ -436,7 +436,7 @@ Or as a table when multiple tasks exist in one session:
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
 |---|---|---|---|---|---|---|---|---|
-| LEDSONE-UK-2026-12-01-001 | Pull all LEDSone UK active Shopify listings that were on sale (compare_price > price) with zero Shopify UK orders in December 2025. 7,994 unsold SKUs across 209 product types. Avg price £21.55, avg discount 20%. Top categories: Pendant Lighting (1,319), Ceiling & Pendant (906), Wall Light (703). Full CSV saved. | `reports/ledsone-uk/ledsone-uk-christmas-sale-unsold-dec2025.csv` | `evidence/piranav/ledsone-uk-christmas-sale-unsold-dec2025.md` | Pending commit — `piranavakanandigitweblanka-lgtm` | YES | NONE | Piranav to review CSV and decide next action (re-price, re-promote, or further analysis by category) | PASS |
+| LEDSONE-UK-2026-12-01-001 | Pull all LEDSone UK active Shopify listings that were on sale (compare_price > price) with zero Shopify UK orders in December 2025. 7,994 unsold SKUs across 209 product types. Avg price £21.55, avg discount 20%. Top categories: Pendant Lighting (1,319), Ceiling & Pendant (906), Wall Light (703). Full CSV saved. | `reports/ledsone-uk/ledsone-uk-christmas-sale-unsold-dec2025.csv` | `evidence/piranav/ledsone-uk-christmas-sale-unsold-dec2025.md` | Pending commit — `piranav-digit` | YES | NONE | Piranav to review CSV and decide next action (re-price, re-promote, or further analysis by category) | PASS |
 
 **Prompt:** `prompts/discovery/ledsone-uk-sale-unsold-products-dec2025.md`
 **Validation:** `validation/piranav/ledsone-uk-christmas-sale-unsold-dec2025-validation.md`
@@ -463,7 +463,7 @@ Or as a table when multiple tasks exist in one session:
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
 |---|---|---|---|---|---|---|---|---|
-| LEDSONE-UK-2026-12-01-002 | Find LEDSone UK Shopify products that sold in Dec 2025 but had zero orders Jan 1 – Dec 1, 2026. 175 unique SKUs identified. 22 are now delisted. Top SKU sold qty=15. Full 175-row deduplicated CSV saved. | `reports/ledsone-uk/ledsone-uk-sold-dec2025-not-sold-2026.csv` | `evidence/piranav/ledsone-uk-sold-dec2025-not-sold-2026.md` | Pending commit — `piranavakanandigitweblanka-lgtm` | YES | NONE | Piranav to review CSV — potential re-engagement targets for 2026 holiday season | PASS |
+| LEDSONE-UK-2026-12-01-002 | Find LEDSone UK Shopify products that sold in Dec 2025 but had zero orders Jan 1 – Dec 1, 2026. 175 unique SKUs identified. 22 are now delisted. Top SKU sold qty=15. Full 175-row deduplicated CSV saved. | `reports/ledsone-uk/ledsone-uk-sold-dec2025-not-sold-2026.csv` | `evidence/piranav/ledsone-uk-sold-dec2025-not-sold-2026.md` | Pending commit — `piranav-digit` | YES | NONE | Piranav to review CSV — potential re-engagement targets for 2026 holiday season | PASS |
 
 **Prompt:** `prompts/discovery/ledsone-uk-sold-dec2025-not-sold-2026.md`
 **Validation:** `validation/piranav/ledsone-uk-sold-dec2025-not-sold-2026-validation.md`
@@ -490,7 +490,7 @@ Or as a table when multiple tasks exist in one session:
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
 |---|---|---|---|---|---|---|---|---|
-| LEDSONE-UK-2026-12-01-003 | Shopify Product ID (`sl.item_id`) was missing from `ledsone-uk-sold-dec2025-not-sold-2026.csv`. Re-ran query with product ID column, deduplicated 206 rows → 173 unique rows, overwrote CSV with new 14-column format including Shopify Product ID as column 5. Validation and evidence files updated. | `reports/ledsone-uk/ledsone-uk-sold-dec2025-not-sold-2026.csv` | `evidence/piranav/ledsone-uk-sold-dec2025-not-sold-2026.md` | Pending commit — `piranavakanandigitweblanka-lgtm` | YES | NONE | Piranav to commit all 2026-12-01 session files | PASS |
+| LEDSONE-UK-2026-12-01-003 | Shopify Product ID (`sl.item_id`) was missing from `ledsone-uk-sold-dec2025-not-sold-2026.csv`. Re-ran query with product ID column, deduplicated 206 rows → 173 unique rows, overwrote CSV with new 14-column format including Shopify Product ID as column 5. Validation and evidence files updated. | `reports/ledsone-uk/ledsone-uk-sold-dec2025-not-sold-2026.csv` | `evidence/piranav/ledsone-uk-sold-dec2025-not-sold-2026.md` | Pending commit — `piranav-digit` | YES | NONE | Piranav to commit all 2026-12-01 session files | PASS |
 
 ---
 
@@ -498,7 +498,7 @@ Or as a table when multiple tasks exist in one session:
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
 |---|---|---|---|---|---|---|---|---|
-| LEDSONE-UK-2026-12-01-004 | Piranav asked to verify stock data accuracy. Confirmed `listings.shopify_listings.quantity` is Shopify-displayed qty (capped, NOT real warehouse). Re-queried using `inventory.physical_product_stock.quantity - reserved_quantity`. Overwrote `ledsone-uk-sold-dec2025-not-sold-2026.csv` with 3 new columns: Warehouse Stock Total, Reserved Qty, Available Stock. 22 products have available_stock > 0 and product_id. | `reports/ledsone-uk/ledsone-uk-sold-dec2025-not-sold-2026.csv` | `evidence/piranav/ledsone-uk-dec2026-campaign-ready-products.md` | Pending commit — `piranavakanandigitweblanka-lgtm` | YES | NONE | See LEDSONE-UK-2026-12-01-005 for consolidated export | PASS |
+| LEDSONE-UK-2026-12-01-004 | Piranav asked to verify stock data accuracy. Confirmed `listings.shopify_listings.quantity` is Shopify-displayed qty (capped, NOT real warehouse). Re-queried using `inventory.physical_product_stock.quantity - reserved_quantity`. Overwrote `ledsone-uk-sold-dec2025-not-sold-2026.csv` with 3 new columns: Warehouse Stock Total, Reserved Qty, Available Stock. 22 products have available_stock > 0 and product_id. | `reports/ledsone-uk/ledsone-uk-sold-dec2025-not-sold-2026.csv` | `evidence/piranav/ledsone-uk-dec2026-campaign-ready-products.md` | Pending commit — `piranav-digit` | YES | NONE | See LEDSONE-UK-2026-12-01-005 for consolidated export | PASS |
 
 ---
 
@@ -506,7 +506,7 @@ Or as a table when multiple tasks exist in one session:
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
 |---|---|---|---|---|---|---|---|---|
-| LEDSONE-UK-2026-12-01-005 | Piranav asked to check combo product stock. Combo SKUs show 0 in physical_product_stock (stock lives at component level). Used `order_management.order_combo` to get component SKUs per combo → checked each component's stock → MIN(available/qty) > 0 filter. Found 97 unique combo SKUs (117 listing rows) with available stock. Combined with 1 pure single (PHSHF1PBRYB). Wrote consolidated 118-row campaign CSV with 16 columns including Components Stock breakdown. | `reports/ledsone-uk/ledsone-uk-dec2026-campaign-ready-products.csv` | `evidence/piranav/ledsone-uk-dec2026-campaign-ready-products.md` | Pending commit — `piranavakanandigitweblanka-lgtm` | YES | NONE | Piranav to review campaign CSV and commit all 2026-12-01 session files | PASS |
+| LEDSONE-UK-2026-12-01-005 | Piranav asked to check combo product stock. Combo SKUs show 0 in physical_product_stock (stock lives at component level). Used `order_management.order_combo` to get component SKUs per combo → checked each component's stock → MIN(available/qty) > 0 filter. Found 97 unique combo SKUs (117 listing rows) with available stock. Combined with 1 pure single (PHSHF1PBRYB). Wrote consolidated 118-row campaign CSV with 16 columns including Components Stock breakdown. | `reports/ledsone-uk/ledsone-uk-dec2026-campaign-ready-products.csv` | `evidence/piranav/ledsone-uk-dec2026-campaign-ready-products.md` | Pending commit — `piranav-digit` | YES | NONE | Piranav to review campaign CSV and commit all 2026-12-01 session files | PASS |
 
 **Prompt:** `prompts/discovery/ledsone-uk-dec2025-sold-campaign-ready-stock-check.md`
 **Validation:** `validation/piranav/ledsone-uk-dec2026-campaign-ready-products-validation.md`
@@ -1260,7 +1260,7 @@ Or as a table when multiple tasks exist in one session:
 | AIOS-2026-10-26-003 | LEDSone FR Shopify monthly sales 2025 vs 2026 using amount_paid (matches Shopify admin Oct €10,515.91 ✅) | N/A — query session | ledsone DB: order_management.orders + order_info WHERE sub_source_id IN (233,240) | Not committed | YES | None | N/A | PASS |
 | AIOS-2026-10-26-004 | LEDSone FR Google Ads cost 2025 vs 2026 — account_id=1266953046, blended ROAS 6.6x | N/A — query session | ledsone DB: google_ads.campaign_performance JOIN campaigns WHERE account_id='1266953046' | Not committed | YES | None | N/A | PASS |
 | AIOS-2026-10-26-005 | LEDSone FR Shopify refund data 2025 vs 2026 — 0.6% refund rate, €329.72 total 2026 | N/A — query session | ledsone DB: accounting.shopify_transactions WHERE type='refund' AND sub_source IN (233,240) | Not committed | YES | None | N/A | PASS |
-| AIOS-2026-10-26-006 | Full consolidated CSV — sales, orders, ads, refunds, net revenue 2025 vs 2026 | reports/ledsone-fr/ledsone-fr-shopify-sales-comparison-2025-vs-2026-2026-10-26.csv | reports/ledsone-fr/ folder (untracked) | Pending | YES | Not yet committed | Commit + push from piranav_aios/ — select piranavakanandigitweblanka-lgtm | OPEN |
+| AIOS-2026-10-26-006 | Full consolidated CSV — sales, orders, ads, refunds, net revenue 2025 vs 2026 | reports/ledsone-fr/ledsone-fr-shopify-sales-comparison-2025-vs-2026-2026-10-26.csv | reports/ledsone-fr/ folder (untracked) | Pending | YES | Not yet committed | Commit + push from piranav_aios/ — select piranav-digit | OPEN |
 
 ### 2026-10-26 — CONDUIT-DYN-01 — Conduit Sold Dynamic Reporting Month Fix
 
@@ -2148,7 +2148,7 @@ Or as a table when multiple tasks exist in one session:
 | AIOS-HK-2026-09-03-04 | Replace all Varmen references across 21 active AIOS docs (prompts, validation, handover, duplicate-risk, evidence, docs/ai-tools, docs/shopify, closure rules) | Multiple — see commit `bcd4c0a` | `git show bcd4c0a --stat` | `bcd4c0a` | YES | Historical closure/evidence entries from Jun–Jul 2026 left unchanged (dated records) | None | PASS |
 | AIOS-HK-2026-09-03-05 | Add Rule 6 to CLAUDE.md — always tell Piranav which GitHub account to select before every git push | `CLAUDE.md` | `git show 3fd2ffc` | `3fd2ffc` | YES | None | None | PASS |
 
-**Session Result: PASS** — All 5 tasks closed with evidence. No production changes. Varmen fully removed from active AIOS docs. Rule 6 live. All commits pushed to `piranavakanandigitweblanka-lgtm/piranav_aios`.
+**Session Result: PASS** — All 5 tasks closed with evidence. No production changes. Varmen fully removed from active AIOS docs. Rule 6 live. All commits pushed to `piranav-digit/piranav_aios`.
 
 ---
 
@@ -2437,7 +2437,7 @@ cd /var/www/dashboard-dm && git fetch origin && git checkout piranv-work -- back
 | SHOPIFY-FR-2026-09-07 | Commit + push ledsone-fr theme UI upgrades — bento-grid.liquid (section header/eyebrow/subtitle, card-index CSS var), daily-promotion.liquid, header.liquid | `shopify_projects/ledsone-fr-theme/sections/bento-grid.liquid`, `daily-promotion.liquid`, `snippets/header.liquid` | `git show 54712ba` | `54712ba` (piranav_aios main) | YES | Shopify CLI deploy still needed to push to live store | Run `shopify theme push` for ledsone-fr when ready | PASS |
 | DM-SUBMODULE-2026-09-07 | Update dm-dashboard submodule pointer to current piranv-work HEAD (30 commits ahead of main) | `dm-dashboard` (submodule ref) | `git show 54712ba` | `54712ba` (piranav_aios main) | YES | piranv-work not yet merged to dm-dashboard main | Merge piranv-work → main on dm-dashboard when Piranav approves | PASS |
 
-**Session Result: PASS** — 3 ledsone-fr Liquid files committed and pushed. dm-dashboard submodule pointer updated. Pushed to `piranavakanandigitweblanka-lgtm/piranav_aios` main at `54712ba`.
+**Session Result: PASS** — 3 ledsone-fr Liquid files committed and pushed. dm-dashboard submodule pointer updated. Pushed to `piranav-digit/piranav_aios` main at `54712ba`.
 
 ---
 
@@ -2661,7 +2661,7 @@ cd /var/www/dashboard-dm && git fetch origin && git checkout piranv-work -- back
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
 |---|---|---|---|---|---|---|---|---|
-| AIOS-2026-09-23-001 | Move GSC pages 2026.08.23 folder from Downloads into AIOS evidence/seo/ and register in AIOS docs | `evidence/seo/gsc-pages-2026-08-23/` | `evidence/seo/gsc-pages-2026-08-23/README.md` | Pending commit | YES | None | `git add` + commit + push (account: piranavakanandigitweblanka-lgtm) | PASS |
+| AIOS-2026-09-23-001 | Move GSC pages 2026.08.23 folder from Downloads into AIOS evidence/seo/ and register in AIOS docs | `evidence/seo/gsc-pages-2026-08-23/` | `evidence/seo/gsc-pages-2026-08-23/README.md` | Pending commit | YES | None | `git add` + commit + push (account: piranav-digit) | PASS |
 
 **All 7 AIOS assets completed:**
 - Prompt: `prompts/documentation/aios-reference-folder-import.md`
@@ -2725,7 +2725,7 @@ cd /var/www/dashboard-dm && git fetch origin && git checkout piranv-work -- back
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
 |---|---|---|---|---|---|---|---|---|
-| HOMINGMBH-GOOGLE-SIGNIN-2026-09-24 | Document completed Homingmbh.de Shopify Customer Google Sign-In + secure credential + trainee guide | `docs/homingmbh/shopify-google-sign-in/` | `evidence/piranav/homingmbh-shopify-google-signin-2026-09-24.md` | Pending commit | YES | None | Commit + push (account: piranavakanandigitweblanka-lgtm) | PASS |
+| HOMINGMBH-GOOGLE-SIGNIN-2026-09-24 | Document completed Homingmbh.de Shopify Customer Google Sign-In + secure credential + trainee guide | `docs/homingmbh/shopify-google-sign-in/` | `evidence/piranav/homingmbh-shopify-google-signin-2026-09-24.md` | Pending commit | YES | None | Commit + push (account: piranav-digit) | PASS |
 
 - Prompt: `prompts/implementation/shopify-customer-google-signin.md`
 - Evidence: `evidence/piranav/homingmbh-shopify-google-signin-2026-09-24.md`
@@ -2748,7 +2748,7 @@ cd /var/www/dashboard-dm && git fetch origin && git checkout piranv-work -- back
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
 |---|---|---|---|---|---|---|---|---|
-| HOMINGMBH-GSC-SOP-2026-09-24 | Add Homing GmbH GSC Screenshot Training SOP to AIOS | `docs/homingmbh/google-search-console/HomingMBH_GSC_Screenshot_Training_SOP.docx` | `evidence/piranav/homingmbh-gsc-sop-2026-09-24.md` | Pending commit | YES | None | Commit + push (account: piranavakanandigitweblanka-lgtm) | PASS |
+| HOMINGMBH-GSC-SOP-2026-09-24 | Add Homing GmbH GSC Screenshot Training SOP to AIOS | `docs/homingmbh/google-search-console/HomingMBH_GSC_Screenshot_Training_SOP.docx` | `evidence/piranav/homingmbh-gsc-sop-2026-09-24.md` | Pending commit | YES | None | Commit + push (account: piranav-digit) | PASS |
 
 - Prompt: `prompts/documentation/homingmbh-gsc-sop-aios-update.md`
 - Evidence: `evidence/piranav/homingmbh-gsc-sop-2026-09-24.md`
@@ -2771,7 +2771,7 @@ cd /var/www/dashboard-dm && git fetch origin && git checkout piranv-work -- back
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
 |---|---|---|---|---|---|---|---|---|
-| SAJE-SCOPE-2026-09-25-PHASES1-4A | Sajeepan Non-Sale Product Scope — Discovery through Business Rule Evidence | `evidence/sajeepan/` | `evidence/sajeepan/sajeepan-nonsale-level4a-business-rule-evidence-2026-09-25.md` | Pending commit | YES | None | Commit + push (account: piranavakanandigitweblanka-lgtm) | PASS |
+| SAJE-SCOPE-2026-09-25-PHASES1-4A | Sajeepan Non-Sale Product Scope — Discovery through Business Rule Evidence | `evidence/sajeepan/` | `evidence/sajeepan/sajeepan-nonsale-level4a-business-rule-evidence-2026-09-25.md` | Pending commit | YES | None | Commit + push (account: piranav-digit) | PASS |
 | SAJE-SCOPE-2026-09-25-LEVEL4C | Ads Product Scope — System + Page Design (design only, no implementation) | `docs/dm-dashboard/ads-product-scope-level4c-design-2026-09-25.md` | `validation/piranav/sajeepan-ads-scope-level4c-validation-2026-09-25.md` | Pending commit | YES | 5 open decisions require Piranav/GPT sign-off before Level 5 | Get decisions → Level 5 implementation | PASS |
 | DM-GPT-BRIEF-2026-09-25 | DM Dashboard GPT Briefing document | `docs/dm-dashboard/dm-dashboard-gpt-brief-2026-09-25.md` | same file | Pending commit | YES | None | Share with GPT when briefing | PASS |
 
@@ -3658,7 +3658,7 @@ Automated scheduled task fired at 03:13 UTC. No live user present. Task: fetch S
 | Task | Fix hidden "Sale price £0.00" and promo codes (LEDCL10%, SAVESJ15) rendering in product page HTML for non-qualifying products |
 | Asset Path | `shopify_projects/ledsone-uk-theme/snippets/price.liquid`, `shopify_projects/ledsone-uk-theme/snippets/pk-discount-banner.liquid` |
 | Evidence Path | `organic-discovery/04_GA-01_hidden-zero-price-promo-text/evidence/GA-01_root-cause-investigation_2026-10-06.md`, `GA-01_sale-price-zero-baseline_2026-10-06.md`, `GA-01_post-fix-verification_2026-10-06.md` |
-| GitHub / Commit | Committed and pushed to `piranavakanandigitweblanka-lgtm/piranav_aios` main — see git log for 2026-10-06 |
+| GitHub / Commit | Committed and pushed to `piranav-digit/piranav_aios` main — see git log for 2026-10-06 |
 | Queryability Result | YES |
 | Blockers | Type D data issue (9 products with wrong compare_at_price) is a separate pending task |
 | Next Step | Separate task: data audit to correct compare_at_price for all affected products |
@@ -5595,7 +5595,7 @@ READ-ONLY Shopify access. No product writes. No production deployment. No git pu
 **Files modified:** `muguntha_budget_alerts.py`, `muguntha_budget_change_monitor.py`, `main.py`, `capability/muguntha-budget-alert-system.md`, `PROMPT_REGISTER.md`  
 **Security:** READ-ONLY Google Ads confirmed — no UPDATE/INSERT/DELETE to google_ads.* tables  
 **Commit:** Not yet — awaiting Piranav approval  
-**Next step:** Piranav to commit + push dm-dashboard (account: websitetecteam-arch), then commit + push AIOS docs (account: piranavakanandigitweblanka-lgtm)
+**Next step:** Piranav to commit + push dm-dashboard (account: websitetecteam-arch), then commit + push AIOS docs (account: piranav-digit)
 
 ---
 
@@ -5708,7 +5708,7 @@ READ-ONLY Shopify access. No product writes. No production deployment. No git pu
 - Theme integration path documented ✓
 - Mega menu experiment cleanly cancelled ✓
 - All AIOS evidence/validation files written ✓
-- Pending: D3/D4/D5 decisions, transformer product tagging, theme wiring approval, git commit + push (piranavakanandigitweblanka-lgtm)
+- Pending: D3/D4/D5 decisions, transformer product tagging, theme wiring approval, git commit + push (piranav-digit)
 
 ---
 
@@ -5749,7 +5749,7 @@ READ-ONLY Shopify access. No product writes. No production deployment. No git pu
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
 |---|---|---|---|---|---|---|---|---|
-| AIOS-REPO-2026-12-01-001 | Register `ledsone-tech/Piranav-work` repo across AIOS files. Updated CLAUDE.md (repo map, Rule 5, Rule 6), source-map/README.md, PROMPT_REGISTER.md. New prompt saved. | `CLAUDE.md`, `source-map/README.md` | `evidence/piranav/piranav-work-repo-registered-2026-12-01.md` | Pending commit — `piranavakanandigitweblanka-lgtm` | YES | NONE | Piranav to commit all 2026-12-01 files | PASS |
+| AIOS-REPO-2026-12-01-001 | Register `ledsone-tech/Piranav-work` repo across AIOS files. Updated CLAUDE.md (repo map, Rule 5, Rule 6), source-map/README.md, PROMPT_REGISTER.md. New prompt saved. | `CLAUDE.md`, `source-map/README.md` | `evidence/piranav/piranav-work-repo-registered-2026-12-01.md` | Pending commit — `piranav-digit` | YES | NONE | Piranav to commit all 2026-12-01 files | PASS |
 
 **Prompt:** `prompts/documentation/register-new-repo-in-aios.md`
 **Validation:** `validation/piranav/piranav-work-repo-registered-2026-12-01.md`
@@ -5784,7 +5784,7 @@ READ-ONLY Shopify access. No product writes. No production deployment. No git pu
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
 |---|---|---|---|---|---|---|---|---|
-| LEDSONE-US-XMAS-2026-12-02-001 | Built full `xmas-sale-banner.liquid` snippet from scratch for LEDSone US product pages. Banner shows Christmas sale with coupon code copy functionality. Two variants: single banner (XMAX15, 15% off all products) and carousel (XMAX15 + XMAXBULB, 20% off $150+ bulbs). Later in session corrected coupon code typo `XMAS15` → `XMAX15` in HTML, copy button onclick, aria-label and comment block. | `shopify_projects/ledsone us/snippets/xmas-sale-banner.liquid` | `evidence/shopify/ledsone-us-xmas-banner-coupon-fix-2026-12-02.md` | Commits `6368927` (build) + `0877d03` (typo fix) — `piranavakanandigitweblanka-lgtm` | YES | NONE | Upload via Shopify CLI to LEDSone US theme | PASS |
+| LEDSONE-US-XMAS-2026-12-02-001 | Built full `xmas-sale-banner.liquid` snippet from scratch for LEDSone US product pages. Banner shows Christmas sale with coupon code copy functionality. Two variants: single banner (XMAX15, 15% off all products) and carousel (XMAX15 + XMAXBULB, 20% off $150+ bulbs). Later in session corrected coupon code typo `XMAS15` → `XMAX15` in HTML, copy button onclick, aria-label and comment block. | `shopify_projects/ledsone us/snippets/xmas-sale-banner.liquid` | `evidence/shopify/ledsone-us-xmas-banner-coupon-fix-2026-12-02.md` | Commits `6368927` (build) + `0877d03` (typo fix) — `piranav-digit` | YES | NONE | Upload via Shopify CLI to LEDSone US theme | PASS |
 
 **Prompt:** N/A — custom snippet build, check previous session evidence for full prompt
 **Validation:** Visual check: banner shows `XMAX15`, copy button copies `XMAX15`, carousel slides correctly on bulb collection pages
@@ -6503,7 +6503,7 @@ The logs were checked for secrets before committing: none found.
 | Field | Value |
 |---|---|
 | Requirement ID | AIOS-GH-RENAME-2026-12-30-001 |
-| Task | Piranav renamed GitHub account `piranavakanandigitweblanka-lgtm` → `piranav-digit` (confirmed by GitHub API: new 200, old 404). AIOS remote set to `https://github.com/piranav-digit/piranav_aios.git` (ls-remote OK). Old name replaced in 18 living reference files (CLAUDE.md Repo Map + Rules 5/6, README, START_HERE, source-map, prompts/gpt-platform-context.md, workflows/sajeepan-daily.yml, docs/*) and in memory `piranav-workflow-rules.md` |
+| Task | Piranav renamed GitHub account `piranav-digit` → `piranav-digit` (confirmed by GitHub API: new 200, old 404). AIOS remote set to `https://github.com/piranav-digit/piranav_aios.git` (ls-remote OK). Old name replaced in 18 living reference files (CLAUDE.md Repo Map + Rules 5/6, README, START_HERE, source-map, prompts/gpt-platform-context.md, workflows/sajeepan-daily.yml, docs/*) and in memory `piranav-workflow-rules.md` |
 | Asset path | `CLAUDE.md` |
 | Evidence path | this row |
 | GitHub commit | see git log (aios 2026-12-30 github username rename) |

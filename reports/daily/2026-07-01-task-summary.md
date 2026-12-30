@@ -232,7 +232,7 @@ Stops all events inside `lbx-wrap` from reaching the `product-modal` element. Ba
 - Pushed to `origin/main`
 
 **Commit hash:** `c1c1ae5`
-**Remote:** `https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios.git`
+**Remote:** `https://github.com/piranav-digit/piranav_aios.git`
 
 **Status:** ✅ PASS
 

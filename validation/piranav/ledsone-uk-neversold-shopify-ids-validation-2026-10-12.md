@@ -18,7 +18,7 @@
 | Active status filter | PASS | `status = 'active'` applied — archived/draft excluded |
 | Missing products flagged | PASS | Row 50 (no active listing) and Row 70 (no SKU) both flagged in `notes` column |
 | CSV format | PASS | Comma-separated, UTF-8 BOM, opens correctly in Excel |
-| Committed to git | PASS | Commit `1c490c2` on `piranavakanandigitweblanka-lgtm/piranav_aios` main |
+| Committed to git | PASS | Commit `1c490c2` on `piranav-digit/piranav_aios` main |
 
 ---
 

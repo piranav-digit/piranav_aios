@@ -424,4 +424,4 @@ Check again on **5 Nov 2026** (7 days after fix):
 ## Sheet Response
 - **Column I:** `DONE`
 - **Column J:** `GA4 double counting fixed 28 Oct. Both Infinite Google Ads + Google & YouTube were sending purchase events to GA4 (same GA4 ID G-YXN7NVRK1K) — every order counted twice. GA4 showed £66,938 vs Shopify £38,288 (7 days, 1.75x). Fix: removed GA4 measurement ID from Infinite Google Ads → Setup GA4. Google Ads server-side tracking unaffected. Verify 5 Nov — UUID rows should disappear from GA4 transactions.`
-- **Column K:** `https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios/blob/main/bot-tasks/C5-ga4-tracking/C5-GA4-Tracking-Investigation-2026-10-28-FINAL.docx`
+- **Column K:** `https://github.com/piranav-digit/piranav_aios/blob/main/bot-tasks/C5-ga4-tracking/C5-GA4-Tracking-Investigation-2026-10-28-FINAL.docx`

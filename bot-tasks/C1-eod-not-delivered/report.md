@@ -28,7 +28,7 @@ EOD late — was completing SKU stock lookup fix and combo ambiguity resolution 
 
 **Column K (proof link):**
 ```
-https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios/commit/b082f57
+https://github.com/piranav-digit/piranav_aios/commit/b082f57
 ```
 
 ## Screenshots

@@ -309,7 +309,7 @@ Per `evidence/README.md`:
 Git commit hash: e5754fe
 Push date:       2026-06-30
 Branch:          main → origin/main
-Remote:          origin (https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios.git)
+Remote:          origin (https://github.com/piranav-digit/piranav_aios.git)
 Pushed by:       Piranav (explicit instruction given — Rule 11 satisfied)
 ```
 

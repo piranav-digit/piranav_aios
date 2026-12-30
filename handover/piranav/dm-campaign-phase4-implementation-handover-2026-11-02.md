@@ -78,7 +78,7 @@ git add PROMPT_REGISTER.md
 git commit -m "aios(2026-11-02): Phase 4 MUGA-BRAS review cycle docs — evidence, validation, capability update, handover"
 ```
 
-**Select account: `piranavakanandigitweblanka-lgtm` in the GitHub popup.**
+**Select account: `piranav-digit` in the GitHub popup.**
 
 ---
 

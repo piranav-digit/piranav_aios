@@ -21,9 +21,9 @@ Add Requirement 3 "Revenue Protection & PPC Actions" tab to the Sajeepan Google 
 - No GPT review evidence — GPT REVIEW EVIDENCE MISSING
 
 ## GitHub Path / Commit
-Repo: https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios
+Repo: https://github.com/piranav-digit/piranav_aios
 Commit: `717f3d8bc8f48d46213b805abee68efa292a3022`
-Direct: https://github.com/piranavakanandigitweblanka-lgtm/piranav_aios/commit/717f3d8
+Direct: https://github.com/piranav-digit/piranav_aios/commit/717f3d8
 
 ## What R3 Delivers
 | Section | Feature | DB Source |

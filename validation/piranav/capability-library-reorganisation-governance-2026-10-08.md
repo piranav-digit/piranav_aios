@@ -67,4 +67,4 @@
 
 All physical moves verified. All references updated. Governance rules embedded in both existing prompt files. No new files created unnecessarily. No duplicate truth created.
 
-**Remaining action:** Write closure/README.md entry. Then commit (account: `piranavakanandigitweblanka-lgtm`).
+**Remaining action:** Write closure/README.md entry. Then commit (account: `piranav-digit`).

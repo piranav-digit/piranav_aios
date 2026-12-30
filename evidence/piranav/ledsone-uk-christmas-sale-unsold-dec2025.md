@@ -85,4 +85,4 @@ Pull all LEDSone UK active Shopify listings that were on sale (compare_price > p
 
 ## GitHub / Commit
 
-Pending commit — AIOS docs to be committed to `piranavakanandigitweblanka-lgtm/piranav_aios`
+Pending commit — AIOS docs to be committed to `piranav-digit/piranav_aios`
