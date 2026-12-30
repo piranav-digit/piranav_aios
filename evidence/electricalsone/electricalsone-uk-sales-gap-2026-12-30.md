@@ -70,3 +70,9 @@ Top: LDMG125E278 (516 other / 0 ES), LHSHE27GB (505), LDSSTRE274 (451), CL2RBM (
 Product titles come from the parent row via `listings.shopify_listings_parent_child_mapping` (child rows only hold variant titles).
 
 **Output:** `reports/electricalsone/electricalsone-listed-not-selling-uk-2026-12-30.xlsx`
+
+### Stock added (2026-12-30)
+Source `listings.shopify_listings.quantity` (Electricalsone Shopify stock, synced ~05:33 UTC; matches warehouse 1 qty − reserved, e.g. CL2RBM 1706−3=1703).
+- Zero-ES-sales sheet: **260 / 1,731 SKUs out of stock on ES** (6,707 other-platform units); **1,471 in stock but not selling**.
+- Some-ES-sales sheet: 18 / 221 out of stock (717 units).
+- Top SKU LDMG125E278 = 0 ES stock (warehouse 10 holds 502) → root cause for that SKU.
