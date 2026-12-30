@@ -6475,10 +6475,10 @@ The logs were checked for secrets before committing: none found.
 | Task | Re-clone missing `dm-dashboard/`, sync + push `piranv` to `main` (7c556d11), explain repo structure and the Product-Level Performance (FR) classification/columns, add a Product ID column (table + CSV + search) |
 | Asset path | `prompts/Thivajini/req2-add-product-id-column-2026-12-30.md` |
 | Evidence path | `evidence/Thivajini/req2-product-id-column-2026-12-30.md` |
-| GitHub commit | dm-dashboard `piranv` `79897387` (NOT pushed); AIOS docs: see git log |
+| GitHub commit | dm-dashboard `piranv` `79897387` — PUSHED 2026-12-30; AIOS docs: see git log |
 | Queryability | YES |
 | Blockers | None |
-| Next step | Piranav: browser check on local dashboard, then "push" (account `websitetecteam-arch`) and PR to `main`. Optional follow-up: fix "orders + zero cost → High Priority Cut", move thresholds to settings, use latest data date as "to" |
+| Next step | Piranav: confirm browser check, open PR `piranv` → `main` (merge deploys). Optional follow-up: fix "orders + zero cost → High Priority Cut", move thresholds to settings, use latest data date as "to" |
 
 | # | Asset | Status |
 |---|---|---|
@@ -6487,11 +6487,11 @@ The logs were checked for secrets before committing: none found.
 | 3 | Capability | N/A — small column addition, no new capability |
 | 4 | Closure | DONE |
 | 5 | PROMPT_REGISTER | DONE — new row |
-| 6 | Validation | DONE — `validation/piranav/thivajini-req2-product-id-column-2026-12-30.md` (7 PASS / 2 PENDING) |
+| 6 | Validation | DONE — `validation/piranav/thivajini-req2-product-id-column-2026-12-30.md` (8 PASS / 1 PENDING) |
 | 7 | Source-map | N/A — dm-dashboard already listed; no new data source |
 | 8 | Docs | N/A — `docs/dm-dashboard-dev-knowledge.md` update offered, not requested |
 | 9 | Handover | N/A — Piranav's own task |
 | 10 | Reports | N/A |
 | 11 | Duplicate-risk | N/A — existing `req2-availability-fix` prompt covers a different fix |
 
-**Status:** OPEN — code committed; browser check and push pending
+**Status:** OPEN — pushed to `piranv`; browser check confirmation and PR to `main` pending

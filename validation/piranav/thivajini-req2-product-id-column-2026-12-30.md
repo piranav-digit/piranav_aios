@@ -9,7 +9,7 @@
 | 5 | CSV header and row order match | PASS — `Product ID` second in both |
 | 6 | Real ID format confirmed from DB | PASS — `shopify_zz_<pid>_<vid>` |
 | 7 | Committed on `piranv`, not `main` | PASS — `79897387` |
-| 8 | Browser check on local dashboard | PENDING — not run (backend start against live DB takes ~3 min; run before merge) |
-| 9 | Pushed | PENDING — waiting for Piranav |
+| 8 | Browser check on local dashboard | PENDING — local servers started (health ok, background jobs off); Piranav did not report the result before pushing |
+| 9 | Pushed | PASS — `7c556d11..79897387 piranv -> piranv` on Piranav's instruction |
 
-Overall: 7 PASS / 2 PENDING
+Overall: 8 PASS / 1 PENDING
