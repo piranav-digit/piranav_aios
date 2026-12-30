@@ -6556,6 +6556,6 @@ The logs were checked for secrets before committing: none found.
 | 10 | Reports | N/A |
 | 11 | Duplicate-risk | N/A — no existing DM-owned plan (checked prompts/docs/implementation) |
 
-**Build update (2026-12-30):** approved (all pages, separate, UK only, same bands, red warning) and built in 5 commits on dm-dashboard `piranv`: `517dd17b`, `02ebc9e8`, `38552c1c`, `6723d827`, `0e825047` (NOT pushed). Evidence `evidence/sajeepan/dm-owned-products-build-2026-12-30.md`; validation `validation/piranav/sajeepan-dm-owned-products-2026-12-30.md` (9 PASS / 1 PENDING — browser check PASS); capability `capability/2026/12/2026-12-30/dm-dashboard-staff-owned-products-in-shared-campaigns.md`.
+**Build update (2026-12-30):** approved (all pages, separate, UK only, same bands, red warning) and built in 5 commits on dm-dashboard `piranv`: `517dd17b`, `02ebc9e8`, `38552c1c`, `6723d827`, `0e825047` — PUSHED 2026-12-30 as piranav-digit. Evidence `evidence/sajeepan/dm-owned-products-build-2026-12-30.md`; validation `validation/piranav/sajeepan-dm-owned-products-2026-12-30.md` (10 PASS); capability `capability/2026/12/2026-12-30/dm-dashboard-staff-owned-products-in-shared-campaigns.md`.
 
-**Status:** OPEN — built, tested, browser check PASS; push + PR pending
+**Status:** OPEN — pushed to `piranv`; PR `piranv` → `main` pending (merge deploys)
