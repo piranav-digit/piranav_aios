@@ -300,7 +300,7 @@ ACTIVE — first version created 2026-07-01. Recovered from 10 sessions (2026-06
 | 2026-12-04 | `ledsone-de-xmas-badge-collection-toggle` | shopify | `prompts/shopify/ledsone-de-xmas-badge-collection-toggle.md` | LEDE-2026-12-04-001 | ACTIVE |
 | 2026-12-08 | `ledsone-uk-show-out-of-stock-variants` | shopify | `prompts/shopify/ledsone-uk-show-out-of-stock-variants.md` | LEDSONE-UK-OOS-VARIANT-2026-12-08-001 | ACTIVE |
 | 2026-12-08 | `electricalsone-ga4-organic-revenue-verification` | discovery | `prompts/discovery/electricalsone-ga4-organic-revenue-verification.md` | ES-GA4-2026-12-08-001 | ACTIVE |
-| 2026-12-08 | `piranav-work-daily-log-update` | documentation | `prompts/documentation/piranav-work-daily-log-update.md` | PWORK-LOG-2026-12-08-001 | ACTIVE |
+| 2026-12-08 | `piranav-work-daily-log-update` | documentation | `prompts/documentation/piranav-work-daily-log-update.md` | PWORK-LOG-2026-12-08-001 | ACTIVE — Variant B 2026-12-30 (STAFF-HOMEPAGE-2026-12-30-001): staff home page (cppc-sandbox-viewer) job checks + daily report drafts from AIOS git/closure, under the 400-character box limit |
 | 2026-12-08 | `shopify-theme-architecture-discovery` | shopify | `prompts/shopify/shopify-theme-architecture-discovery.md` | ES-THEME-2026-12-08-001 | ACTIVE — reusable for any theme |
 | 2026-12-08 | `shopify-cheapest-variant-default-audit` | shopify | `prompts/shopify/shopify-cheapest-variant-default-audit.md` | ES-CHEAPVAR-2026-12-08-001 | ACTIVE — read-only audit + Phase 2 implementation-plan prompt, reusable for any theme |
 | 2026-12-09 | `shopify-breadcrumb-primary-category-fix` | shopify | `prompts/shopify/shopify-breadcrumb-primary-category-fix.md` | ES-BREADCRUMB-2026-12-09-001 | ACTIVE — reusable for any Shopify theme |

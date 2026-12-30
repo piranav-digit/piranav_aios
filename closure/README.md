@@ -6433,3 +6433,34 @@ The logs were checked for secrets before committing: none found.
 | Assets | Prompt NEW · Evidence/Validation in closure + doc · Capability N/A · Source-map N/A · Handover N/A · Reports N/A · Duplicate-risk N/A (no existing FAQ prompt) |
 
 **Status:** PASS
+
+---
+
+## Session: 2026-12-30 (cont.) — Staff home page: job line check + daily reports (22–30 Dec)
+
+| Field | Value |
+|---|---|
+| Requirement ID | STAFF-HOMEPAGE-2026-12-30-001 |
+| Task | Read Piranav's staff home page (cppc-sandbox-viewer, from a PDF because the page needs sign-in), answer the "Is the job line right?" check (dashboard Yes + Discord `right`), draft day reports for 22, 23, 24, 29 and 30 Dec from AIOS git/closure, each about 320 characters or less (box limit about 400) |
+| Asset path | `prompts/documentation/piranav-work-daily-log-update.md` (Variant B) |
+| Evidence path | `evidence/piranav/staff-homepage-checks-daily-reports-2026-12-30.md` |
+| GitHub commit | see git log (aios 2026-12-30 staff home page) |
+| Queryability | YES — page + PDF in source-map; drafts trace to git/closure |
+| Blockers | None |
+| Next step | Piranav sends `right` in Discord; refresh the dashboard after about 1 hour to confirm "0 to check" and the missing-day banner cleared; decide 25 / 28 Dec |
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | DONE — extended the existing prompt (Variant B), not a new file. Saved after the task: casual request, no GPT prompt given up front |
+| 2 | Evidence | DONE |
+| 3 | Capability | N/A — no new system capability |
+| 4 | Closure | DONE |
+| 5 | PROMPT_REGISTER | DONE — existing row `piranav-work-daily-log-update` extended |
+| 6 | Validation | DONE — `validation/piranav/staff-homepage-checks-daily-reports-2026-12-30.md` (7 PASS / 2 PENDING / 1 N/A) |
+| 7 | Source-map | DONE — staff home page + PDF row added under External Evidence Source Files |
+| 8 | Docs | N/A |
+| 9 | Handover | N/A — Piranav's own task |
+| 10 | Reports | N/A — answers typed into an external tool, not a report |
+| 11 | Duplicate-risk | N/A — extended the existing prompt; no parallel file |
+
+**Status:** PASS

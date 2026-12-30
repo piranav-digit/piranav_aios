@@ -175,6 +175,7 @@ Source map FAILS if: a task evidence path cannot be resolved using this map.
 |---|---|---|---|---|
 | Screaming Frog crawl export | `C:\Users\PC\Downloads\Robesan - DigitWeb Lanka.xlsx` | NO — Downloads folder | Original 429 crawl data for LEDSone US (117 URLs). Sheet2 = "Internal Link Error - 429 Error". | YES — preserve as original evidence |
 | 429 Investigation Report | `C:\Users\PC\Downloads\LEDSone_US_HTTP_429_Investigation_Report.pdf` | NO — Downloads folder | Full investigation report (19 Oct 2026): Screaming Frog vs GSC vs PowerShell findings, Evidence A–K. | YES — preserve as original evidence |
+| Staff home page (CPPC) | `https://cppc-sandbox-viewer.vercel.app/tech/piranavan` + PDF copy `C:\Users\PC\Downloads\Piranavan_ home page.pdf` | NO — external page (needs a work-email code sign-in); PDF in Downloads | Piranav's job line, Claude job checks, My day, daily report, 7/14/28-day numbers, feedback. Discord twin: ledsone Engine "Company Brain Bot". Added 2026-12-30 (STAFF-HOMEPAGE-2026-12-30-001) | YES — read-only |
 
 AIOS evidence derived from these files: `evidence/shopify/ledsone-us/ledsone-us-429-investigation-2026-10-19.md`
 

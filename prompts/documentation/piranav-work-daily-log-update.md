@@ -24,3 +24,17 @@ Update the Piranav-work daily work log repo with every session completed since t
 - New dated log files + copied source files in `Piranav-work/`
 - Local commit hash in Piranav-work
 - AIOS evidence + validation + closure row in `piranav_aios/`
+
+---
+
+## Variant B — Staff home page (cppc-sandbox-viewer) daily report + job checks (added 2026-12-30, STAFF-HOMEPAGE-2026-12-30-001)
+
+Use when Piranav shares the staff home page (`https://cppc-sandbox-viewer.vercel.app/tech/piranavan`, sign-in by work-email code, so Claude cannot fetch it — ask for a PDF/screenshot) or the matching Discord "Company Brain Bot" check.
+
+1. **Read the page** from the PDF/screenshot: job line, job cards (checks), My day, Your daily report (date shown top-right = the report the note box attaches to), missing-day banner, 7/14/28-day numbers.
+2. **Answer job checks:** the "Is the job line right?" check needs Piranav's own confirmation of the job line. Dashboard: tick "I opened it and checked" → Yes. Discord reply: `right` / `wrong A` (cannot sign in) / `wrong B` (wrong job line) / `wrong C` (job missing) / `skip`.
+3. **Draft day reports from AIOS only:** for each missing date run `git log --since/--until` in `piranav_aios/`, in `Piranav-work/`, and in `dm-dashboard/` with `--author=Piranav` (exclude other people's commits), and read the `closure/README.md` sessions for that date. No invented work. Days with no records → say so (holiday / write from memory).
+4. **Fit the box limit:** text boxes cut at about 400 characters → give one-paragraph versions of about 320 characters or less per day.
+5. **Right box per day:** "Anything missing?" adds a note to the report date shown in that card only. Today goes in **My day** → Send my day. Past missing days go in the usual daily report tool ("where you do it now"), not on this page.
+
+**Expected output:** check answer, paste-ready texts for each day of about 320 characters or less, an evidence + validation file and a closure row.
