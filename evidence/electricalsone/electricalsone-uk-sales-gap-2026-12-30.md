@@ -76,3 +76,6 @@ Source `listings.shopify_listings.quantity` (Electricalsone Shopify stock, synce
 - Zero-ES-sales sheet: **260 / 1,731 SKUs out of stock on ES** (6,707 other-platform units); **1,471 in stock but not selling**.
 - Some-ES-sales sheet: 18 / 221 out of stock (717 units).
 - Top SKU LDMG125E278 = 0 ES stock (warehouse 10 holds 502) → root cause for that SKU.
+
+### Best listing columns added (2026-12-30)
+Per SKU: best platform, account, listing ID (ASIN / eBay item / Shopify product), units, share % — all 1,952 SKUs matched.
