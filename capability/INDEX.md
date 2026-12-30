@@ -17,7 +17,7 @@
 - [2026-08 — Dashboard + Shopify Ops (16 capabilities)](#2026-08)
 - [2026-09 — AI Assistants + SEO + DM Dashboard (41 capabilities)](#2026-09)
 - [2026-10 — Conduit + Shopify Fixes + Legal + DM Dashboard (11 capabilities)](#2026-10)
-- [2026-12 — dm-dashboard Promotion Automation + Shopify seasonal banners / AI schema (2 capabilities)](#2026-12)
+- [2026-12 — dm-dashboard Promotion Automation + Shopify seasonal banners / AI schema + staff-owned products in DM campaigns (3 capabilities)](#2026-12)
 - [DATE-UNCLEAR / REVIEW REQUIRED](#date-unclear--review-required)
 - [Duplicate Decisions Log](#duplicate-decisions-log)
 - [October 2026 Capability Coverage](#october-2026-capability-coverage)
@@ -34,6 +34,7 @@ Total: 2 capabilities | Staff: piranav
 |---|---|---|---|
 | 2026-12-01 | dm-dashboard Promotion Automation — Run-Based Scan | `capability/2026/12/2026-12-01/dm-promotion-automation-run-scan.md` | ACTIVE |
 | 2026-12-23 | Shopify date-scheduled seasonal banners + AI-search structured data (Umino) | `capability/2026/12/2026-12-23/shopify-seasonal-banners-and-ai-schema.md` | ACTIVE |
+| 2026-12-30 | dm-dashboard staff-owned products inside shared DM campaigns (Sajeepan R1–R4) | `capability/2026/12/2026-12-30/dm-dashboard-staff-owned-products-in-shared-campaigns.md` | ACTIVE |
 
 ---
 
