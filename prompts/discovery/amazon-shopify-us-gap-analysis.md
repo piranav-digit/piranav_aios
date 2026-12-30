@@ -81,3 +81,6 @@ Using the ledsone DB (order_management + listings schemas), last [N] months:
 ```
 
 **Notes:** `item_quantity` is varchar — cast with regexp cleanup, default 1. Result is large (8k+ rows) — MCP output spills to a tool-results file; parse it with Python → openpyxl.
+
+### Variant B2 — Listed on target store but sale went to other platforms (2026-12-30)
+Requirement wording to watch for: "store HAS the listing but other platforms got the sale". Start from the target store's ACTIVE sellable SKUs (`all_list=1`), LEFT JOIN UK sales, split units into target-store (its own sub_source) vs Amazon / eBay / other Shopify sites, keep rows where other units > 0. Two sheets: target 0 sales, target some sales. Child rows only hold variant titles: get the product title / ID / handle from the parent via `listings.shopify_listings_parent_child_mapping` (child_id → parent_id). **Confirm which direction (listed vs not listed) before running.**

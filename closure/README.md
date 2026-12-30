@@ -6397,7 +6397,8 @@ The logs were checked for secrets before committing: none found.
 | GitHub commit | see git log (aios 2026-12-30 electricalsone UK sales gap) |
 | Queryability | YES — SQL in prompt Variant B |
 | Blockers | None |
-| Next step | Piranav to pick which gap SKUs to list on Electricalsone (start with 281 SKUs at 50+ units, 131 already draft) |
+| Correction | First report used the wrong rule (not listed on ES). Correct requirement = listed on ES but sale went to other platforms → `reports/electricalsone/electricalsone-listed-not-selling-uk-2026-12-30.xlsx` (1,731 SKUs, 0 ES sales, 46,658 other-platform units) |
+| Next step | Piranav to review the top zero-ES-sales SKUs (price / visibility / Google Shopping feed on Electricalsone) |
 
 | # | Asset | Status |
 |---|---|---|

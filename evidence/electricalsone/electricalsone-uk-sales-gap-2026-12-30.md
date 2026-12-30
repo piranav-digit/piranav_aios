@@ -49,3 +49,24 @@ Which products sold on Amazon UK, eBay UK and our UK websites in the last 6 mont
 ## Caveats
 - Combo SKUs (`A+B+C`) are matched as the whole string; a combo may be absent even if its parts are listed on Electricalsone.
 - Website = other UK Shopify stores (ledsone, dcvoltage-2, vintage-light-web, 045e77-2 BesBet).
+
+---
+
+## CORRECTION — Piranav's actual requirement (2026-12-30)
+
+The section above answers "sold elsewhere, NOT listed on Electricalsone". Piranav's requirement is **"listed on Electricalsone (active) but Electricalsone did not get the sale — other platforms did"**. The first report is kept as a by-product (listing-gap ideas) but is NOT the answer.
+
+**Corrected rule:** Electricalsone active sellable SKU (`all_list=1`) AND UK sales on Amazon / eBay / other Shopify sites in 2026-06-30 → 2026-12-30; Electricalsone Shopify sales = sub_source 112. Same status exclusions.
+
+| Metric | Value |
+|---|---|
+| ES active sellable SKUs | 3,364 |
+| ES SKUs with any ES Shopify sale | 236 (1,246 units) |
+| **Listed on ES, 0 ES sales, other platforms sold** | **1,731 SKUs / 46,658 units** (Amazon 12,113 / eBay 14,970 / Web 19,575) |
+| Listed on ES, some ES sales, others sold too | 221 SKUs |
+| Listed on ES, no sales anywhere | 1,397 SKUs |
+
+Top: LDMG125E278 (516 other / 0 ES), LHSHE27GB (505), LDSSTRE274 (451), CL2RBM (408), LDCWA65HB22156PK (369).
+Product titles come from the parent row via `listings.shopify_listings_parent_child_mapping` (child rows only hold variant titles).
+
+**Output:** `reports/electricalsone/electricalsone-listed-not-selling-uk-2026-12-30.xlsx`

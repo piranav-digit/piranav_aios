@@ -11,3 +11,11 @@
 | xlsx opens, 2 sheets, header + 8,239 rows | PASS |
 
 **Overall:** PASS
+
+## Corrected report — listed on ES, not selling
+| Check | Result |
+|---|---|
+| Zero-ES SKUs: summary count = sheet rows | 1,731 PASS |
+| Amazon + eBay + Web = other total (12,113 + 14,970 + 19,575) | 46,658 PASS |
+| Parent title matched for every exported SKU | 1,952 / 1,952 PASS |
+| ES active + zero sales + other sold + dead + ES-sold reconciles (1,731 + 1,397 + 236 = 3,364) | PASS |
