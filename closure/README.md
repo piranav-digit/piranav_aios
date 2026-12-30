@@ -6526,3 +6526,34 @@ The logs were checked for secrets before committing: none found.
 | 11 | Duplicate-risk | N/A |
 
 **Status:** PASS
+
+---
+
+## Session: 2026-12-30 (cont.) — Sajeepan: campaign check + DM-owned products plan
+
+| Field | Value |
+|---|---|
+| Requirement ID | DMDASH-SJ-DMOWNED-2026-12-30-001 |
+| Task | (1) Read Sajeepan R1–R4 + Lens pages; (2) verify his campaign list against live Google Ads (8 ENABLED SAJEEPAN UK campaigns correct; 2 DC Voltage SJDCGB campaigns outside; ENDED experiment still listed; unused `SJ_TARGET_ROAS` in code; Lens router has no server access check); (3) plan to show his Product-Ownership products from Muguntha DM 46 All + DM46_2_KL_AGU as a separate section on all 4 pages, UK only |
+| Asset path | `prompts/sajeepan/dm-owned-products-on-staff-pages.md`, `implementation/sajeepan/dm-owned-products-plan-2026-12-30.md` |
+| Evidence path | plan §2 (read-only queries: 1,465 UK owned IDs; DM-owned 30d = £2,841 spend / £8,293 sales) |
+| GitHub commit | see git log (aios 2026-12-30 sajeepan dm-owned plan) |
+| Queryability | YES |
+| Blockers | Piranav OK on plan + 4 open questions (plan §7) |
+| Next step | On OK: Push 1 (setting + helper + tests) on dm-dashboard `piranv` |
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | DONE — new, saved before the plan |
+| 2 | Evidence | DONE — in plan §2 |
+| 3 | Capability | N/A — not built yet |
+| 4 | Closure | DONE |
+| 5 | PROMPT_REGISTER | DONE |
+| 6 | Validation | N/A — plan only, no code; validation per push |
+| 7 | Source-map | N/A — existing tables only (`id_system.staff_product_ownership`, `google_ads.product_performance`) |
+| 8 | Docs | DONE — plan in `implementation/sajeepan/` |
+| 9 | Handover | N/A |
+| 10 | Reports | N/A |
+| 11 | Duplicate-risk | N/A — no existing DM-owned plan (checked prompts/docs/implementation) |
+
+**Status:** OPEN — plan ready, waiting for OK
