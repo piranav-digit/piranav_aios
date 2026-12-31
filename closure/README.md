@@ -6561,3 +6561,34 @@ The logs were checked for secrets before committing: none found.
 **Build update (2026-12-30):** approved (all pages, separate, UK only, same bands, red warning) and built in 5 commits on dm-dashboard `piranv`: `517dd17b`, `02ebc9e8`, `38552c1c`, `6723d827`, `0e825047` — PUSHED 2026-12-30 as piranav-digit. Evidence `evidence/sajeepan/dm-owned-products-build-2026-12-30.md`; validation `validation/piranav/sajeepan-dm-owned-products-2026-12-30.md` (10 PASS); capability `capability/2026/12/2026-12-30/dm-dashboard-staff-owned-products-in-shared-campaigns.md`.
 
 **Status:** OPEN — pushed to `piranv`; PR `piranv` → `main` pending (merge deploys)
+
+---
+
+## Session: 2026-12-31 — Homingmbh: product → collection organisation audit (Phase 1)
+
+| Field | Value |
+|---|---|
+| Requirement ID | HOMING-ORG-AUDIT-2026-12-31-001 |
+| Task | Read-only analysis of all 1,092 Homingmbh products against the 44 collection rules and the live theme (`mega-store-fixed-umino-2-4-0`, MAIN) menus. Proposal for existing-collection fills, new collections and menu links, waiting for Piranav's verification. |
+| Asset path | `reports/homingmbh/homingmbh-product-collection-organisation-audit-2026-12-31.md` |
+| Evidence path | `evidence/piranav/homingmbh-product-collection-organisation-audit-2026-12-31.md` |
+| GitHub commit | see git log (aios 2026-12-31 homingmbh collection audit) |
+| Queryability | YES |
+| Blockers | Piranav approval of rows N1–N6 / L1–L2 / D1–D6 and answers to Q1–Q2 (thin or duplicate collections; case-colour data). A fresh theme pull is needed before Phase 2. |
+| Next step | On approval: exact product list per row, then tagsAdd, collectionCreate + publish, menuUpdate, then verify counts |
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | DONE — new, saved before the task (casual instruction converted) |
+| 2 | Evidence | DONE |
+| 3 | Capability | N/A — reuses the existing collection discovery and creation patterns (2026-11-26) |
+| 4 | Closure | DONE |
+| 5 | PROMPT_REGISTER | DONE |
+| 6 | Validation | DONE — 7 PASS / 3 PENDING |
+| 7 | Source-map | N/A — same store and connector already mapped |
+| 8 | Docs | N/A |
+| 9 | Handover | N/A |
+| 10 | Reports | DONE |
+| 11 | Duplicate-risk | N/A — extends the 2026-11-26 discovery (435 → 1,092 products); no parallel copy |
+
+**Status:** OPEN — Phase 1 PASS (read-only); Phase 2 awaiting Piranav approval
