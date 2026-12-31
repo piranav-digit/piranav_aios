@@ -44,3 +44,11 @@ Other points:
 4. Filters in Search & Discovery: product type + colour (grouping list first); translate sidebar headings.
 5. Menu clean-up: relative links, label case/spaces, missing collections.
 6. Homepage redesign step by step (same Umino 2.4.0 as Homingmbh — the Homingmbh CSS blocks can be reused after selector check).
+
+
+## Step 1 done — fresh theme download (Piranav: "not consider local theme, fresh download and work with that"; option A login)
+- CLI: `shopify auth logout` (all accounts); Piranav logged in with the FR-store email; `shopify theme list --store jedsz8-km.myshopify.com` shows `mega-store 1.0 [live]`.
+- Backup of the never-committed local change: `evidence/piranav/ledsone-fr-theme-fresh-download-2026-12-31/pk-discount-banner.liquid.uncommitted-local-backup` (9 insertions, 3 deletions vs the Sep commit).
+- Full pull of #129671528523 (372 files) replaced `shopify_projects/ledsone-fr-theme/` (old Sep files removed; old version stays in git history). Before: 74 files differed from live. After: 0 differences (content comparison). Commit 837f84a.
+- Git change: 123 files: 115 modified, 5 added (assets/product-b2b.css + .js, sections/category-grid, sections/main-product-b2b, templates/product.b2b.json), 3 removed (sections/product-offer-cards, special-deals-section, todays-deals).
+- Note: the CLI is now on the FR account; Homingmbh needs logout/login again (or Theme Access passwords).
