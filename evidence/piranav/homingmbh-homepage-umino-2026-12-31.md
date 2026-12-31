@@ -116,3 +116,8 @@
 - Piranav marked the white frame around the product photos in the tabs grid. Cause: the theme's `.bls__product-img` has `padding: 20px 20px 0`, so room photos looked boxed in (the sample has the photo flush with the card).
 - Fix (homepage only, tabs `collection_tab_hm` and the "Beliebte Lampenschirme" row `c1fdb0ad-…`, so all homepage product cards match): image box padding 0 and inner radius 0. The card keeps its rounded corners (15 px, overflow hidden) and the text padding is unchanged. Tested with injected CSS on the live page first.
 - Commit 38b23d7, push successful. Screenshots: `cards-edge-tabs-1366.png`, `cards-edge-lampenschirme-1366.png`, `cards-edge-390.png`.
+
+
+## Trust bar background (2026-12-31)
+- Piranav: why the white band behind the trust bar? Cause: the icon-box section had no colour scheme (`color_scheme: ""`), so it fell back to white, while the hero and tiles sit on the grey scheme. Also visible: thin vertical lines between the cards from an older custom rule (`.bls__section.bls__shipping .row>div:not(:last-child)::before`).
+- Fix: colour scheme set to `scheme-013ccfbf-…` (same as tabs, style grid and product rows; computed background rgb(241,243,247)); divider pseudo-elements hidden for this section only. Commit fb60b34, push successful. Screenshots `trustbar-grey-1366.png`, `trustbar-grey-390.png`.

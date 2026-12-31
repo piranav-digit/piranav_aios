@@ -98,3 +98,4 @@
 | 45 | Photos fill the card width with no inner frame (tabs + Lampenschirme row) | PASS |
 | 46 | Card corners still rounded (15 px, overflow hidden); text padding unchanged | PASS |
 | 47 | Mobile cards correct | PASS |
+| 48 | Trust bar on the grey scheme (no white band), no divider lines; desktop + mobile | PASS |
