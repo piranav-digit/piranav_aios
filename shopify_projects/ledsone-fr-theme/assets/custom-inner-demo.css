@@ -285,6 +285,8 @@ body .bls__section .bls__grid .bls__product-item {
   :root {
     --grey-color: #525252;
   }
+} /* closes @media (max-width: 576px) opened above — was missing (pre-existing), so every rule after it applied on phones only. Added 2026-12-31 */
+
 /* === LEDSone FR: hover/glass accent colour = Default scheme primary button colour — 2026-12-31 === */
 :root{--hm-glow:var(--btn-primary-bg)}
 
