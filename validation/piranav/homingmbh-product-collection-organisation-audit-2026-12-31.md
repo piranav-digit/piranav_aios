@@ -26,4 +26,8 @@
 | 18 | Step 3 (D1): 4 productUpdate userErrors empty; type count 92; old type gone | PASS |
 | 19 | Step 3 (D1): live Netzteile 92 + Elektro 113, all 4 present | PASS |
 
-**Result:** 16 PASS / 2 PENDING / 1 PARTIAL. Phase 1 complete; Phase 2 step 1 (L1) done; other rows await approval.
+| 20 | Step 4: 91 tagsAdd userErrors empty; 7 tag counts equal SKU plan | PASS |
+| 21 | Step 4: Konstantstrom LED-Treiber created + published (Collection/704619446609) | PASS |
+| 22 | Step 4: 14 Transformatoren/Konstantstrom live feed counts equal plan (67/52/12/30/12/16/6/10/5/1/5/0/7/16) | PASS |
+
+**Result:** 19 PASS / 2 PENDING / 1 PARTIAL. Phase 1 complete; Phase 2 steps 1–4 done; other rows await approval.

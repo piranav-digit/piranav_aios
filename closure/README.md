@@ -6611,4 +6611,10 @@ The logs were checked for secrets before committing: none found.
 - No blue-white SKU exists.
 - Script `reports/homingmbh/classify_trafo_sku-2026-12-31.py`.
 
-**Status:** OPEN — Phase 1 PASS; Steps 1–3 PASS; remaining pendant groups (Hanfseil, Flaschenzug, Einzel, Mehrflammig, Kabelsets) / Transformatoren tagging / L2 awaiting approval
+**Step 4 (2026-12-31):**
+- 91 power supplies tagged by the SKU plan.
+- Konstantstrom LED-Treiber collection created + published (16 live).
+- All 14 live collection counts equal the plan, so the 12 Transformatoren sub-collections, which were empty before, are now filled, except Blau-Weiß (0, no such SKU).
+- Evidence §Step 4.
+
+**Status:** OPEN — Phase 1 PASS; Steps 1–4 PASS; remaining pendant groups (Hanfseil, Flaschenzug, Einzel, Mehrflammig, Kabelsets) / Blau-Weiß hide / Konstantstrom menu link / D3 CODCCR / L2 awaiting approval

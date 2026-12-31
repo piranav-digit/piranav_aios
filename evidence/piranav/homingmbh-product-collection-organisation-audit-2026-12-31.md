@@ -109,3 +109,35 @@ Piranav: "Deckenleuchten & Spinnenlampen — I need Deckenleuchten separate, not
 - Live storefront feed: **Netzteile & LED-Treiber = 92** (was 88) and **Elektro = 113** (was 109). All 4 products (~1005 to ~1008) are present.
 
 **Rollback:** run `productUpdate` with `productType: "Transformatoren & Netzteile"` on the same 4 IDs.
+
+## Phase 2: Step 4, Transformatoren tagging (SKU-based) + Konstantstrom collection (2026-12-31, Piranav approved "ok")
+
+**Plan:** `reports/homingmbh/homingmbh-transformatoren-product-list-2026-12-31.md` (v2, SKU-based, commit 59564bb).
+
+**Writes:**
+- 91 × `tagsAdd`, in 2 aliased batches (46 + 45), all with `userErrors: []`. Existing tags were kept, because `tagsAdd` only adds.
+- CODCCR (product 15637473427793) was left untagged on purpose.
+- `collectionCreate` "Konstantstrom LED-Treiber": handle `konstantstrom-led-treiber`, `gid://shopify/Collection/704619446609`, rule = tag `treiber-konstantstrom` AND stock > 0.
+- `publishablePublish` to the Online Store (Publication/362678681937), with `userErrors: []`.
+
+**Tag counts (Admin `productsCount`):** cat-transformatoren 74 · trafo-normal 55 · trafo-ip67 20 · trafo-slim 8 · trafo-case-blue-orange 5 · trafo-case-black-white 7 · treiber-konstantstrom 17. All equal the plan.
+
+**Live storefront feed (in-stock products shown), after Shopify recalculated membership:**
+
+| Collection | Handle | Expected | Live |
+|---|---|---|---|
+| Transformatoren | transformatoren | 67 | 67 |
+| Normale Transformatoren | normale-transformatoren | 52 | 52 |
+| 5V / 12V / 24V | transformatoren-5v / -12v / -24v | 12 / 30 / 12 | 12 / 30 / 12 |
+| IP67-wasserdichte | ip67-wasserdichte-transformatoren | 16 | 16 |
+| IP67 12V / 24V | transformatoren-ip67-12v / -24v | 6 / 10 | 6 / 10 |
+| Slim | transformatoren-slim | 5 | 5 |
+| Mini | transformatoren-mini | 1 | 1 |
+| Blau-Orange | transformatoren-blue-orange | 5 | 5 |
+| Blau-Weiß | transformatoren-blue-white | 0 | 0 |
+| Schwarz-Weiß | transformatoren-black-white | 7 | 7 |
+| Konstantstrom LED-Treiber (new) | konstantstrom-led-treiber | 16 | 16 |
+
+**Rollback:**
+- Run `tagsRemove` with the same tag lists on the same 91 IDs. The plan is in the report, and the mutation text is in scratchpad `trafo_mut1/2.txt`.
+- Run `collectionDelete` on Collection/704619446609.
