@@ -83,7 +83,7 @@
       <mark><strong>10% de réduction</strong></mark> sur votre commande !
     </p>
     <div id="pl-lock-msg">
-      <span class="pl-lock-msg">🔒 Indiquez une quantité de 2 ou plus pour débloquer votre code de réduction.</span>
+      <span class="pl-lock-msg" id="pl-lock-text">🔒 Indiquez une quantité de 2 ou plus pour débloquer votre code de réduction.</span>
     </div>
     <div class="pl-code-reveal" id="pl-code-reveal">
       <span class="pl-code-label">🔓 Votre code de réduction :</span>
@@ -99,7 +99,8 @@ var CONFIG = {
   'lumiere-daraignee':  { label: '2 suspensions araignée', code: 'SPIDER10' },
   'applique-murale':    { label: '2 appliques murales',    code: 'LUMIÈRE10' },
   'lampes-suspendues':  { label: '2 lampes suspendues',    code: 'PLIGHT10' },
-  'abat-jour':          { label: '2 abat-jour',            code: 'ABAT10' }
+  'abat-jour':          { label: '2 abat-jour',            code: 'ABAT10' },
+  'plafonniers':        { label: '3 plafonniers',          code: 'PLAFOND10', min: 3 }
 };
 
   var productCollections = {{ product.collections | json }};
@@ -116,6 +117,11 @@ var CONFIG = {
   document.getElementById('pl-product-label').textContent = matched.label;
   var codeEl = document.getElementById('pl-code');
   codeEl.textContent = matched.code;
+
+  // Unlock quantity: per-collection `min`, default 2
+  var minQty = matched.min || 2;
+  document.getElementById('pl-lock-text').textContent =
+    '🔒 Indiquez une quantité de ' + minQty + ' ou plus pour débloquer votre code de réduction.';
 
   banner.style.display = 'block';
 
@@ -141,7 +147,7 @@ var CONFIG = {
   function checkQuantity() {
     var qtyInput = document.querySelector('input[name="quantity"]');
     var qty = qtyInput ? parseInt(qtyInput.value, 10) : 1;
-    if (qty >= 2) {
+    if (qty >= minQty) {
       lockMsg.style.display = 'none';
       if (!codeReveal.classList.contains('visible')) {
         codeReveal.classList.add('visible');

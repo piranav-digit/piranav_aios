@@ -1,0 +1,456 @@
+{{ 'product.css' | asset_url | stylesheet_tag }}
+{{ 'product-details.css' | asset_url | stylesheet_tag }}
+{{ 'glightbox.min.css' | asset_url | stylesheet_tag }}
+{{ 'product-b2b.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign base_price      = current_variant.price
+
+  comment
+    B2B Tier prototype defaults — qty min : discount %
+    Phase 2: override via product metafield custom.b2b_tiers
+  endcomment
+  assign tier_qtys = '1,2,4,6,8,10,20,50,100' | split: ','
+  assign tier_pcts = '0,5,10,15,20,25,30,40,50' | split: ','
+-%}
+
+<section
+  class="b2b-product-section"
+  data-section-id="{{ section.id }}"
+  data-base-price="{{ base_price }}"
+>
+  <div class="b2b-container">
+
+    {%- comment -%}── BREADCRUMB ──{%- endcomment -%}
+    <nav class="b2b-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>›</span>
+      {%- if collection -%}
+        <a href="{{ collection.url }}">{{ collection.title }}</a>
+        <span>›</span>
+      {%- endif -%}
+      <span>{{ product.title | truncate: 50 }}</span>
+    </nav>
+
+    {%- comment -%}── MAIN 2-COLUMN GRID ──{%- endcomment -%}
+    <div class="b2b-product-grid">
+
+      {%- comment -%}────────────────────────────────────────────
+        LEFT: GALLERY
+      ────────────────────────────────────────────{%- endcomment -%}
+      <div class="b2b-gallery" id="b2b-gallery">
+
+        {%- if product.media.size > 0 -%}
+
+          {%- if product.media.size > 1 -%}
+            <div class="b2b-thumbs" id="b2b-thumbs" role="list" aria-label="Product image thumbnails">
+              {%- for media in product.media -%}
+                <button
+                  class="b2b-thumb{% if forloop.first %} active{% endif %}"
+                  data-index="{{ forloop.index0 }}"
+                  aria-label="View image {{ forloop.index }}"
+                  role="listitem"
+                  type="button"
+                >
+                  {{- media.preview_image
+                    | image_url: width: 120
+                    | image_tag: loading: 'lazy', alt: media.alt | default: product.title
+                  -}}
+                </button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          <div class="b2b-main-image-wrap" id="b2b-main-image-wrap">
+            {%- for media in product.media -%}
+              <div
+                class="b2b-main-image{% if forloop.first %} active{% endif %}"
+                data-index="{{ forloop.index0 }}"
+              >
+                {%- if media.media_type == 'image' -%}
+                  <a
+                    href="{{ media | image_url: width: 2000 }}"
+                    class="b2b-zoom-link"
+                    data-glightbox="gallery[b2b-gallery]"
+                    aria-label="Zoom: {{ media.alt | default: product.title }}"
+                  >
+                    {{- media
+                      | image_url: width: 800
+                      | image_tag:
+                        loading: 'lazy',
+                        alt: media.alt | default: product.title,
+                        class: 'b2b-img',
+                        widths: '400,600,800,1200',
+                        sizes: '(max-width:768px) 100vw, 50vw'
+                    -}}
+                    <span class="b2b-zoom-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        <line x1="11" y1="8" x2="11" y2="14"/>
+                        <line x1="8" y1="11" x2="14" y2="11"/>
+                      </svg>
+                    </span>
+                  </a>
+                {%- elsif media.media_type == 'video' -%}
+                  {{ media | media_tag: class: 'b2b-img', controls: true, autoplay: false, loop: false }}
+                {%- else -%}
+                  {{- media.preview_image
+                    | image_url: width: 800
+                    | image_tag: alt: media.alt | default: product.title, class: 'b2b-img'
+                  -}}
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+
+        {%- else -%}
+          <div class="b2b-main-image-wrap">
+            <div class="b2b-main-image active">
+              {{ 'product-1' | placeholder_svg_tag: 'b2b-placeholder-img' }}
+            </div>
+          </div>
+        {%- endif -%}
+
+      </div>{%- comment -%} /.b2b-gallery {%- endcomment -%}
+
+      {%- comment -%}────────────────────────────────────────────
+        RIGHT: PRODUCT INFO
+      ────────────────────────────────────────────{%- endcomment -%}
+      <div class="b2b-info" id="b2b-info">
+
+        {%- comment -%}── Vendor ──{%- endcomment -%}
+        {%- if product.vendor != blank -%}
+          <div class="b2b-vendor">
+            <a href="{{ product.vendor | url_for_vendor }}">{{ product.vendor }}</a>
+          </div>
+        {%- endif -%}
+
+        {%- comment -%}── Title ──{%- endcomment -%}
+        <h1 class="b2b-title">{{ product.title }}</h1>
+
+        {%- comment -%}── SKU / Type ──{%- endcomment -%}
+        <div class="b2b-meta-row">
+          {%- if current_variant.sku != blank -%}
+            <span class="b2b-sku">
+              <span class="b2b-meta-label">SKU:</span>
+              <span id="b2b-sku-value">{{ current_variant.sku }}</span>
+            </span>
+          {%- endif -%}
+          {%- if product.type != blank -%}
+            <span class="b2b-type">
+              <span class="b2b-meta-label">Type:</span>
+              {{ product.type }}
+            </span>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%}── Base price ──{%- endcomment -%}
+        <div class="b2b-base-price-wrap">
+          <span class="b2b-base-label">Base Price:</span>
+          <span class="b2b-base-price" id="b2b-base-price">{{ current_variant.price | money }}</span>
+          {%- if current_variant.compare_at_price > current_variant.price -%}
+            <span class="b2b-compare-price">{{ current_variant.compare_at_price | money }}</span>
+          {%- endif -%}
+          <span class="b2b-unit-label">per unit</span>
+        </div>
+
+        {%- comment -%}────────────────────────────────────────────
+          B2B QUANTITY PRICING TABLE
+        ────────────────────────────────────────────{%- endcomment -%}
+        <div class="b2b-pricing-block">
+          <div class="b2b-pricing-header">
+            <span class="b2b-pricing-title">B2B Quantity Pricing</span>
+            <span class="b2b-pricing-note">Price updates as you adjust quantity</span>
+          </div>
+          <div class="b2b-tier-grid" id="b2b-tier-grid">
+            {%- for tier_qty in tier_qtys -%}
+              {%- assign i = forloop.index0 -%}
+              {%- assign pct = tier_pcts[i] | plus: 0 -%}
+              {%- assign multiplier = 100 | minus: pct -%}
+              {%- assign tier_price = base_price | times: multiplier | divided_by: 100 -%}
+              <div
+                class="b2b-tier{% if forloop.first %} active{% endif %}"
+                data-qty="{{ tier_qty }}"
+                data-discount="{{ pct }}"
+                data-price="{{ tier_price }}"
+                title="Buy {{ tier_qty }}+ at {{ pct }}% off"
+              >
+                <div class="b2b-tier-qty">
+                  BUY {{ tier_qty }}{%- unless forloop.last -%}+{%- endunless -%}
+                </div>
+                <div class="b2b-tier-price">{{ tier_price | money }}</div>
+                <div class="b2b-tier-each">/ each</div>
+                {%- if pct == 0 -%}
+                  <div class="b2b-tier-save b2b-tier-save--none">Standard</div>
+                {%- else -%}
+                  <div class="b2b-tier-save">Save {{ pct }}%</div>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+
+        {%- comment -%}────────────────────────────────────────────
+          ADD TO CART FORM
+        ────────────────────────────────────────────{%- endcomment -%}
+        {%- form 'product', product, id: 'b2b-product-form', class: 'b2b-form' -%}
+
+          <input type="hidden" name="id" value="{{ current_variant.id }}" id="b2b-variant-id">
+
+          {%- comment -%}── Variant selector (multi-variant products) ──{%- endcomment -%}
+          {%- if product.variants.size > 1 -%}
+            <div class="b2b-field">
+              <label class="b2b-field-label" for="b2b-variant-select">Select Option</label>
+              <select name="id" id="b2b-variant-select" class="b2b-select" form="b2b-product-form" aria-label="Product variant">
+                {%- for variant in product.variants -%}
+                  <option
+                    value="{{ variant.id }}"
+                    {% if variant == current_variant %}selected{% endif %}
+                    {% unless variant.available %}disabled{% endunless %}
+                    data-price="{{ variant.price }}"
+                    data-sku="{{ variant.sku }}"
+                  >
+                    {{ variant.title }}
+                    {%- unless variant.available %} — Sold out{% endunless -%}
+                    ({{ variant.price | money }})
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+          {%- endif -%}
+
+          {%- comment -%}── Quantity selector ──{%- endcomment -%}
+          <div class="b2b-field">
+            <label class="b2b-field-label" for="b2b-qty">Quantity</label>
+            <div class="b2b-qty-wrap">
+              <button type="button" class="b2b-qty-btn" id="b2b-qty-minus" aria-label="Decrease quantity">−</button>
+              <input
+                type="number"
+                name="quantity"
+                id="b2b-qty"
+                value="1"
+                min="1"
+                class="b2b-qty-input"
+                aria-label="Quantity"
+                inputmode="numeric"
+              >
+              <button type="button" class="b2b-qty-btn" id="b2b-qty-plus" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          {%- comment -%}── Live price summary ──{%- endcomment -%}
+          <div class="b2b-price-summary" id="b2b-price-summary" aria-live="polite" aria-atomic="true">
+            <div class="b2b-summary-row">
+              <span class="b2b-summary-label">Unit price:</span>
+              <span class="b2b-summary-unit" id="b2b-summary-unit">{{ base_price | money }}</span>
+            </div>
+            <div class="b2b-summary-row b2b-summary-total-row">
+              <span class="b2b-summary-label">Total (excl. VAT):</span>
+              <span class="b2b-summary-total" id="b2b-summary-total">{{ base_price | money }}</span>
+            </div>
+            <div class="b2b-summary-tier">
+              <span class="b2b-tier-badge" id="b2b-tier-badge">Standard price</span>
+            </div>
+          </div>
+
+          {%- comment -%}── Stock status ──{%- endcomment -%}
+          <div class="b2b-stock" id="b2b-stock">
+            {%- if current_variant.available -%}
+              {%- if current_variant.inventory_management == 'shopify' and current_variant.inventory_quantity > 0 -%}
+                <span class="b2b-stock--in">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  In Stock ({{ current_variant.inventory_quantity }} units available)
+                </span>
+              {%- else -%}
+                <span class="b2b-stock--in">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  Available to order
+                </span>
+              {%- endif -%}
+            {%- else -%}
+              <span class="b2b-stock--out">Out of Stock</span>
+            {%- endif -%}
+          </div>
+
+          {%- comment -%}── Add to Cart ──{%- endcomment -%}
+          <button
+            type="submit"
+            name="add"
+            class="b2b-atc-btn"
+            id="b2b-atc-btn"
+            {%- unless current_variant.available %} disabled aria-disabled="true"{% endunless -%}
+          >
+            {%- if current_variant.available -%}
+              Add to Cart
+            {%- else -%}
+              Sold Out
+            {%- endif -%}
+          </button>
+
+          {%- comment -%}── B2B pricing disclaimer (Phase 1) ──{%- endcomment -%}
+          <p class="b2b-disclaimer">
+            ⚠️ B2B quantity pricing shown is for reference only. Checkout uses the standard unit price. Contact us for confirmed bulk pricing or to apply a discount code.
+          </p>
+
+        {%- endform -%}
+
+        {%- comment -%}── Delivery & Returns ──{%- endcomment -%}
+        <div class="b2b-delivery">
+          <div class="b2b-delivery-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            <div>
+              <strong>UK Delivery</strong>
+              <span>Free on orders over £25 · Dispatched 1–2 working days</span>
+            </div>
+          </div>
+          <div class="b2b-delivery-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.7"/></svg>
+            <div>
+              <strong>30-Day Returns</strong>
+              <span>Return within 30 days of purchase · Duties & taxes non-refundable</span>
+            </div>
+          </div>
+          <div class="b2b-delivery-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <div>
+              <strong>Bulk &amp; Trade Orders</strong>
+              <span>Need 100+ units? <a href="/pages/contact">Contact our trade team</a> for pricing.</span>
+            </div>
+          </div>
+        </div>
+
+        {%- comment -%}── Product highlights (metafield or description excerpt) ──{%- endcomment -%}
+        {%- if product.metafields.custom.highlights != blank -%}
+          <div class="b2b-highlights">
+            <h3 class="b2b-highlights-title">Product Highlights</h3>
+            <div class="b2b-highlights-body rte">{{ product.metafields.custom.highlights }}</div>
+          </div>
+        {%- elsif product.description != blank -%}
+          <div class="b2b-highlights">
+            <h3 class="b2b-highlights-title">About This Product</h3>
+            <div class="b2b-highlights-body">{{ product.description | truncatewords: 60 }}</div>
+          </div>
+        {%- endif -%}
+
+      </div>{%- comment -%} /.b2b-info {%- endcomment -%}
+    </div>{%- comment -%} /.b2b-product-grid {%- endcomment -%}
+
+    {%- comment -%}────────────────────────────────────────────
+      TABS BELOW THE FOLD
+    ────────────────────────────────────────────{%- endcomment -%}
+    <div class="b2b-tabs-section">
+      <div class="b2b-tabs-nav" role="tablist" aria-label="Product information tabs">
+        <button class="b2b-tab-btn active" role="tab" aria-selected="true"  aria-controls="b2b-tab-about"      data-tab="about">About Product</button>
+        <button class="b2b-tab-btn"        role="tab" aria-selected="false" aria-controls="b2b-tab-specs"      data-tab="specs">Technical Specs</button>
+        <button class="b2b-tab-btn"        role="tab" aria-selected="false" aria-controls="b2b-tab-docs"       data-tab="docs">Documents</button>
+        <button class="b2b-tab-btn"        role="tab" aria-selected="false" aria-controls="b2b-tab-additional" data-tab="additional">Additional Info</button>
+      </div>
+
+      <div class="b2b-tab-panels">
+
+        <div class="b2b-tab-panel active" id="b2b-tab-about" role="tabpanel" tabindex="0">
+          <div class="b2b-tab-content rte">
+            {%- if product.description != blank -%}
+              {{ product.description }}
+            {%- else -%}
+              <p>No description available for this product.</p>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <div class="b2b-tab-panel" id="b2b-tab-specs" role="tabpanel" tabindex="0">
+          <div class="b2b-tab-content">
+            {%- if product.metafields.custom.specifications != blank -%}
+              <div class="rte">{{ product.metafields.custom.specifications }}</div>
+            {%- else -%}
+              <table class="b2b-spec-table">
+                <tbody>
+                  {%- if product.vendor != blank -%}
+                    <tr><th scope="row">Brand</th><td>{{ product.vendor }}</td></tr>
+                  {%- endif -%}
+                  {%- if product.type != blank -%}
+                    <tr><th scope="row">Product Type</th><td>{{ product.type }}</td></tr>
+                  {%- endif -%}
+                  {%- if current_variant.sku != blank -%}
+                    <tr><th scope="row">SKU</th><td>{{ current_variant.sku }}</td></tr>
+                  {%- endif -%}
+                  {%- if current_variant.barcode != blank -%}
+                    <tr><th scope="row">Barcode</th><td>{{ current_variant.barcode }}</td></tr>
+                  {%- endif -%}
+                  {%- if current_variant.weight > 0 -%}
+                    <tr><th scope="row">Weight</th><td>{{ current_variant.weight }} {{ current_variant.weight_unit }}</td></tr>
+                  {%- endif -%}
+                  {%- for tag in product.tags -%}
+                    {%- if tag contains ':' -%}
+                      {%- assign tag_parts = tag | split: ':' -%}
+                      <tr><th scope="row">{{ tag_parts[0] | capitalize }}</th><td>{{ tag_parts[1] | strip }}</td></tr>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </tbody>
+              </table>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <div class="b2b-tab-panel" id="b2b-tab-docs" role="tabpanel" tabindex="0">
+          <div class="b2b-tab-content b2b-doc-list rte">
+            {%- if product.metafields.custom.documents != blank -%}
+              {{ product.metafields.custom.documents }}
+            {%- else -%}
+              <p>No documents currently available. <a href="/pages/contact">Contact us</a> to request a datasheet or spec sheet.</p>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <div class="b2b-tab-panel" id="b2b-tab-additional" role="tabpanel" tabindex="0">
+          <div class="b2b-tab-content rte">
+            {%- if product.metafields.custom.additional_info != blank -%}
+              {{ product.metafields.custom.additional_info }}
+            {%- else -%}
+              <p>For additional product information or trade pricing enquiries, please <a href="/pages/contact">contact our team</a>.</p>
+            {%- endif -%}
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>{%- comment -%} /.b2b-container {%- endcomment -%}
+</section>
+
+{%- comment -%}── Pass tier + currency data to JS ──{%- endcomment -%}
+<script type="application/json" id="b2b-tier-data">
+{
+  "currencySymbol": {{ cart.currency.symbol | json }},
+  "basePrice": {{ base_price }},
+  "tiers": [
+    {%- for tier_qty in tier_qtys -%}
+      {%- assign i = forloop.index0 -%}
+      {%- assign pct = tier_pcts[i] | plus: 0 -%}
+      {%- assign multiplier = 100 | minus: pct -%}
+      {%- assign tier_price = base_price | times: multiplier | divided_by: 100 -%}
+      { "qty": {{ tier_qty | plus: 0 }}, "discount": {{ pct }}, "price": {{ tier_price }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+
+{{ 'glightbox.min.js' | asset_url | script_tag }}
+{{ 'product-b2b.js' | asset_url | script_tag }}
+
+{% schema %}
+{
+  "name": "B2B Product",
+  "tag": "section",
+  "class": "b2b-product-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "B2B Product",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

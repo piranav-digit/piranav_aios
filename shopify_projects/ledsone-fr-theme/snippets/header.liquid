@@ -172,7 +172,7 @@
                 <div class="col-header-center col-menu-center bls_submenu-center">
                   {%- liquid
                     if top_search
-                      render 'top-search', layout4: true
+                  render 'top-search', layout4: true
                     endif
                   -%}
                 </div>
@@ -347,3 +347,16 @@
     "url": {{ request.origin | append: page.url | json }}
   }
 </script>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "                    render 'top-search' | layout5: true"
+  to: "                    render 'top-search', layout5: true"
+  position: 9464..9518
+- from: "                    render 'top-search' | layout6: true"
+  to: "                    render 'top-search', layout6: true"
+  position: 10704..10758
+{% endcomment %}

@@ -1166,7 +1166,7 @@
                                     width="{{ featured_image.width }}"
                                     loading="lazy">
                                   {%- else -%}
-                                    {%- render 'placeholder-render' | type: 'image' | cls: 'bls__collection-grid-plh' -%}
+                                    {%- render 'placeholder-render', type: 'image', cls: 'bls__collection-grid-plh' -%}
                                   {%- endif -%}
                                   {%- when '1' -%}
                                   {%- if bk_st.page != blank -%}
@@ -2520,4 +2520,15 @@
     }
   ]
 }
-{% endschema %}
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- render 'placeholder-render' | type: 'image' | cls: 'bls__collection-grid-plh'
+    -%}"
+  to: "{%- render 'placeholder-render', type: 'image', cls: 'bls__collection-grid-plh'
+    -%}"
+  position: 89527..89610
+{%- endcomment -%}
