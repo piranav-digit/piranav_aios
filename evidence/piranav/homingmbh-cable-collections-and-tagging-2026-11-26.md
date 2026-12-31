@@ -54,3 +54,33 @@ Zero-stock products correctly excluded by inventory condition. They remain tagge
 - `publishablePublish` mutation (aliased batch) — publication ID `gid://shopify/Publication/362678681937`
 - `productUpdate` mutation (3 batches of 15) — tags array passed in full preserving existing tags
 - All zero `userErrors` on all mutations
+
+
+## Follow-up audit + tag fix (2026-12-31)
+
+Piranav: "check Textilkabel & Kabelzubehör with sub-category collections and products, organised or not" → approved "ok" to tag.
+
+Audit: the parent `textilkabel-und-kabelzubehoer` (product type = Textilkabel & Kabelzubehör, match ALL, no in-stock rule) has 60 products. Sub-collections are tag-based plus inventory > 0. 12 products had no sub-collection tag (titles and descriptions checked; "3-Kern-Rundkabel" / "verdrillt" used to decide round or twisted). Menu "Kabel" → 4 sub-collections present in Hauptnavigation and on the live site.
+
+Tags added (Admin GraphQL `tagsAdd`, add only):
+
+| Product ID | Product | Stock | Tag |
+|---|---|---|---|
+| 15637656207697 | 3 adrige textilkabel weiß … Rund | 260 | cable-3r |
+| 15637655126353 | Pendelleuchte Kabel-Rund 3-adriges Blau | 56 | cable-3r |
+| 15637654143313 | Stoffkabel 3-adriges rund Grau | 41 | cable-3r |
+| 15637654700369 | Hanf Textilkabel 3-adrig Natur | 689 | cable-3r |
+| 15637652865361 | 2-adrig verdrilltes Stoffkabel | 18 | cable-2t |
+| 15637650899281 | Vintage 2-adriges gedrehtes Seidenstoff kabel | 855 | cable-2t |
+| 15637648408913 | 1m,5m,10m Rundes 2-Adriges Geflochtenes Kabel | 1213 | cable-2r |
+| 15637658403153 | 3-adriges Kabel Gedrehtes Stoffkabel Deckenleuchte | 0 | cable-3t |
+| 15637657616721 | Textilummanteltes Kabel-gelb 3-adriges Rund | 0 | cable-3r |
+| 15637655421265 | Stromkabel-Farben Rosa 3-adriges rundes | 0 | cable-3r |
+| 15637649555793 | 1m LED Wandleuchte Kabel 2-adrig Rosa | 0 | cable-2r |
+| 15637658829137 | 2m Textilkabel Schwarz mit Schalter (actually a plug-in E27 pendant) | 0 | pendel-kabelset |
+
+Live storefront counts after the change: 2-adrige gedrehte 10 → 12; 2-adrige Rundkabel 4 → 5; 3-adrige gedrehte 18 → 18 (new one sold out); 3-adrige Rundkabel 7 → 11. Pendel-Kabelsets unchanged at 30 (new one sold out). All 4 changes match the expected counts.
+
+Open: product type of "2m Textilkabel Schwarz mit Schalter" still "Textilkabel & Kabelzubehör" (should be Pendelleuchten; needs a separate yes). Optional 5th sub-collection "Kabelzubehör" for the 3 accessories. Parent collection has no in-stock rule (11 sold out shown).
+
+Same session, product options: Farbe → Ausführung / Lichtfarbe renamed on 3 products, see `docs/homingmbh/farbe-filter-grouping-2026-12-31.md`.
