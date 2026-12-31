@@ -67,3 +67,14 @@
 - CSS: homepage-only block in `assets/custom-inner-demo.css`: glass cards, amber hover glow, 4 line icons as CSS masks (theme placeholder image hidden), 2×2 on mobile.
 - Commits: c5a0d6f (change), e863e49 (fix: `column_gap` 16 → 15; the schema allows only steps of 5, and the first push was rejected with "must be a step in the range").
 - Live check: homepage HTML contains all 4 headings; screenshots `trustbar-live-1366.jpg`, `trustbar-live-390.jpg`. Script: `sample-src/trustbar.py`.
+
+
+## Step 5: product tabs live (2026-12-31)
+- Pre-check: first 8 products per tab collection. einzel-pendelleuchten, wandleuchten-verstellbar and kronleuchter were all in stock. Deckenleuchten (sort BEST_SELLING) had 2 sold out in the first 8 (6 of 72 in total).
+- Piranav chose option A. `collectionUpdate` on Deckenleuchten (`gid://shopify/Collection/692770177361`, source 47930114385): inclusion condition added `variantInventory GREATER_THAN 0`. The existing product-type rule and tag exclusions are unchanged; matchType stays ALL. `userErrors: []`. Live collection: 72 → **66**, 0 sold out. Sold-out lamps return automatically when restocked.
+- Theme: new section `collection_tab_hm` (collection-tab) directly under the category tiles. Heading "Finden Sie Ihr Licht"; tabs Pendelleuchten (`einzel-pendelleuchten`), Deckenleuchten, Wandleuchten (`wandleuchten-verstellbar`), Kronleuchter. Grid of 4 per row × 2 rows, 8 products, button "Alle ansehen" (redirect), tab design 3, same colour scheme as the product rows.
+- Products carousel "Wandleuchten" (`57df02ca-…`) switched off (not deleted), because the tabs now cover Wandleuchten.
+- CSS (homepage only, `custom-inner-demo.css`): pill tab bar, dark active tab with amber ring, card hover lift and glow, reduced-motion rule.
+- Commits: d666550 (section + CSS), 91de7dc (colour scheme). Both pushes had no errors.
+- Live check: a real click on each tab in headless Chrome showed visible products Pendel 8, Decke 8, Wand 8, Kronleuchter 6 (script `measure-async-cdp.mjs`). Screenshots `tabs-live-1366.jpg`, `tabs-live-390.jpg`.
+- Note: the first Deckenleuchten card is the LED Deckenpanel (best seller), which is not vintage style. It could be excluded later if wanted.

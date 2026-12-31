@@ -36,3 +36,17 @@
 | 18 | Mobile 390 px: 2×2 cards, text fits | PASS |
 
 **Result:** 18 PASS.
+
+
+## Step 5: product tabs
+| # | Check | Result |
+|---|---|---|
+| 19 | Deckenleuchten stock rule added; existing rules kept; userErrors empty | PASS |
+| 20 | Live Deckenleuchten 66 products, 0 sold out | PASS |
+| 21 | Commit before push (d666550, 91de7dc); pushes without errors | PASS |
+| 22 | Real tab clicks: 8 / 8 / 8 / 6 visible products | PASS |
+| 23 | Desktop 1366: pill tabs, 2 rows of 4, white cards on grey, "Alle ansehen" | PASS |
+| 24 | Mobile 390: 2-column cards; tab bar scrolls sideways | PASS |
+| 25 | Wandleuchten carousel switched off, not deleted | PASS |
+
+**Result:** 25 PASS.
