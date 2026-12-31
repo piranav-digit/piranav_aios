@@ -267,3 +267,17 @@ Piranav: "Deckenleuchten & Spinnenlampen — I need Deckenleuchten separate, not
 - Delete collection 704620101969.
 - Set the exclusion back to [`pendel-spinne`].
 - Remove the Kronleuchter menu item.
+
+## Phase 2: Step 9, D3 done + D4–D6 SKU check (2026-12-31, Piranav approved "ok")
+
+**D3:** `productUpdate` Product/15637473427793 "DC-Stromanschluss 2,1 × 5,5mm – Weiblicher Stecker" (`CODCCR`). productType changed from "Netzteile & LED-Treiber" to "Abzweigdosen & Verbinder", the same type as sibling `CODCCR3PK`. `userErrors: []`. Rollback: set the type back.
+
+**D4–D6 SKU check.** The SKU contradicts the audit's proposed type changes. The type is right and the title is wrong, so the types were not changed:
+
+| # | Product | SKU → parts (inventory titles) | Finding |
+|---|---|---|---|
+| D4 | 11346045010257 "3-flammige Pendelleuchte 21cmWandleuchte …" (Wandleuchten, 10 stock) | `CRSF100BM` ceiling/wall rose + `WSTR135BM` "E27 Wall Light Sconce Black Swan Neck Switch Holder" + `LSCY210BG` 21 cm curvy shade | 1-light swan-neck **wall light**. Type correct; "3-flammige Pendelleuchte" in the title is wrong. |
+| D5 | 11346045305169 "Industrie-Lampenschirm Silber für Decke, Wand & Pendel" (Wandleuchten, 10 stock) | same combo with `LSCY210BS` silver | Complete **wall light**, not a loose shade. Type correct; title wrong. |
+| D6 | 15637495415121 "Elegante Wohnzimmer Stehlampe im Ballon-Drahtkäfig-Design" (Lampenschirme, 0 stock) | `WCBNBM` balloon wire cage + `RPR44WH` reducer ring | **Shade only**, same as its siblings WCBNBC/WCBNCH/WCBNRR. Type correct; "Stehlampe" in the title is wrong. |
+
+Next: title fixes proposed to Piranav; they need approval because they overwrite content.

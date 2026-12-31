@@ -6643,4 +6643,6 @@ The logs were checked for secrets before committing: none found.
 - Deckenleuchten 88 → 72.
 - Evidence §Step 7–8.
 
-**Status:** OPEN — Phase 1 PASS; Steps 1–8 PASS (step 7 hover awaits browser check); D3 CODCCR / wall-light + shade tagging / D4–D7 awaiting approval
+**Step 9 (2026-12-31):** D3 done (CODCCR → Abzweigdosen & Verbinder). D4–D6 SKU check: types are correct and titles are wrong; title fixes proposed.
+
+**Status:** OPEN — Phase 1 PASS; Steps 1–9 PASS (step 7 hover awaits browser check); D4–D6 title fixes / D7 drafts / wall-light + shade tagging awaiting approval

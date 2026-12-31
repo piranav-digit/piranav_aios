@@ -44,4 +44,7 @@
 | 32 | Step 8: Kronleuchter collection published; live 6; Deckenleuchten 72; Einzel 191; Mehrflammig 61 | PASS |
 | 33 | Step 8: Kronleuchter menu link live 2× | PASS |
 
-**Result:** 29 PASS / 3 PENDING / 1 PARTIAL. Phase 1 complete; Phase 2 steps 1–8 done; flyout hover awaits browser check; other rows await approval.
+| 34 | D3: CODCCR type → Abzweigdosen & Verbinder, userErrors empty | PASS |
+| 35 | D4–D6: SKU check, type already correct, titles misleading; title fix awaiting approval | PENDING |
+
+**Result:** 30 PASS / 4 PENDING / 1 PARTIAL. Phase 2 steps 1–9 done.
