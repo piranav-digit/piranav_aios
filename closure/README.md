@@ -6705,3 +6705,17 @@ The logs were checked for secrets before committing: none found.
 
 **Status:** PASS — all approved changes done and verified live; follow-ups listed above
 
+
+### LEDSFR-MENU-2026-12-31-001 — LED Sone FR playbook check + fresh theme download + menu clean-up
+| Field | Value |
+|---|---|
+| Task | Playbook check (read-only) on LED Sone FR; CLI re-login to FR account; fresh full download of live theme replacing Sep local copy; menu fix: 2 myshopify links → collection links, 9 labels + 1 menu title |
+| Asset | `prompts/shopify/shopify-menu-links-labels-cleanup.md`; `shopify_projects/ledsone-fr-theme/` (fresh, = live); source-map row "LED Sone FR live theme" |
+| Evidence | `evidence/piranav/ledsone-fr-playbook-check-2026-12-31.md`; backup `evidence/piranav/ledsone-fr-theme-fresh-download-2026-12-31/` |
+| Validation | `validation/piranav/ledsone-fr-menu-cleanup-2026-12-31.md` (10/10 PASS) |
+| GitHub commit | 6faffd1, 837f84a, c7e1f03 + this commit (not pushed) |
+| Queryability | YES |
+| Capability / Docs / Handover / Reports / Duplicate-risk | N/A — reuses playbook + existing menu capability; no handover; audit kept in evidence; no duplicate (FR theme folder replaced in place) |
+| Blockers | CLI now on FR account — Homingmbh needs logout/login (or Theme Access) |
+| Next step | Piranav choice: in-stock rule on 36 ALL collections; 7 ANY collections approach; filters; menu additions (4 collections); homepage redesign |
+| Status | PASS |

@@ -52,3 +52,27 @@ Other points:
 - Full pull of #129671528523 (372 files) replaced `shopify_projects/ledsone-fr-theme/` (old Sep files removed; old version stays in git history). Before: 74 files differed from live. After: 0 differences (content comparison). Commit 837f84a.
 - Git change: 123 files: 115 modified, 5 added (assets/product-b2b.css + .js, sections/category-grid, sections/main-product-b2b, templates/product.b2b.json), 3 removed (sections/product-offer-cards, special-deals-section, todays-deals).
 - Note: the CLI is now on the FR account; Homingmbh needs logout/login again (or Theme Access passwords).
+
+## Step 2 done — menu links & labels (Piranav: "Fix the menu links and labels" → asked "are you sure problem 1?" → "ok")
+Prompt: `prompts/shopify/shopify-menu-links-labels-cleanup.md`.
+
+**Live check before change (correction of my first claim):** the 2 myshopify links appeared twice each in the live homepage HTML, but `https://jedsz8-km.myshopify.com/collections/lampes-suspendues` returns **301 → https://ledsone.fr/collections/lampes-suspendues**. So customers were never left on the internal address; impact was an extra redirect + off-domain internal link. The 4 hand-typed `https://ledsone.fr/...` links work and were left as they are (Piranav approved only the 2 + labels).
+
+**Applied** (`menuUpdate`, full item lists, every item ID and order kept, handles unchanged; all 5 returned `userErrors: []`):
+| Menu (handle) | Item ID | Before | After |
+|---|---|---|---|
+| lumi-res | 468058898507 | Lampes suspendues — HTTP `https://jedsz8-km.myshopify.com/collections/lampes-suspendues` | COLLECTION 280214929483 (`/collections/lampes-suspendues`) |
+| lumi-res | 468058931275 | Lumière d'araignée — HTTP `https://jedsz8-km.myshopify.com/collections/lumiere-daraignee` | COLLECTION 280198905931 (`/collections/lumiere-daraignee`) |
+| ajustement-facile | 469516222539 | " Rosaces de plafond" | Rosaces de plafond |
+| ajustement-facile | 469603057739 | " Anneau d'ombrage" | Anneau d'ombrage |
+| ajustement-facile | 472773886027 | connecteurs de fils-boîte de jonction | Connecteurs et boîtes de jonction |
+| ajustement-facile | 515314221131 | supports de plafond | Supports de plafond (link unchanged) |
+| indice-ip | 468267958347 | "IP45 Transformateur LED " | IP45 Transformateur LED |
+| clairage-des-conduits (menu title) | Menu 201273868363 | éclairage des conduits | Éclairage des conduits |
+| clairage-des-conduits | 475635318859 | éclairage des conduits | Éclairage des conduits |
+| footer-content | 467888013387 | politique de confidentialité | Politique de confidentialité |
+| footer-content | 495397470283 | installation du produit | Installation du produit |
+
+**Verified:** re-read menus → all titles/types as above. Live homepage `https://ledsone.fr/`: myshopify collection links 2+2 → **0**; new labels each found 1×; old lowercase labels 0×.
+
+**Not done (separate decisions):** main menu Home/Catalog (English), Transformateurs LED "12 V Transformateur" wording, 4 collections not in any menu (Modules LED, Éclairage de plug-in, Câbles, Transformateur de courant constant).
