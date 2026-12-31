@@ -51,3 +51,16 @@
 
 **Result:** 25 PASS.
 | 26 | Tabs header matches sample (heading left, pill tabs right, normal case); tab clicks still 8/8/8/6 | PASS |
+
+
+## Step 6: style grid
+| # | Check | Result |
+|---|---|---|
+| 27 | Drift check before edit; commit before push (b806f69, 5f8fdaa) | PASS |
+| 28 | Images taken from existing Files (no upload, no product/collection image change) | PASS |
+| 29 | Desktop 1366: bento 610×540 + 4×305×260, correct photos and captions | PASS |
+| 30 | Mobile 390: 1 big tile + 2×2, captions fit | PASS |
+| 31 | 5 tile links go to the right collections, all HTTP 200 | PASS |
+| 32 | No white gap between tabs and style grid; counts without brackets | PASS (after fix) |
+
+**Result:** 32 PASS.

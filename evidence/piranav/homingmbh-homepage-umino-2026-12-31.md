@@ -80,3 +80,13 @@
 - Note: the first Deckenleuchten card is the LED Deckenpanel (best seller), which is not vintage style. It could be excluded later if wanted.
 
 - Follow-up (Piranav: "why does it not come like the sample?"): the header was centred, with the heading on its own line and small uppercase tabs. Changed to tab design 4 (heading and tabs in one row), text left, plus CSS: heading left, white pill tab bar right, normal case, dark active pill with amber ring, underline removed. Commit cdbad08, pushed without errors. Re-test of real clicks: 8 / 8 / 8 / 6. Screenshots `tabs-header-live-1366.jpg`, `tabs-header-live-390.jpg`.
+
+
+## Step 6: style grid live (2026-12-31)
+- The existing switched-off section `collection_packery_WBVazc` (was "Unsere Kategorien": Leuchten, Lampenschirme, Textilkabel, Leuchtmittel, Steampunk) was reused: switched on and placed directly under the product tabs.
+- New heading "Entdecken Sie Ihren Stil", text left. 5 blocks: Spinnenlampen (`spinnenlampen`), Hanfseil (`hanfseil-pendelleuchten`), Flaschenzug (`flaschenzug-pendelleuchten`), Steampunk (`rohr-und-steampunk-leuchten`), Lampenschirme (`lampenschirme`). The block images are the lifestyle photos from the sample. They were already in Shopify Files as product media (confirmed via `files` query), so nothing was uploaded and no product or collection image changed.
+- CSS (homepage only): theme layout 30/20/20/30 replaced by the sample's bento: 2fr 1fr 1fr, first tile spans 2 rows (desktop rows 260 px; mobile 1 big tile plus 2×2). Dark gradient, caption bottom left (amber count above white title), zoom and glow on hover, theme brackets around the count removed.
+- Tabs and style grid: `reset_spacing` on, padding bottom 40, so no white strip between the grey sections.
+- Commits: b806f69 (section + CSS), 5f8fdaa (brackets + gap). Both pushes successful.
+- Live check: measured tiles at 1366 px are 610×540 plus 4×(305×260), each with the intended photo; captions read Spinnenlampen 45, Hanfseil 49, Flaschenzug 10, Steampunk 16, Lampenschirme 161. All 5 links point to the right collection (HTTP 200). Screenshots `stylegrid-live-1366.jpg`, `stylegrid-live-390.jpg`.
+- Note: the counts use the theme's `all_products_count` (includes sold-out products).
