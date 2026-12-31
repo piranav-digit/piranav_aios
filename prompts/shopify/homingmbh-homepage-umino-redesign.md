@@ -28,3 +28,10 @@ Related prompt: `homingmbh-ui-sections-redesign.md` covers the older Dawn theme 
 
 ## Uses
 - 2026-12-31: category tiles changed to Wandleuchten, Pendelleuchten, Deckenleuchten, Spinnenlampen, Kronleuchter (Piranav request).
+
+## Sub-prompt: futuristic homepage HTML sample (before theme work)
+> Build a standalone HTML/CSS sample of a "futuristic" Homingmbh homepage before any theme change.
+> - Use real store data: the 5 category collections, in-stock products from the sub-collections (title, price, image from the storefront `products.json`), and real counts.
+> - Every block must map 1:1 to an existing Umino section (slideshow, scrolling-text, icon-box, collection-list, collection-tab, collection-packery, banner-with-text, products-carousel, custom-text). Label each block with its section name, so implementation is only settings plus custom CSS.
+> - German copy, brand blue (#0b57d0) plus a warm "light" accent, dark hero, glass cards, glow hovers. Responsive (desktop, mobile), and accessible (contrast, focus, reduced motion).
+> - Save the sample under `docs/homingmbh/`, screenshot it at desktop and mobile widths, and get Piranav's approval before implementing.

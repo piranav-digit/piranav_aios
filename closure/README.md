@@ -6672,7 +6672,7 @@ The logs were checked for secrets before committing: none found.
 | Field | Value |
 |---|---|
 | Requirement ID | HOMING-HOME-2026-12-31-001 |
-| Task | Rework the homepage section by section. Step 1: 5 category tiles (Wandleuchten, Pendelleuchten, Deckenleuchten, Spinnenlampen, Kronleuchter) |
+| Task | Rework the homepage section by section. Step 1: 5 category tiles (Wandleuchten, Pendelleuchten, Deckenleuchten, Spinnenlampen, Kronleuchter). Step 2: futuristic homepage HTML sample (`docs/homingmbh/homepage-futuristic-sample-2026-12-31.html`), every block mapped to an existing Umino section |
 | Asset | `prompts/shopify/homingmbh-homepage-umino-redesign.md` |
 | Evidence | `evidence/piranav/homingmbh-homepage-umino-2026-12-31.md` (+ screenshots in `evidence/piranav/homingmbh-homepage-2026-12-31/`) |
 | Validation | `validation/piranav/homingmbh-homepage-umino-2026-12-31.md` |
@@ -6682,6 +6682,6 @@ The logs were checked for secrets before committing: none found.
 | Source-map | N/A — no new data source |
 | Handover / Reports / Duplicate-risk | N/A — Piranav continues; no report output; new prompt created because the existing Dawn-theme prompt does not apply (cross-referenced) |
 | Blockers | None |
-| Next step | Piranav to decide on the trust bar, product rows, Transformatoren row, text block and demo cleanup; returns wording (30 vs 14 days); New Year banner |
+| Next step | Piranav to review the HTML sample and approve it (all or per block); then implement in `templates/index.json` + `custom-inner-demo.css`. Open questions: returns wording (30 vs 14 days); New Year banner |
 
-**Status:** OPEN — Step 1 (tiles) PASS; remaining homepage sections awaiting approval
+**Status:** OPEN — Step 1 (tiles) PASS; Step 2 (HTML sample) PASS, awaiting Piranav's approval before theme work

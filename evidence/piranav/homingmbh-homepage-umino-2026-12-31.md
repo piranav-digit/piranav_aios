@@ -47,3 +47,13 @@
 - Trust bar, product rows (in stock only), Transformatoren row, text block, demo cleanup: proposed, awaiting approval.
 - Returns wording: 30 days or 14 days?
 - New Year banner on or off?
+
+
+## Step 2: futuristic homepage HTML sample (2026-12-31)
+- File: `docs/homingmbh/homepage-futuristic-sample-2026-12-31.html` (standalone; opens in any browser; images from the Shopify CDN).
+- Data: real in-stock products, prices and collection counts from the homingmbh.de storefront feed (`sample-src/data.json`). Generator: `sample-src/build.py` + `style.css` + `plan.html`.
+- Blocks and Umino section: hero → `slideshow`; marquee → `scrolling-text`; trust bar → `icon-box`; 5 tiles → `collection-list`; tabs (Pendel/Decke/Wand/Kronleuchter) → `collection-tab`; bento "Nach Stil" → `collection-packery`; Transformatoren banner → `banner-with-text`; Lampenschirme carousel → `products-carousel`; SEO text → `custom-text`; newsletter → existing footer.
+- A label on each block names its Umino section (can be switched off with a button). An implementation plan table is at the bottom of the page.
+- Fixes during review: bento photos swapped for lifestyle shots; tab panels trimmed to full rows of 4; hidden tab panels forced to `display:none`; mobile bento titles and labels shortened to fit.
+- Screenshots: `homingmbh-homepage-2026-12-31/sample-futuristic-1366.jpg`, `sample-futuristic-390.jpg`.
+- Nothing changed in the live theme in this step.

@@ -10,3 +10,16 @@
 | 6 | Live mobile 390 px: tiles render (2-column grid, 5th alone on row 3) | PASS (layout note) |
 
 **Result:** 6 PASS. Further homepage sections await approval.
+
+
+## Step 2: HTML sample
+| # | Check | Result |
+|---|---|---|
+| 7 | Sample built from real storefront data (in-stock items only; LED panel left out of Deckenleuchten) | PASS |
+| 8 | Every block labelled with an existing Umino section | PASS (10 of 10) |
+| 9 | Desktop 1366 px render: no overflow, tab rows complete, bento with photos | PASS |
+| 10 | Mobile 390 px render: tiles swipe row, 2-column cards, bento titles fit, labels do not wrap | PASS (after fix) |
+| 11 | Reduced-motion rule and visible focus outline present | PASS |
+| 12 | Live theme untouched | PASS |
+
+**Result:** 12 PASS. Theme work waits for Piranav's approval.
