@@ -112,3 +112,6 @@
 | 54 | Commit before push (154723d) | PASS |
 | 55 | Editor drift snapshotted before the change (0fafdbf) | PASS |
 | 56 | Tabs → style grid gap reduced (~97 → 58 px), desktop + mobile | PASS |
+| 57 | Transformatoren banner glass panel, desktop + mobile, text readable | PASS |
+| 58 | Glass footer on homepage + collection page, desktop + mobile; card inside the screen | PASS |
+| 59 | Commit before push (51550ae) | PASS |

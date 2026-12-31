@@ -144,3 +144,11 @@
 - Before the change, the live index.json had editor changes not yet in git (Lampenschirme row switched off; column_gap 20 → 10 on tabs, style grid and Lampenschirme; banner defaults written). Snapshot committed first: 0fafdbf.
 - Change (d39df8b): `collection_tab_hm` padding_bottom 40 → 16, `collection_packery_WBVazc` padding_top 40 → 24. The style grid CSS gap was a fixed 20px/12px; it now follows the theme column-gap setting (`var(--bs-gutter-x)`), so the editor's column gap 10 also applies to the bento grid. Push successful.
 - Live measure (button bottom → heading top): about 97 px → 58 px at 1366 and 390. Screenshots `gap-tabs-stylegrid-1366.png`, `gap-tabs-stylegrid-390.png` (sticky header hidden for the screenshot only).
+
+
+## Glass effect on Transformatoren banner and footer (2026-12-31)
+- Piranav: "the glass effect i need for Banner with text (Transformatoren banner) and the footer too".
+- Banner (homepage only): the dark box gets two soft light spots (blue = `--hm-glow`, so it follows the button colour; amber) under the rotating light. The text column is now a frosted-glass panel: 8% white, blur 18px, thin white border, 22px radius. Chips blur too. Image card unchanged.
+- Footer (all pages, shared section): background #eef1f6 with blue (`--hm-glow`) and amber light spots; the footer columns sit on a frosted white glass card (55% white, blur 18px, radius 28px, soft shadow); bottom bar transparent; 90% white fallback without backdrop-filter support. No fixed elements inside the card, so no drawer is trapped.
+- Found in the injected-CSS test: the theme sets the footer container to width 100%, so the margins pushed the card 30px off screen (button cut off). Fixed with `width:auto!important`. Card edges now 30–1321 at 1366 and 12–363 at 390. The page's 1440px scroll width comes from the announcement bar and also exists without this CSS.
+- Commit 51550ae, push successful. Live: banner panel and footer card computed backdrop-filter present; screenshots `glass-trafo-banner-*.png` (homepage) and `glass-footer-collection-*.png` (`/collections/transformatoren-slim`).
