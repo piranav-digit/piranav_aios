@@ -6747,3 +6747,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Piranav choice: 7 match-ANY collections; filters; homepage |
 | Status | PASS |
+
+### LEDSFR-HOME-2026-12-31-001 — LED Sone FR homepage redesign: glass header + footer
+| Field | Value |
+|---|---|
+| Task | Port Homingmbh frosted-glass header (top + sticky) and glass footer to LED Sone FR (all pages) |
+| Asset | `shopify_projects/ledsone-fr-theme/assets/custom-inner-demo.css` (marked LEDSone FR blocks); prompt `prompts/shopify/homingmbh-homepage-umino-redesign.md` (reuse section) |
+| Evidence | `evidence/piranav/ledsone-fr-playbook-check-2026-12-31.md` (Step 5); screenshots `evidence/piranav/ledsone-fr-glass-2026-12-31/` |
+| Validation | `validation/piranav/ledsone-fr-glass-header-footer-2026-12-31.md` (11/11 PASS) |
+| GitHub commit | 20b88a3, e2ab789 + AIOS commit (not pushed) |
+| Queryability | YES |
+| Capability / Docs / Handover / Reports / Duplicate-risk / Source-map | N/A — reuses Homingmbh homepage capability; playbook already covers it |
+| Blockers | None. Note: pre-existing unclosed @media in custom-inner-demo.css fixed (it had made all later rules phone-only) |
+| Next step | Further homepage steps on FR (trust bar, hover glow, banner glass) — Piranav picks; or 7 match-ANY collections; filters |
+| Status | OPEN — homepage redesign continues step by step (header + footer step PASS) |

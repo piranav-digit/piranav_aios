@@ -142,3 +142,24 @@ Prompt: `prompts/shopify/shopify-collection-in-stock-rule.md`.
 **Verified live** (`https://ledsone.fr/`): `collections/modules-led` 1 link, `collections/eclairage-de-plug-in` 2 links, `/collections/cables` header link 1, `transformateur-de-courant-constant` 4 links.
 
 Lesson for the playbook: on Umino/mega-store, audit the header from `horizontal-menu` blocks in `config/settings_data.json` (or header-group) — menus alone do not show what customers see.
+
+## Step 5 done — homepage redesign: glass header + glass footer (Piranav: "Homepage redesign here header and the footer glass")
+Prompt: `prompts/shopify/homingmbh-homepage-umino-redesign.md` (new "Reuse on another Umino store" section).
+
+**Port check (live DOM, headless Chrome):** same Umino structure as Homingmbh — `header.page-header`, `#sticky-header`, `.header-container`, `.middle-bottom`, scroll class `header_scroll_down`; `--btn-primary-bg` #0d53bb. Difference: footer inner box is `.bls__footer-middle > .container` (Homingmbh: `.container-fluid`) → selector adapted. CSS injected on the live page first (no write); header menu items identical with/without CSS ("Offres" and "Appareils électroménagers" are hidden by the theme already — pre-existing, not caused by this).
+
+**Change:** `shopify_projects/ledsone-fr-theme/assets/custom-inner-demo.css` — 3 marked blocks appended (`/* === LEDSone FR: ... — 2026-12-31 (ported from Homingmbh) === */`): `:root{--hm-glow}`, frosted-glass header (top + sticky, blur on `::before`), glass footer card. Commit 20b88a3, pushed `--only assets/custom-inner-demo.css --allow-live --nodelete` (success).
+
+**Problem found after push:** live desktop showed no change, although the served CSS contained the blocks. Cause (pre-existing): `@media (max-width: 576px) {` at line 254 was never closed → every rule after it applied on phones only. Fix: added the missing `}` right before the new blocks (old phone-only rules keep the same behaviour; file brace depth now 0). Commit e2ab789, pushed (success).
+
+**Verified live (no injection):**
+| Check | Result |
+|---|---|
+| Homepage 1366 top of page | header `position:relative`, `::before` rgba(255,255,255,.55), `blur(14px) saturate(1.4)` |
+| Homepage 1366 scrolled 1500px | header `position:fixed`, `::before` rgba(255,255,255,.78) |
+| /collections/lampes-suspendues 1366 | same glass header + footer card (blur 18px, radius 28px) |
+| Footer 1920 | card 248–1658 (centred), no horizontal scroll caused (scrollWidth 1905 = scrollbar) |
+| Footer 390 | card 12–378 |
+| Mobile 390 menu panel | opens 390×900 |
+
+Screenshots: `evidence/piranav/ledsone-fr-glass-2026-12-31/` (header-top-1366/390, footer-1366/390 = injected test; live-header-top-1366, live-header-sticky-1366, live-footer-1920, live-footer-390 = live).
