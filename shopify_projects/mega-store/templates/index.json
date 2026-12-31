@@ -509,7 +509,8 @@
         "padding_top": 0,
         "padding_bottom": 60,
         "reset_spacing": true
-      }
+      },
+      "disabled": true
     },
     "collection_packery_WBVazc": {
       "type": "collection-packery",
@@ -903,7 +904,6 @@
         "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-1",
         "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-2"
       ],
-      "disabled": false,
       "settings": {
         "heading_logo_svg": "",
         "heading": "",
@@ -937,6 +937,71 @@
         "padding_bottom": 0,
         "reset_spacing": true
       }
+    },
+    "collection_tab_hm": {
+      "type": "collection-tab",
+      "blocks": {
+        "tab_pendel": {
+          "type": "collection",
+          "settings": {
+            "title": "Pendelleuchten",
+            "collection": "einzel-pendelleuchten"
+          }
+        },
+        "tab_decke": {
+          "type": "collection",
+          "settings": {
+            "title": "Deckenleuchten",
+            "collection": "deckenleuchten"
+          }
+        },
+        "tab_wand": {
+          "type": "collection",
+          "settings": {
+            "title": "Wandleuchten",
+            "collection": "wandleuchten-verstellbar"
+          }
+        },
+        "tab_krone": {
+          "type": "collection",
+          "settings": {
+            "title": "Kronleuchter",
+            "collection": "kronleuchter"
+          }
+        }
+      },
+      "block_order": [
+        "tab_pendel",
+        "tab_decke",
+        "tab_wand",
+        "tab_krone"
+      ],
+      "settings": {
+        "heading": "Finden Sie Ihr Licht",
+        "description": "<p></p>",
+        "text_alignment": "text-center",
+        "container": "container",
+        "color_scheme": "",
+        "tab_design": "horizontal",
+        "tab_style": "tab_desgin_3",
+        "tab_type": "grid",
+        "limit_products": 8,
+        "item_desktop": 4,
+        "column_gap": 20,
+        "carousel_autoplay": false,
+        "carousel_loop": false,
+        "carousel_arrows": false,
+        "carousel_bullets": false,
+        "show_bullet_mobile": false,
+        "number_of_rows": 2,
+        "load_more_button_enable": true,
+        "button_action": "redirect",
+        "button_label": "Alle ansehen",
+        "button_type": "secondary",
+        "padding_top": 40,
+        "padding_bottom": 20,
+        "reset_spacing": false
+      }
     }
   },
   "order": [
@@ -946,6 +1011,7 @@
     "homin_seasonal_banners_6HNCbE",
     "1cd2b5f2-fadd-4ff0-acc8-c70a1d64767f",
     "collection_list_D8AnCE",
+    "collection_tab_hm",
     "c1fdb0ad-db54-433c-b92b-3c7ffe1b276b",
     "57df02ca-a514-4383-8303-8f4c626d889c",
     "collection_packery_WBVazc",
