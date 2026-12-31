@@ -23,3 +23,16 @@
 | 12 | Live theme untouched | PASS |
 
 **Result:** 12 PASS. Theme work waits for Piranav's approval.
+
+
+## Step 3: trust bar
+| # | Check | Result |
+|---|---|---|
+| 13 | Live drift pulled and snapshotted before editing (02f86ff) | PASS |
+| 14 | Commit before push (c5a0d6f, e863e49) | PASS |
+| 15 | First push rejected (`column_gap` step); fixed and re-pushed without errors | PASS (after fix) |
+| 16 | Live HTML contains the 4 trust headings | PASS |
+| 17 | Desktop 1366 px: 4 cards in one row under the hero, icons visible | PASS |
+| 18 | Mobile 390 px: 2×2 cards, text fits | PASS |
+
+**Result:** 18 PASS.

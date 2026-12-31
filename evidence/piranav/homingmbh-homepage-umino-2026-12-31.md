@@ -57,3 +57,13 @@
 - Fixes during review: bento photos swapped for lifestyle shots; tab panels trimmed to full rows of 4; hidden tab panels forced to `display:none`; mobile bento titles and labels shortened to fit.
 - Screenshots: `homingmbh-homepage-2026-12-31/sample-futuristic-1366.jpg`, `sample-futuristic-390.jpg`.
 - Nothing changed in the live theme in this step.
+
+
+## Step 3: trust bar live (2026-12-31)
+- Piranav chose the order (hero skipped for now; trust bar next).
+- Facts checked first: Refund Policy and product-page shipping text say 14 days Widerruf and free shipping from 30 € (DE Standard 4,99 € below). Piranav confirmed the return promise is 30 days, which is separate from the 14-day legal Widerruf. The announcement bar is unchanged.
+- Drift snapshot before the work: 02f86ff (editor changes: tile images for Wand and Pendel, tiles carousel + mobile bullets).
+- Change: existing icon-box section `a33b07e7-…` switched on and moved directly under the slideshow. Blocks: Versand in 1 Werktag / Gratis-Versand ab 30 € (was "Kontakt") / Sichere Zahlung / 30 Tage Rückgabe, plus 14 Tage Widerrufsrecht. Icon on the left, text left, 4 columns.
+- CSS: homepage-only block in `assets/custom-inner-demo.css`: glass cards, amber hover glow, 4 line icons as CSS masks (theme placeholder image hidden), 2×2 on mobile.
+- Commits: c5a0d6f (change), e863e49 (fix: `column_gap` 16 → 15; the schema allows only steps of 5, and the first push was rejected with "must be a step in the range").
+- Live check: homepage HTML contains all 4 headings; screenshots `trustbar-live-1366.jpg`, `trustbar-live-390.jpg`. Script: `sample-src/trustbar.py`.
