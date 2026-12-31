@@ -285,3 +285,25 @@ body .bls__section .bls__grid .bls__product-item {
   :root {
     --grey-color: #525252;
   }
+/* === LEDSone FR: hover/glass accent colour = Default scheme primary button colour — 2026-12-31 === */
+:root{--hm-glow:var(--btn-primary-bg)}
+
+/* === LEDSone FR: frosted-glass header (all pages: top of page + while stuck) — 2026-12-31 (ported from Homingmbh) === */
+/* blur sits on ::before, not on #sticky-header: a backdrop-filter on the header would trap the fixed mini-cart and mobile menu inside it */
+header.header_scroll_down #sticky-header{background:transparent!important;box-shadow:0 1px 0 rgba(11,16,32,.08),0 10px 30px -20px rgba(11,16,32,.35)!important}
+header.header_scroll_down #sticky-header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+header.header_scroll_down #sticky-header .middle-bottom{background:transparent!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header.header_scroll_down #sticky-header::before{background:rgba(255,255,255,.97)}}
+header.page-header .header-container{background:radial-gradient(560px 220px at 6% 0%,color-mix(in srgb,var(--hm-glow,#0d53bb) 30%,transparent),transparent 70%),radial-gradient(560px 240px at 94% 100%,rgba(255,170,70,.32),transparent 70%),#eef1f6}
+header.page-header:not(.header_scroll_down) #sticky-header{position:relative;isolation:isolate;background:transparent!important}
+header.page-header:not(.header_scroll_down) #sticky-header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 -1px 0 rgba(255,255,255,.9),0 1px 0 rgba(11,16,32,.06)}
+header.page-header:not(.header_scroll_down) #sticky-header .middle-bottom{background:transparent!important}
+
+/* === LEDSone FR: frosted-glass footer (all pages) — 2026-12-31 (ported from Homingmbh; FR inner box is .container) === */
+footer.footer{position:relative;background:radial-gradient(640px 300px at 10% 55%,color-mix(in srgb,var(--hm-glow,#0d53bb) 30%,transparent),transparent 70%),radial-gradient(560px 320px at 90% 75%,rgba(255,170,70,.38),transparent 70%),#eef1f6!important}
+footer.footer{margin-top:0!important;padding-top:60px}
+footer.footer .bls__footer-middle{border-top:0!important}
+footer.footer .bls__footer-middle>.container{width:auto!important;max-width:min(1410px,calc(100% - 60px))!important;margin:0 auto;padding:36px 30px 6px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);border-radius:28px;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 24px 60px -34px rgba(11,16,32,.4)}
+footer.footer .bls__footer-bottom{background:transparent!important}
+@media (max-width:767px){footer.footer{padding-top:32px}footer.footer .bls__footer-middle>.container{max-width:calc(100% - 24px)!important;margin:0 auto;padding:24px 12px 4px;border-radius:22px}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){footer.footer .bls__footer-middle>.container{background:rgba(255,255,255,.9)}}

@@ -35,3 +35,9 @@ Related prompt: `homingmbh-ui-sections-redesign.md` covers the older Dawn theme 
 > - Every block must map 1:1 to an existing Umino section (slideshow, scrolling-text, icon-box, collection-list, collection-tab, collection-packery, banner-with-text, products-carousel, custom-text). Label each block with its section name, so implementation is only settings plus custom CSS.
 > - German copy, brand blue (#0b57d0) plus a warm "light" accent, dark hero, glass cards, glow hovers. Responsive (desktop, mobile), and accessible (contrast, focus, reduced motion).
 > - Save the sample under `docs/homingmbh/`, screenshot it at desktop and mobile widths, and get Piranav's approval before implementing.
+
+## Reuse on another Umino/mega-store store (added 2026-12-31 — first reuse: LED Sone FR glass header + footer)
+1. Pull fresh `assets/custom-inner-demo.css` from the live theme (`--only`), confirm it is loaded in `snippets/head-assets.liquid`.
+2. Check the live DOM with headless Chrome before porting: `header.page-header`, `#sticky-header`, `.header-container`, `.middle-bottom`, scroll class `header_scroll_down`, footer inner box (`.bls__footer-middle > .container` on LED Sone FR vs `.container-fluid` on Homingmbh), `--btn-primary-bg`.
+3. Inject the CSS into the live page (no write) and screenshot: header top + scrolled (1366, 390), footer (1366, 390); compare header menu items with and without the CSS.
+4. Append a marked block `/* === <Store>: ... — <date> (ported from Homingmbh) === */`, commit, `shopify theme push --only assets/custom-inner-demo.css --allow-live --nodelete`, verify computed styles on the live site.
