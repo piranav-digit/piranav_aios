@@ -77,3 +77,4 @@
 | 38 | Image reused from Files, no upload | PASS |
 
 **Result:** 38 PASS.
+| 39 | Banner chips link to the 6 collections; all HTTP 200, counts 12/30/12/16/5/67 | PASS |
