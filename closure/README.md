@@ -6664,3 +6664,24 @@ The logs were checked for secrets before committing: none found.
 - Evidence §Step 12.
 
 **Status:** OPEN — Phase 1 PASS; Steps 1–12 PASS; D7 on hold (Piranav). Remaining optional: curve-arm wall lights (7) not in Schwanenhals by decision; D4/D5 descriptions content check.
+
+---
+
+### HOMING-HOME-2026-12-31-001: Homingmbh homepage rework (Umino 2.4.0)
+
+| Field | Value |
+|---|---|
+| Requirement ID | HOMING-HOME-2026-12-31-001 |
+| Task | Rework the homepage section by section. Step 1: 5 category tiles (Wandleuchten, Pendelleuchten, Deckenleuchten, Spinnenlampen, Kronleuchter) |
+| Asset | `prompts/shopify/homingmbh-homepage-umino-redesign.md` |
+| Evidence | `evidence/piranav/homingmbh-homepage-umino-2026-12-31.md` (+ screenshots in `evidence/piranav/homingmbh-homepage-2026-12-31/`) |
+| Validation | `validation/piranav/homingmbh-homepage-umino-2026-12-31.md` |
+| GitHub commit | af8cb21 (baseline), 727f203 (tiles), AIOS records commit below. Not pushed. |
+| Queryability | YES — collection images via Admin GraphQL; tiles in `templates/index.json` |
+| Capability | N/A — reuses the existing theme section and Admin API pattern |
+| Source-map | N/A — no new data source |
+| Handover / Reports / Duplicate-risk | N/A — Piranav continues; no report output; new prompt created because the existing Dawn-theme prompt does not apply (cross-referenced) |
+| Blockers | None |
+| Next step | Piranav to decide on the trust bar, product rows, Transformatoren row, text block and demo cleanup; returns wording (30 vs 14 days); New Year banner |
+
+**Status:** OPEN — Step 1 (tiles) PASS; remaining homepage sections awaiting approval

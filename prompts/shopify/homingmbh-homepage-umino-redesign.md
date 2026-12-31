@@ -1,0 +1,30 @@
+---
+name: homingmbh-homepage-umino-redesign
+description: Reusable prompt for reworking the Homingmbh homepage (Umino 2.4.0 live theme 214393061713) section by section — category tiles, trust bar, product rows, cleanup — via templates/index.json, preview-and-approve.
+metadata:
+  type: prompt
+---
+
+# Prompt: Homingmbh homepage rework (Umino 2.4.0)
+
+Related prompt: `homingmbh-ui-sections-redesign.md` covers the older Dawn theme 212301218129 and does not apply to Umino.
+
+## Context
+- Store: homingmbh.de (`1vwdeh-v6.myshopify.com`).
+- Live theme: `mega-store-fixed-umino-2-4-0` (#214393061713). Homepage = `templates/index.json`.
+- Header menus and the collection organisation are done (see `homingmbh-product-collection-organisation-audit.md`).
+
+## Prompt
+> Rework the Homingmbh homepage one section at a time.
+> 1. Pull the live `templates/index.json` first (`shopify theme pull --only templates/index.json`). It can drift through theme-editor edits, so commit the live snapshot as a baseline before changing anything.
+> 2. List the current sections, take a full-page screenshot (headless Chrome over CDP), and propose changes. Reuse existing Umino sections (collection-list, icon-box, products-carousel, collection-tab, custom-text); do not add new code unless asked.
+> 3. **Category tiles** (`collection-list`):
+>    - One `collection_item` block per collection; set `custom_column` = number of tiles.
+>    - A tile image comes from the block image picker (Files only), then `collection.image`, then the first product's image.
+>    - For stable tiles, set each collection's own image with `collectionUpdate image {src, altText}`, using a representative in-stock product photo, preferably a lifestyle shot. Show the candidates to the owner.
+> 4. Product rows: use in-stock sub-collections (rule: stock > 0) so the first card is never "Ausverkauft".
+> 5. Commit before `shopify theme push --only templates/index.json --allow-live --nodelete` (Rule 2). Verify live with screenshots at desktop and mobile widths.
+> 6. Record evidence, validation and closure.
+
+## Uses
+- 2026-12-31: category tiles changed to Wandleuchten, Pendelleuchten, Deckenleuchten, Spinnenlampen, Kronleuchter (Piranav request).

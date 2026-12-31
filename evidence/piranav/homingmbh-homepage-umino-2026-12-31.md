@@ -1,0 +1,49 @@
+# Evidence: Homingmbh homepage rework, Umino 2.4.0 (2026-12-31)
+
+**Requirement:** HOMING-HOME-2026-12-31-001 · **Prompt:** `prompts/shopify/homingmbh-homepage-umino-redesign.md`
+**Store:** homingmbh.de · **Live theme:** mega-store-fixed-umino-2-4-0 (#214393061713) · **Template:** `templates/index.json`
+
+## Step 0: baseline
+- Pulled the live `templates/index.json`. It differed from git by +203 / −88 lines (theme-editor edits since the last pull).
+- Committed the live snapshot as the baseline: `af8cb21`. Nothing was deployed.
+- Live sections before:
+  1. slideshow (1 slide)
+  2. collection-list, 4 tiles: Außenleuchten, Lampenfassungen, Wandleuchten, Steampunk
+  3. products-carousel "Beliebte Lampenschirme" (collection `lampenschirme`, which includes sold-out items; the first card is "Ausverkauft")
+  4. products-carousel "Wandleuchten"
+  5. 8 disabled sections, including theme-demo leftovers (phone-mobile, camera-photo, "Cyber Monday $599") and the disabled icon-box trust bar
+- Screenshot: `homingmbh-homepage-2026-12-31/before-1366.jpg`.
+- Found: the announcement bar says "Rückgabe innerhalb von 30 Tagen" but the icon box says "14 Tage Widerrufsrecht". The question was raised with Piranav and is still open.
+
+## Step 1: category tiles (Piranav: wall light, pendant light, ceiling light, spider light, chandelier)
+- Tile image order (snippet `list-collection-item.liquid`): block image (Files only) → `collection.featured_image`. The collection image falls back to the first product's image.
+- None of the 5 collections had an image. First-product fallbacks for Deckenleuchten (an LED panel) and Spinnenlampen (a text-heavy pulley diagram) were unsuitable, so 10 in-stock candidates for each were reviewed.
+- `collectionUpdate image {src, altText}`, all with `userErrors: []`. Previously null, so nothing was overwritten:
+
+| Collection | ID | Image source (product photo) |
+|---|---|---|
+| Wandleuchten | 692770275665 | industrielle-e27-wandleuchte-vintage-wandlampe-innen.jpg |
+| Pendelleuchten | 692770079057 | industrielle-pendelleuchte-retro-kronleuchter-deckenleuchte.jpg |
+| Deckenleuchten | 692770177361 | deckenleuchte-bauhausstil-bar-lampe-decke.jpg (lifestyle) |
+| Spinnenlampen | 704619184465 | gruene-affenschaukel-pendelleuchte-dezentrale-haengelampe-o-22cm-e27.webp (lifestyle) |
+| Kronleuchter | 704620101969 | moderner-kronleuchter-6-flammig-e14-mit-kristalltropfen.webp |
+
+- `index.json` → section `collection_list_D8AnCE`:
+  - the 4 blocks were replaced by 5 `collection_item` blocks (wandleuchten, pendelleuchten, deckenleuchten, spinnenlampen, kronleuchter);
+  - `custom_column` changed from 4 to 5.
+  - The live file was pulled again just before the edit; the diff shows only this section.
+- Committed `727f203` before the push (Rule 2), then ran `shopify theme push --only templates/index.json --allow-live --nodelete`. Success.
+
+**Live check:**
+- Desktop 1366 px: 5 tiles in one row with the new images.
+- Mobile 390 px: a 2-column grid, so Kronleuchter sits alone on row 3.
+- Screenshots: `after-tiles-1366.jpg`, `after-tiles-390-mobile.jpg`.
+
+**Rollback:**
+- Revert `727f203` and push `templates/index.json`.
+- Optionally remove the collection images with `collectionUpdate image: null`.
+
+## Open
+- Trust bar, product rows (in stock only), Transformatoren row, text block, demo cleanup: proposed, awaiting approval.
+- Returns wording: 30 days or 14 days?
+- New Year banner on or off?
