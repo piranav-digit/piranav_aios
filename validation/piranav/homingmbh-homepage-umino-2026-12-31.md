@@ -117,3 +117,5 @@
 | 59 | Commit before push (51550ae) | PASS |
 | 60 | Footer card centred and aligned with bottom row at 1920 / 1366 / 390 | PASS |
 | 61 | No white band between SEO section and footer | PASS |
+| 62 | Glass header at top of page (1920/1366/390) and while stuck; switches back correctly | PASS |
+| 63 | Mobile menu and mini-cart full-screen with top-state glass | PASS |

@@ -159,3 +159,9 @@
 - Causes: the theme caps the footer container at 1470px, and my fixed 30px margins kept the card left (30–1500). The white band was the footer's 60px margin-top over the white body background, plus the two 1px end divider sections on the homepage (the thin line).
 - Fix (41715ce, f7381a3): card `max-width:min(1410px,calc(100% - 60px)); margin:0 auto` (mobile: 100% - 24px), so it lines up with the bottom row. Footer margin-top 0 with padding-top 60 (mobile 32), so the space has the footer background. Homepage end dividers `30c7af88-…` and `14df2a8c-…` set to disabled (can be switched back in the editor). The blue light spot moved down (10% 55%) so it is not cut at the footer's top edge.
 - Live: card 248–1658 = bottom row 248–1658 at 1920; 30–1321 at 1366; 12–363 at 390; gap between SEO section and footer 0px. Screenshots `glass-footer-1920.png`, `-1366.png`, `-390.png`.
+
+
+## Glass header also at the top of the page (2026-12-31)
+- Piranav: "then why header also ignore, make it that also glass". Before, the glass was only on the stuck header while scrolling; at the top of the page the header was solid white.
+- Change (c26e88c, all pages): `.header-container` gets the footer's light spots (blue = `--hm-glow`, amber) on #eef1f6. At the top state, `#sticky-header` is transparent with `position:relative; isolation:isolate`, and the glass layer (55% white, blur 14px, white inner bottom line) sits on `::before`, the same method as the stuck state, so the mini-cart and mobile menu are not trapped. The stuck state is unchanged (78% white).
+- Live: top = relative + 55% glass; scrolled = fixed + 78% glass; back to top = 55% glass again. Mobile menu at the top opens 390×900. Screenshots `glass-header-top-1920.png`, `-1366.png`, `-390.png`.
