@@ -911,7 +911,7 @@
         "text_alignment": "text-center",
         "container": "container",
         "custom_column": 4,
-        "column_gap": 16,
+        "column_gap": 15,
         "color_scheme": "",
         "icon_width": 42,
         "icon_spacing": 14,
