@@ -61,3 +61,25 @@ Reusable sub-task prompt:
 > 4. Add a "Kronleuchter" link to `menu-leuchten`, after Deckenleuchten. Keep all existing item IDs.
 > 5. Verify Admin counts and live storefront counts. Record evidence, validation and closure.
 > Constraints: plan first, write only after approval; `tagsAdd` only; no deletions.
+
+## Use 2026-12-31: Wandleuchten + Lampenschirme sub-collections (SKU-based)
+
+Reusable sub-task prompt:
+> In the Homingmbh store, fill the empty tag-based Wandleuchten and Lampenschirme sub-collections from product SKUs.
+> 1. Read the live storefront feeds `/collections/wandleuchten` and `/collections/lampenschirme`. Split combo SKUs on `+`, remove pack suffixes, and resolve ENC codes via `inventory.products.sku_original`. Get each part's meaning from `inventory.products.title`.
+> 2. Tag rules (classifier `reports/homingmbh/classify_wall_shade_sku-2026-12-31.py`):
+>    - `WSHR`/`WSNW`/`WSTR` swan neck → `wand-schwanenhals`. Curve-arm `WSWH`/`WSCH` stays excluded unless approved.
+>    - `WSLS`/`WSST` or a title matching verstellbar/schwenk → `wand-verstellbar`.
+>    - `WC…` → `wand-kafig` / `shade-drahtkafig`.
+>    - metal `LS…` → `shade-metall`.
+>    - `LSFC`/`TPFC`/`WCRT` → `shade-stoff`.
+>    - `LSGLULSG`/`WCCYSP` → `shade-glas` / `wand-glas`.
+>    - ring- or plate-only products (`SCRN`/`RPM`/`RPR`/`HRE`) → `shade-zubehoer`.
+>    - titles matching holz / außen / IP → `wand-holz` / `wand-aussen`.
+> 3. Create smart collections (tag AND stock > 0), publish them, and make sure the existing ones being linked are published.
+> 4. Menus:
+>    - `menu-leuchten` › Wandleuchten gets children Schwanenhals / Verstellbar / Käfig. Keep all existing item IDs.
+>    - Create `menu-lampenschirme` (Metall, Drahtkäfig, Stoff, Zubehör).
+>    - Switch the Lampenschirme header blocks in `settings_data.json` to `dropdown`. Pull live first and commit before `theme push`.
+> 5. Verify Admin tag counts and live storefront counts, plus the menu links. Record evidence, validation and closure.
+> Constraints: review list first; `tagsAdd` only; near-empty or duplicate collections stay unlinked.

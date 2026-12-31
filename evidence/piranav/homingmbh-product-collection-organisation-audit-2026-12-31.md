@@ -342,3 +342,70 @@ Next: title fixes proposed to Piranav; they need approval because they overwrite
 **Not covered:** 1025–1099 px may still wrap one item (seen in the injected test at 1025).
 
 **Rollback:** remove the 2 appended blocks and push the file again.
+
+## Phase 2: Step 12, Wandleuchten + Lampenschirme sub-collections live (2026-12-31, Piranav approved "ok")
+
+**Plan:** `reports/homingmbh/homingmbh-wandleuchten-lampenschirme-subcategory-list-2026-12-31.md`.
+- Classifier: `reports/homingmbh/classify_wall_shade_sku-2026-12-31.py`.
+- Decisions: curve-arm (`WSWH`/`WSCH`) is **not** tagged Schwanenhals; Zubehör sits in the Lampenschirme dropdown.
+- The prompt was saved first, in `prompts/shopify/homingmbh-product-collection-organisation-audit.md` ("Use 2026-12-31: Wandleuchten + Lampenschirme").
+
+**Writes (all with `userErrors: []`):**
+- 226 products: `tagsAdd` (234 tag adds) in 4 aliased batches (60/60/60/46).
+- 3 × `collectionCreate` (rule: tag AND stock > 0) + 3 × `publishablePublish`:
+  - Verstellbare Wandleuchten 704620626257 (`wandleuchten-verstellbar`)
+  - Stoff-Lampenschirme 704620659025 (`lampenschirme-stoff`)
+  - Lampenschirm-Zubehör 704620691793 (`lampenschirm-zubehoer`)
+- The existing Schwanenhals-, Käfig-Wandleuchten, Metall- and Drahtkäfig-Lampenschirme collections were checked: already published.
+- `menuUpdate` menu-leuchten: Wandleuchten (item 953933300049) gets 3 children: Schwanenhals, Verstellbar, Käfig. Other items were kept.
+  - Note: I sent the Kronleuchter item with a guessed ID. Shopify accepted it and the menu still has exactly 1 Kronleuchter item (959531483473), so there was no impact.
+- `menuCreate` `menu-lampenschirme` (Menu/358613614929): Metall, Drahtkäfig, Stoff, Zubehör.
+- Theme `config/settings_data.json`: blocks `hm-lampenschirme` and `vm-05` changed from `single_link` to `dropdown` with `menu: menu-lampenschirme`.
+  - The live file was pulled first; there was no drift.
+  - Committed as 18ac7fc before the push.
+  - `shopify theme push --only config/settings_data.json --allow-live --nodelete`: success.
+
+**Admin tag counts (all equal the plan):**
+
+| Tag | Count |
+|---|---|
+| wand-schwanenhals | 22 |
+| wand-verstellbar | 39 |
+| wand-kafig | 10 |
+| wand-aussen | 1 |
+| wand-holz | 1 |
+| shade-metall | 69 |
+| shade-drahtkafig | 71 |
+| shade-stoff | 14 |
+| shade-zubehoer | 5 |
+| shade-glas | 2 |
+
+**Live storefront (in stock):**
+
+| Collection | Live |
+|---|---|
+| Schwanenhals | 22 |
+| Verstellbar | 39 |
+| Käfig | 10 |
+| Außen | 1 |
+| Holz | 1 |
+| Metall | 67 |
+| Drahtkäfig | 63 |
+| Stoff | 13 |
+| Zubehör | 5 |
+| Glas | 1 |
+| Käfig-Lampenschirme (duplicate, left empty) | 0 |
+
+- Each of the 7 new menu links appears 2× on `/collections/leuchten`.
+- Real-hover CDP test at 1366 px:
+  - Leuchten › Wandleuchten flyout is visible.
+  - The Lampenschirme dropdown opens with 4 links.
+- The header stays on one line at 1100 / 1280 / 1366 / 1440 px.
+- Screenshots are in `evidence/piranav/homingmbh-menu-flyout-2026-12-31/`.
+
+**Rollback:**
+- Run `tagsRemove` per `wall_shade_tags.json`, or by tag query.
+- Delete the 3 new collections.
+- Run `menuUpdate` with Wandleuchten without children.
+- Delete `menu-lampenschirme`.
+- Revert 18ac7fc and push `settings_data.json`.

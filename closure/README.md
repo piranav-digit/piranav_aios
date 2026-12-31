@@ -6656,4 +6656,11 @@ The logs were checked for secrets before committing: none found.
 
 **D7 (2026-12-31):** Piranav decision: leave the 88 drafts unpublished for now (on hold, no change).
 
-**Status:** OPEN — Phase 1 PASS; Steps 1–11 PASS; D7 on hold (Piranav); wall-light + shade tagging awaiting approval
+**Step 12 (2026-12-31):**
+- 226 wall lights and shades tagged by SKU.
+- 3 new collections: Verstellbare Wandleuchten 39, Stoff-Lampenschirme 13, Lampenschirm-Zubehör 5.
+- Schwanenhals 22, Käfig 10, Metall 67 and Drahtkäfig 63 are now filled.
+- Wandleuchten sub-links added; Lampenschirme header dropdown added (theme 18ac7fc).
+- Evidence §Step 12.
+
+**Status:** OPEN — Phase 1 PASS; Steps 1–12 PASS; D7 on hold (Piranav). Remaining optional: curve-arm wall lights (7) not in Schwanenhals by decision; D4/D5 descriptions content check.

@@ -52,4 +52,9 @@
 | 37 | Step 11: top nav one line on live at 1100/1280/1366/1440/1920 px | PASS |
 | 38 | Step 11: dropdown arrow no longer overlaps long labels; flyouts still open at 1280/1440 | PASS |
 
-**Result:** 36 PASS / 2 PENDING / 1 PARTIAL. Phase 2 steps 1–11 done.
+| 39 | Step 12: 226 tagsAdd userErrors empty; 10 tag counts equal plan | PASS |
+| 40 | Step 12: 3 collections created + published; linked existing collections published | PASS |
+| 41 | Step 12: live counts equal plan (22/39/10/1/1/67/63/13/5/1) | PASS |
+| 42 | Step 12: 7 new menu links live 2×; Wandleuchten flyout + Lampenschirme dropdown open on real hover; header one line at 4 widths | PASS |
+
+**Result:** 40 PASS / 2 PENDING / 1 PARTIAL. Phase 2 steps 1–12 done.

@@ -1,6 +1,6 @@
 # Homingmbh: Wandleuchten + Lampenschirme sub-collections, SKU-based list (for Piranav review)
 
-**Date:** 2026-12-31 · **Status:** READ-ONLY plan. Nothing has been changed yet.
+**Date:** 2026-12-31 · **Status:** DONE 2026-12-31 (step 12, approved "ok": curve-arm not in Schwanenhals; Zubehör under Lampenschirme). See evidence §Step 12.
 
 **Source:**
 - Live storefront feeds: `/collections/wandleuchten` (76 live products) and `/collections/lampenschirme` (161).
