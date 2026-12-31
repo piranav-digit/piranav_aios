@@ -119,3 +119,4 @@
 | 61 | No white band between SEO section and footer | PASS |
 | 62 | Glass header at top of page (1920/1366/390) and while stuck; switches back correctly | PASS |
 | 63 | Mobile menu and mini-cart full-screen with top-state glass | PASS |
+| 64 | Style grid mobile tiles square, whole photo visible (390/360); desktop unchanged | PASS |

@@ -165,3 +165,8 @@
 - Piranav: "then why header also ignore, make it that also glass". Before, the glass was only on the stuck header while scrolling; at the top of the page the header was solid white.
 - Change (c26e88c, all pages): `.header-container` gets the footer's light spots (blue = `--hm-glow`, amber) on #eef1f6. At the top state, `#sticky-header` is transparent with `position:relative; isolation:isolate`, and the glass layer (55% white, blur 14px, white inner bottom line) sits on `::before`, the same method as the stuck state, so the mini-cart and mobile menu are not trapped. The stuck state is unchanged (78% white).
 - Live: top = relative + 55% glass; scrolled = fixed + 78% glass; back to top = 55% glass again. Mobile menu at the top opens 390×900. Screenshots `glass-header-top-1920.png`, `-1366.png`, `-390.png`.
+
+
+## Style grid mobile photos cut (2026-12-31)
+- Piranav (editor mobile preview): "collection packery mobile view image broken". Cause: the photos are square (345×345 source at that size), but the big mobile tile was 345×240 (row height 240px) with object-fit cover, so about 30% was cut and the lamp shades were cut off (Spinnenlampen, Flaschenzug).
+- Fix (ab4f844): at max-width 767px, grid rows auto and every tile `aspect-ratio:1/1`. Live: 390 → 345×345 + 4×168×168; 360 → 315×315 + 4×153×153; desktop unchanged (620×530 + 310×260). Screenshot `stylegrid-mobile-square-390.png`.
