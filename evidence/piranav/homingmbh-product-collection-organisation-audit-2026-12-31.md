@@ -141,3 +141,30 @@ Piranav: "Deckenleuchten & Spinnenlampen — I need Deckenleuchten separate, not
 **Rollback:**
 - Run `tagsRemove` with the same tag lists on the same 91 IDs. The plan is in the report, and the mutation text is in scratchpad `trafo_mut1/2.txt`.
 - Run `collectionDelete` on Collection/704619446609.
+
+## Phase 2: Step 5, Transformatoren menu next to Leuchten + Blau-Weiß hidden (2026-12-31, Piranav: "ok hide, all transformer menu with sub transformer side of the leuchten")
+
+**Menu:** `menuCreate` "Transformatoren (Top-Menü)", handle `menu-transformatoren`, `gid://shopify/Menu/358610993489`, `userErrors: []`. It has 2 levels:
+- Normale Transformatoren → 5V / 12V / 24V
+- IP67-wasserdichte Transformatoren → IP67 12V / IP67 24V
+- Slim · Mini · Blau-Orange Gehäuse · Schwarz-Weiß Gehäuse · Konstantstrom LED-Treiber
+
+**Blau-Weiß hidden:**
+- It was left out of the new menu. Its only other link is in `hauptnavigation`, which the live theme does not use.
+- The collection itself is not deleted (0 products, so it can be re-linked later).
+
+**Theme (live MAIN `mega-store-fixed-umino-2-4-0`, 214393061713):**
+1. Pulled the live `config/settings_data.json` first. Its only drift from git was `"show_compare": false`, which was kept.
+2. Added the dropdown block `hm-transformatoren` (top bar) and `vm-transformatoren` (side menu), each placed right after Leuchten in `block_order`.
+3. JSON validated: horizontal 6/6 blocks, vertical 14/14.
+4. Committed `13aab16` **before** the deploy (Rule 2).
+5. Ran `shopify theme push --only config/settings_data.json --allow-live --nodelete`. Only this one file was pushed.
+
+**Live check (`/collections/leuchten`, cache-busted):**
+- Each of the 14 Transformatoren links appears 2× (top + side menu).
+- `transformatoren-blue-white` appears 0×.
+- Menu order: Leuchten → Transformatoren → Lampenschirme.
+
+**Rollback:**
+- Remove the 2 blocks and their `block_order` entries, then push `settings_data.json` again (or revert `13aab16` and push).
+- Run `menuDelete` on Menu/358610993489.

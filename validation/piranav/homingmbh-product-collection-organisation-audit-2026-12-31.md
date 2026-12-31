@@ -30,4 +30,8 @@
 | 21 | Step 4: Konstantstrom LED-Treiber created + published (Collection/704619446609) | PASS |
 | 22 | Step 4: 14 Transformatoren/Konstantstrom live feed counts equal plan (67/52/12/30/12/16/6/10/5/1/5/0/7/16) | PASS |
 
-**Result:** 19 PASS / 2 PENDING / 1 PARTIAL. Phase 1 complete; Phase 2 steps 1–4 done; other rows await approval.
+| 23 | Step 5: menu-transformatoren created, 2 levels, userErrors empty | PASS |
+| 24 | Step 5: settings_data committed (13aab16) before push; only that file pushed to live | PASS |
+| 25 | Step 5: live page shows 14 Transformatoren links ×2, Blau-Weiß 0×, order Leuchten → Transformatoren | PASS |
+
+**Result:** 22 PASS / 2 PENDING / 1 PARTIAL. Phase 1 complete; Phase 2 steps 1–5 done; other rows await approval.

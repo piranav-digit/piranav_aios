@@ -6617,4 +6617,10 @@ The logs were checked for secrets before committing: none found.
 - All 14 live collection counts equal the plan, so the 12 Transformatoren sub-collections, which were empty before, are now filled, except Blau-Weiß (0, no such SKU).
 - Evidence §Step 4.
 
-**Status:** OPEN — Phase 1 PASS; Steps 1–4 PASS; remaining pendant groups (Hanfseil, Flaschenzug, Einzel, Mehrflammig, Kabelsets) / Blau-Weiß hide / Konstantstrom menu link / D3 CODCCR / L2 awaiting approval
+**Step 5 (2026-12-31):**
+- New `menu-transformatoren` (2 levels) added as a dropdown right after Leuchten, in the live top bar + side menu.
+- Theme `settings_data.json` committed `13aab16` before a single-file push to the live theme.
+- Blau-Weiß is not linked anywhere live.
+- Evidence §Step 5.
+
+**Status:** OPEN — Phase 1 PASS; Steps 1–5 PASS; remaining pendant groups (Hanfseil, Flaschenzug, Einzel, Mehrflammig, Kabelsets) / D3 CODCCR / L2 awaiting approval
