@@ -377,6 +377,7 @@ body .bls__section .bls__grid .bls__product-item {
 @keyframes hmSpin{to{transform:rotate(360deg)}}
 .template-index [id$="__banner_trafo_hm"] .bls__banner-text--grid>*{position:relative;top:auto!important;z-index:1;margin-bottom:0!important}
 .template-index [id$="__banner_trafo_hm"] .bls__banner-text--grid{flex-wrap:nowrap}
+.template-index [id$="__banner_trafo_hm"] .bls__banner-text--grid .bls__banner-text--media .bls__responsive-image::before{display:none!important}
 .template-index [id$="__banner_trafo_hm"] .bls__banner-text--grid .bls-loading-image{background:none!important}
 .template-index [id$="__banner_trafo_hm"] .bls__banner-text--grid .bls-loading-image::after{display:none!important}
 .template-index [id$="__banner_trafo_hm"] .bls__banner-text--grid .bls-loading-image img{content:normal!important}
