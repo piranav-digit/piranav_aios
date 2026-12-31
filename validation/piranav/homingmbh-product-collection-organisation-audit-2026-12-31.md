@@ -13,6 +13,8 @@
 | 7 | No mutation called (read-only) | PASS |
 | 8 | Live theme menu usage checked on a **fresh** pull | PENDING. Used the local copy from 2026-12-22; live updated 2026-12-31. |
 | 9 | Sub-group sizes exact | PENDING. Title-keyword estimates; exact list per approved row in Phase 2. |
-| 10 | Piranav approval of proposal rows | PENDING |
+| 10 | Piranav approval of proposal rows | PARTIAL — L1 approved and done; others pending |
+| 11 | L1 menuUpdate userErrors empty; re-read shows 5 items, 3 original IDs kept | PASS |
+| 12 | Live storefront (cache-busted) shows the Pendel + Decken links 2× each (top + side menu) | PASS |
 
-**Result:** 7 PASS / 3 PENDING. Phase 1 complete; Phase 2 is blocked until approval.
+**Result:** 9 PASS / 2 PENDING / 1 PARTIAL. Phase 1 complete; Phase 2 step 1 (L1) done; other rows await approval.

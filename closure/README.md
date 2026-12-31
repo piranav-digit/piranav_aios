@@ -6591,4 +6591,6 @@ The logs were checked for secrets before committing: none found.
 | 10 | Reports | DONE |
 | 11 | Duplicate-risk | N/A — extends the 2026-11-26 discovery (435 → 1,092 products); no parallel copy |
 
-**Status:** OPEN — Phase 1 PASS (read-only); Phase 2 awaiting Piranav approval
+**Step 1 update (2026-12-31):** L1 approved and done. `menuUpdate` on `menu-leuchten` added Pendelleuchten + Deckenleuchten & Spinnenlampen first, with the 3 original items kept. userErrors empty; live storefront shows both links in the top and side menus. Evidence: same file, section "Phase 2 — Step 1".
+
+**Status:** OPEN — Phase 1 PASS; Step 1 (L1) PASS; D1 / tagging / new collections / L2 awaiting approval

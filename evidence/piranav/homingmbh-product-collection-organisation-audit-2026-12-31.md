@@ -31,3 +31,27 @@
 - Pendelleuchten (304) and Deckenleuchten & Spinnenlampen (127) are not linked in any live-theme menu.
 - 22 of 26 tag-based collections have 0 products. Only the 4 Kabel collections (10/4/18/7) have products.
 - 4 ACTIVE "Transformatoren & Netzteile" products are in no collection (combined stock 7,864).
+
+---
+
+## Phase 2 — Step 1 (L1): Pendelleuchten + Deckenleuchten added to `menu-leuchten` (approved by Piranav 2026-12-31)
+
+**Mutation:** `menuUpdate` on `gid://shopify/Menu/357353849169` (`menu-leuchten`, title "Leuchten (Top-Menü)"). The full item list was sent, with the existing item IDs kept. `userErrors: []`.
+
+| Order | Before | After |
+|---|---|---|
+| 1 | Wandleuchten (953933300049) | **Pendelleuchten** (new 959504908625) → /collections/pendelleuchten |
+| 2 | Außenleuchten (953933332817) | **Deckenleuchten & Spinnenlampen** (new 959504941393) → /collections/deckenleuchten-und-spinnenlampen |
+| 3 | Tisch- & Stehleuchten (953933365585) | Wandleuchten (953933300049, unchanged) |
+| 4 | — | Außenleuchten (953933332817, unchanged) |
+| 5 | — | Tisch- & Stehleuchten (953933365585, unchanged) |
+
+**Verify:**
+- The menu was re-read by ID and shows 5 items in the order above.
+- Live storefront check with `curl` (cache-busted), on `/collections/leuchten`:
+  - The theme is `mega-store-fixed-umino-2-4-0` (role main).
+  - The links `/collections/pendelleuchten` and `/collections/deckenleuchten-und-spinnenlampen` each appear **2×** (top menu + side menu), the same as `tisch-und-stehleuchten` (2×).
+  - The homepage still showed the cached old menu (0×) at check time. That's Shopify page cache.
+
+**Rollback:** run `menuUpdate` with the 3 original items (IDs above).
+**No theme files changed. No products changed.**
