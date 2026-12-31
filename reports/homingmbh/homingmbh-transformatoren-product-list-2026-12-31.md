@@ -25,8 +25,8 @@
 
 | Collection | Tag | Products | In stock (will show) |
 |---|---|---|---|
-| Transformatoren | `cat-transformatoren` | 75 | 68 |
-| Normale Transformatoren | `trafo-normal` | 56 | 53 |
+| Transformatoren | `cat-transformatoren` | 74 | 67 |
+| Normale Transformatoren | `trafo-normal` | 55 | 52 |
 | 5V Transformatoren | `trafo-normal-5v` | 12 | 12 |
 | 12V Transformatoren | `trafo-normal-12v` | 32 | 30 |
 | 24V Transformatoren | `trafo-normal-24v` | 13 | 12 |
@@ -35,7 +35,7 @@
 | IP67 24V Transformatoren | `trafo-ip67-24v` | 12 | 10 |
 | Slim-Transformatoren | `trafo-slim` | 7 | 5 |
 | Mini-Transformatoren | `trafo-mini` | 1 | 1 |
-| Konstantstrom LED-Treiber (NEU) | `treiber-konstantstrom` | 16 | 15 |
+| Konstantstrom LED-Treiber (NEU) | `treiber-konstantstrom` | 17 | 16 |
 | Kein Transformatoren-Tag | — | 1 | — |
 
 ### Per product (all tags it will get)
@@ -113,24 +113,24 @@
 | 69 | 15637463368017 | LED-Treiber 12V 200W 16.7A IP67 Wasserdichtes Netzteil Slim | no | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-12v`, `trafo-slim` |  |
 | 70 | 11319780278609 | LED-Treiber 24V 10W IP67 wasserdicht – Schaltnetzteil | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |  |
 | 71 | 11319781982545 | LED-Treiber 24V 45W IP67 wasserdicht – Netzteil AC 110–230V auf DC 24V | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |  |
-| 72 | 11319789420881 | LED-Treiber 48W, DC 45–65V, Eingang AC 85–265V | yes | `cat-transformatoren`, `trafo-normal` | Spannung nicht im Titel; IP nicht im Titel → als IP20 gewertet |
-| 73 | 11319780475217 | Sanpu LED-Treiber 60W 12V / 5A / IP40 - Netzteil-Transformator | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` | IP40 → als normal gewertet |
-| 74 | 15637472051537 | Schaltnetzteil 5V 30A 150W Trafo-Deckenlampen halter | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` | IP nicht im Titel → als IP20 gewertet |
-| 75 | 15637459108177 | Trafo 230v auf 12V 1A Schaltnetzteil Transformation | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` | IP nicht im Titel → als IP20 gewertet |
-| 76 | 15637470413137 | Wasserdichtes LED-Netzteil 30W 24V IP67–LED-Treiber | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |  |
-| 77 | 11319782146385 | 18W LED Treiber Konstantstrom 280mA, DC 34-68V Netzteil | yes | `treiber-konstantstrom` |  |
-| 78 | 11319788732753 | Konstantstrom 900mA LED-Treiber 36W Netzteil für LEDs | yes | `treiber-konstantstrom` |  |
-| 79 | 11319785914705 | Konstantstrom Netzteil Transformator LED Treiber 300mA | yes | `treiber-konstantstrom` |  |
-| 80 | 11319782179153 | LED 24W Konstantstrom Treiber Netzteil LED Trafo | yes | `treiber-konstantstrom` |  |
-| 81 | 11319782113617 | LED Treiber 12W Konstantstrom 280mA, DC 34–46V | yes | `treiber-konstantstrom` |  |
-| 82 | 11319787749713 | LED Treiber 24W - Konstantstrom 600mA, High Power Trafo | yes | `treiber-konstantstrom` |  |
-| 83 | 11319788405073 | LED Treiber 24W Konstantstrom 600mA, DC 30–40V | yes | `treiber-konstantstrom` |  |
-| 84 | 11319790043473 | LED Treiber 24W Konstantstrom-Netzteil für LED Leuchten | no | `treiber-konstantstrom` |  |
-| 85 | 11319790436689 | LED Treiber 36W-50W / Konstantstrom Trafo 300mA | yes | `treiber-konstantstrom` |  |
-| 86 | 11319788077393 | LED Treiber 48W Konstantstrom 600mA | yes | `treiber-konstantstrom` |  |
-| 87 | 11319782342993 | LED Treiber 5W 280mA Konstantstrom Netzteil DC14-19V Trafo | yes | `treiber-konstantstrom` |  |
-| 88 | 15637473362257 | LED Treiber 7W Konstantstrom Netzteil Transformator | yes | `treiber-konstantstrom` |  |
-| 89 | 11319784407377 | LED Treiber 9W Konstantstrom 240mA – kompakter Trafo | yes | `treiber-konstantstrom` |  |
-| 90 | 11319782211921 | LED Treiber DC 3W 8-11V Konstantstrom Niedervolt LED Trafo | yes | `treiber-konstantstrom` |  |
-| 91 | 11319782277457 | LED Treiber Netzteil 25-36W Konstantstrom Kompakt | yes | `treiber-konstantstrom` |  |
+| 72 | 11319780475217 | Sanpu LED-Treiber 60W 12V / 5A / IP40 - Netzteil-Transformator | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` | IP40 → als normal gewertet |
+| 73 | 15637472051537 | Schaltnetzteil 5V 30A 150W Trafo-Deckenlampen halter | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` | IP nicht im Titel → als IP20 gewertet |
+| 74 | 15637459108177 | Trafo 230v auf 12V 1A Schaltnetzteil Transformation | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` | IP nicht im Titel → als IP20 gewertet |
+| 75 | 15637470413137 | Wasserdichtes LED-Netzteil 30W 24V IP67–LED-Treiber | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |  |
+| 76 | 11319782146385 | 18W LED Treiber Konstantstrom 280mA, DC 34-68V Netzteil | yes | `treiber-konstantstrom` |  |
+| 77 | 11319788732753 | Konstantstrom 900mA LED-Treiber 36W Netzteil für LEDs | yes | `treiber-konstantstrom` |  |
+| 78 | 11319785914705 | Konstantstrom Netzteil Transformator LED Treiber 300mA | yes | `treiber-konstantstrom` |  |
+| 79 | 11319782179153 | LED 24W Konstantstrom Treiber Netzteil LED Trafo | yes | `treiber-konstantstrom` |  |
+| 80 | 11319782113617 | LED Treiber 12W Konstantstrom 280mA, DC 34–46V | yes | `treiber-konstantstrom` |  |
+| 81 | 11319787749713 | LED Treiber 24W - Konstantstrom 600mA, High Power Trafo | yes | `treiber-konstantstrom` |  |
+| 82 | 11319788405073 | LED Treiber 24W Konstantstrom 600mA, DC 30–40V | yes | `treiber-konstantstrom` |  |
+| 83 | 11319790043473 | LED Treiber 24W Konstantstrom-Netzteil für LED Leuchten | no | `treiber-konstantstrom` |  |
+| 84 | 11319790436689 | LED Treiber 36W-50W / Konstantstrom Trafo 300mA | yes | `treiber-konstantstrom` |  |
+| 85 | 11319788077393 | LED Treiber 48W Konstantstrom 600mA | yes | `treiber-konstantstrom` |  |
+| 86 | 11319782342993 | LED Treiber 5W 280mA Konstantstrom Netzteil DC14-19V Trafo | yes | `treiber-konstantstrom` |  |
+| 87 | 15637473362257 | LED Treiber 7W Konstantstrom Netzteil Transformator | yes | `treiber-konstantstrom` |  |
+| 88 | 11319784407377 | LED Treiber 9W Konstantstrom 240mA – kompakter Trafo | yes | `treiber-konstantstrom` |  |
+| 89 | 11319782211921 | LED Treiber DC 3W 8-11V Konstantstrom Niedervolt LED Trafo | yes | `treiber-konstantstrom` |  |
+| 90 | 11319782277457 | LED Treiber Netzteil 25-36W Konstantstrom Kompakt | yes | `treiber-konstantstrom` |  |
+| 91 | 11319789420881 | LED-Treiber 48W, DC 45–65V, Eingang AC 85–265V | yes | `treiber-konstantstrom` |  |
 | 92 | 11319787258193 | Trafo LED Treiber Netzteil Konstantstrom | yes | `treiber-konstantstrom` |  |

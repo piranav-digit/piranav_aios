@@ -8,7 +8,7 @@ feed, out = sys.argv[1], sys.argv[2]
 ps = json.load(open(feed, encoding="utf-8"))["products"]
 
 R = lambda s: re.compile(s, re.I)
-CC = R(r"konstantstrom|\b\d{3,4}\s*ma\b|constant\s*current")
+CC = R(r"konstantstrom|\b\d{3,4}\s*ma\b|constant\s*current|dc\s*\d+\s*[-–]\s*\d+\s*v")
 CONNECTOR = R(r"stromanschluss|stecker\b(?!.*netzteil)")
 IP67 = R(r"ip\s*67|wasserdicht|wasserfest")
 IP20 = R(r"ip\s*20|ip\s*40")
