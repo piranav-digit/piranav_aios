@@ -6719,3 +6719,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | CLI now on FR account — Homingmbh needs logout/login (or Theme Access) |
 | Next step | Piranav choice: in-stock rule on 36 ALL collections; 7 ANY collections approach; filters; menu additions (4 collections); homepage redesign |
 | Status | PASS |
+
+### LEDSFR-STOCK-2026-12-31-001 — LED Sone FR in-stock rule on 36 collections
+| Field | Value |
+|---|---|
+| Task | Add "inventory stock > 0" to the 36 match-ALL smart collections without it |
+| Asset | `prompts/shopify/shopify-collection-in-stock-rule.md` |
+| Evidence | `evidence/piranav/ledsone-fr-playbook-check-2026-12-31.md` (Step 3, before/after per collection) |
+| Validation | `validation/piranav/ledsone-fr-in-stock-rule-2026-12-31.md` (10/10 PASS) |
+| GitHub commit | this commit (not pushed) |
+| Queryability | YES |
+| Capability / Docs / Handover / Reports / Duplicate-risk / Source-map | N/A — reuses existing collection-rule capability; no new source; no handover |
+| Blockers | None. 7 match-ANY collections (lampes-suspendues, lumieres-led-dinterieur, ajustement-facile, conduit-metallique, eclairage-de-cuisine, eclairage-de-tuyaux, crochets-et-anneaux) still show out-of-stock products — need a different approach |
+| Next step | Piranav choice: ANY collections approach; menu additions; filters; homepage |
+| Status | PASS |

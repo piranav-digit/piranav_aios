@@ -76,3 +76,55 @@ Prompt: `prompts/shopify/shopify-menu-links-labels-cleanup.md`.
 **Verified:** re-read menus → all titles/types as above. Live homepage `https://ledsone.fr/`: myshopify collection links 2+2 → **0**; new labels each found 1×; old lowercase labels 0×.
 
 **Not done (separate decisions):** main menu Home/Catalog (English), Transformateurs LED "12 V Transformateur" wording, 4 collections not in any menu (Modules LED, Éclairage de plug-in, Câbles, Transformateur de courant constant).
+
+## Step 3 done — in-stock rule on 36 collections (Piranav: "Add the in-stock rule to the 36 collections")
+Prompt: `prompts/shopify/shopify-collection-in-stock-rule.md`.
+
+**Impact check before writing** (per-product `totalInventory` / `tracksInventory`; note: `productsCount(query:"collection_id:X AND inventory_total:>0")` is NOT usable — Shopify warns the two filters are mutually exclusive and returns 0):
+- All products in all 36 collections track inventory (no untracked products hidden by mistake).
+- No collection becomes empty. All 36 confirmed `matchType: ALL` before writing.
+
+**Applied:** `collectionUpdate(collection:{id, sourcesToUpdate:[{condition:{id:<CollectionConditionsSource>, inclusion:{conditionsToCreate:[{variantInventory:{relation:GREATER_THAN, value:0}}]}}}]})` — tested on modules-led first, then the other 35 in one request; all `userErrors: []`.
+
+| Collection | Before | After |
+|---|---|---|
+| transformateurs-led | 68 | 57 |
+| 5v-transformateurs-led | 8 | 7 |
+| 12-v-transformateur | 20 | 14 |
+| 24v-transformateurs-led | 17 | 16 |
+| ip20-transformateurs-led | 20 | 17 |
+| ip67-transformateur-led | 22 | 19 |
+| ip45transformateur-led | 5 | 2 |
+| transformateur-de-courant-constant | 19 | 17 |
+| ampoules-e27 | 32 | 28 |
+| ampoules-b22 | 22 | 14 |
+| ampoules-e14 | 10 | 7 |
+| decor-led | 9 | 8 |
+| panneaux-led | 10 | 3 |
+| modules-led | 6 | 5 |
+| cables | 89 | 86 |
+| cable-rond-a-2-conducteurs | 21 | 21 |
+| cable-rond-a-3-conducteurs | 20 | 18 |
+| cable-torsade-a-2-conducteurs | 23 | 23 |
+| cable-torsade-a-3-conducteurs | 24 | 23 |
+| rosaces-de-plafond | 33 | 32 |
+| supports-de-rosace-de-plafond | 18 | 17 |
+| anneau-dombrage | 3 | 3 |
+| connecteurs-de-fils-boite-de-jonction | 15 | 14 |
+| interrupteurs-et-prises | 4 | 4 |
+| eclairage-des-conduits | 62 | 46 |
+| lumieres-de-conduit-metal | 30 | 9 |
+| eclairage-de-plug-in | 6 | 6 |
+| eclairage-dombre-a-motif | 4 | 3 |
+| eclairage-de-la-chambre | 6 | 5 |
+| luminaire-salon | 8 | 6 |
+| appliques-murales-dexterieur | 9 | 9 |
+| vente-en-liquidation | 90 | 84 |
+| offres-speciales | 4 | 4 |
+| horloge | 7 | 5 |
+| rideau-de-douche | 4 | 1 |
+| tapis-de-sol | 3 | 2 |
+
+**Verified:** re-read all 68 collections — all 55 ALL-match smart collections now carry the variant-inventory rule; matchType unchanged; 7 ANY + 6 manual untouched. Live storefront `products.json`: lumieres-de-conduit-metal 9, panneaux-led 3, rideau-de-douche 1, transformateurs-led 57, cables 83 (published only) — sold-out products shown: 0 in each.
+
+**To watch:** Lumières de conduit 30 → 9 and Panneaux LED 10 → 3 — many out-of-stock products; Rideau de douche shows 1 product. Products reappear automatically when restocked.
