@@ -979,11 +979,11 @@
       "settings": {
         "heading": "Finden Sie Ihr Licht",
         "description": "<p></p>",
-        "text_alignment": "text-center",
+        "text_alignment": "text-left",
         "container": "container",
         "color_scheme": "scheme-013ccfbf-beb5-42e6-bc8f-8a36ab634ca7",
         "tab_design": "horizontal",
-        "tab_style": "tab_desgin_3",
+        "tab_style": "tab_desgin_4",
         "tab_type": "grid",
         "limit_products": 8,
         "item_desktop": 4,
