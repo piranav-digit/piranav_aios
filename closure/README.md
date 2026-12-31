@@ -6593,4 +6593,6 @@ The logs were checked for secrets before committing: none found.
 
 **Step 1 update (2026-12-31):** L1 approved and done. `menuUpdate` on `menu-leuchten` added Pendelleuchten + Deckenleuchten & Spinnenlampen first, with the 3 original items kept. userErrors empty; live storefront shows both links in the top and side menus. Evidence: same file, section "Phase 2 — Step 1".
 
-**Status:** OPEN — Phase 1 PASS; Step 1 (L1) PASS; D1 / tagging / new collections / L2 awaiting approval
+**Pendant sub-category list (2026-12-31):** Piranav asked for spider / hemp / pulley / single sub-categories. A read-only list was built (public feed, 296 pendants + 127 ceiling; keyword rules): Spinnenlampen 31, Hanfseil 46, Flaschenzug 10, Mehrflammig 56, Einzel 215, Pendel-Kabelsets 26. Report `reports/homingmbh/homingmbh-pendant-subcategory-product-list-2026-12-31.md`. It replaces N2/N3/N3b/N3c. Nothing tagged yet.
+
+**Status:** OPEN — Phase 1 PASS; Step 1 (L1) PASS; pendant list review / D1 / tagging / new collections / L2 awaiting approval
