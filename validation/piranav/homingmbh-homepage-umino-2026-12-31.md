@@ -90,3 +90,11 @@
 | 44 | Commit before push (e904676) | PASS |
 
 **Result:** 44 PASS. Open (optional): no text H1 on the homepage (logo image is the H1).
+
+
+## Product cards edge-to-edge
+| # | Check | Result |
+|---|---|---|
+| 45 | Photos fill the card width with no inner frame (tabs + Lampenschirme row) | PASS |
+| 46 | Card corners still rounded (15 px, overflow hidden); text padding unchanged | PASS |
+| 47 | Mobile cards correct | PASS |

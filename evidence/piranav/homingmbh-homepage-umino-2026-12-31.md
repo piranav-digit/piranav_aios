@@ -110,3 +110,9 @@
 - 10 internal links: pendelleuchten, deckenleuchten, wandleuchten, spinnenlampen, kronleuchter, lampenschirme, lampenzubehoer (250+ products), textilkabel-und-kabelzubehoer (60), leuchtmittel (13), transformatoren. All HTTP 200 before use.
 - CSS (homepage only): white card, heading left and text right (1 : 1.4), blue links with amber underline on hover; 1 column on mobile.
 - Commit e904676, push successful. Screenshots after scrolling: `seo-text-live-1366.png`, `seo-text-live-390.png`.
+
+
+## Product cards: photo edge to edge (2026-12-31)
+- Piranav marked the white frame around the product photos in the tabs grid. Cause: the theme's `.bls__product-img` has `padding: 20px 20px 0`, so room photos looked boxed in (the sample has the photo flush with the card).
+- Fix (homepage only, tabs `collection_tab_hm` and the "Beliebte Lampenschirme" row `c1fdb0ad-…`, so all homepage product cards match): image box padding 0 and inner radius 0. The card keeps its rounded corners (15 px, overflow hidden) and the text padding is unchanged. Tested with injected CSS on the live page first.
+- Commit 38b23d7, push successful. Screenshots: `cards-edge-tabs-1366.png`, `cards-edge-lampenschirme-1366.png`, `cards-edge-390.png`.
