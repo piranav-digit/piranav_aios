@@ -213,3 +213,20 @@ Piranav: "Deckenleuchten & Spinnenlampen — I need Deckenleuchten separate, not
 - Run `tagsRemove` per the plan JSON. The 31 step-2 `pendel-spinne` tags must be kept.
 - Run `collectionDelete` on the 5 IDs above.
 - Run `menuUpdate` with the Pendelleuchten item without children.
+
+## Phase 2: Step 7, top-menu level-2 flyouts fixed (2026-12-31, Piranav: "main menu not open sub menu for transformer and pendant")
+
+**Root cause (theme code, Umino):**
+- `assets/theme.min.js` HoverIntent only adds `.visible` to `.bls__menu-parent` (level 0).
+- `base.min.css` shows `.default_dropdown li > .subLinks` only on `li.visible`, or on `:hover` in the **vertical** menu only.
+- So level-1 items in the **top** dropdown (Transformatoren › Normale/IP67, Leuchten › Pendelleuchten) could never open their children on desktop.
+
+**Fix:**
+1. Pulled the live `assets/custom-inner-demo.css` first; it matched git, with no drift.
+2. Appended a desktop-only (`min-width: 1200px`) rule: `.horizontal-list .default_dropdown li:hover/:focus-within > .subLinks { opacity:1; visibility:visible; pointer-events:unset; transform:none }`.
+3. Committed `42f696a` before the deploy (Rule 2).
+4. Ran `shopify theme push --only assets/custom-inner-demo.css --allow-live --nodelete`. Success.
+
+**Live check:** the live CSS URL (`/cdn/shop/t/18/assets/custom-inner-demo.css`) contains the rule (grep = 1). The hover behaviour itself needs Piranav's desktop browser check, because tools cannot hover.
+
+**Rollback:** remove the appended block and push the file again (or revert `42f696a` and push).
