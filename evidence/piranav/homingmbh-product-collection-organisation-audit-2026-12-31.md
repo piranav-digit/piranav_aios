@@ -281,3 +281,17 @@ Piranav: "Deckenleuchten & Spinnenlampen — I need Deckenleuchten separate, not
 | D6 | 15637495415121 "Elegante Wohnzimmer Stehlampe im Ballon-Drahtkäfig-Design" (Lampenschirme, 0 stock) | `WCBNBM` balloon wire cage + `RPR44WH` reducer ring | **Shade only**, same as its siblings WCBNBC/WCBNCH/WCBNRR. Type correct; "Stehlampe" in the title is wrong. |
 
 Next: title fixes proposed to Piranav; they need approval because they overwrite content.
+
+## Phase 2: Step 10, D4–D6 titles corrected (2026-12-31, Piranav approved "ok")
+
+| # | Product | Old title | New title | SEO title |
+|---|---|---|---|---|
+| D4 | 11346045010257 | 3-flammige Pendelleuchte 21cmWandleuchte Vintage Metall Schwarz E27 Kuppel | Vintage Schwanenhals Wandleuchte E27 Schwarz Gold – Ø 21 cm Kuppelschirm | old one repeated the wrong title → "Vintage Schwanenhals Wandleuchte E27 Schwarz Gold – Ø 21 cm \| Homin" |
+| D5 | 11346045305169 | Industrie-Lampenschirm Silber für Decke, Wand & Pendel | Vintage Schwanenhals Wandleuchte E27 Silber – Ø 21 cm Kuppelschirm | → "Vintage Schwanenhals Wandleuchte E27 Silber – Ø 21 cm \| Homin" |
+| D6 | 15637495415121 | Elegante Wohnzimmer Stehlampe im Ballon-Drahtkäfig-Design | Ballon Drahtkäfig Lampenschirm Metall Schwarz | unchanged (already "Industrieller Ballonkäfig-Lampenschirm aus schwarzem Draht") |
+
+- All `productUpdate` calls returned `userErrors: []`.
+- Handles (URLs) are unchanged, so no redirects are needed.
+- Product types were not changed: the SKU check in step 9 found them correct.
+- Rollback: set the old titles and SEO titles from this table.
+- Not changed: the D4/D5 descriptions may still describe a loose shade. Check them in a later content pass.

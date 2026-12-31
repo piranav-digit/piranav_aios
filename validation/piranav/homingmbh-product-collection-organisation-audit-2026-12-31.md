@@ -45,6 +45,7 @@
 | 33 | Step 8: Kronleuchter menu link live 2× | PASS |
 
 | 34 | D3: CODCCR type → Abzweigdosen & Verbinder, userErrors empty | PASS |
-| 35 | D4–D6: SKU check, type already correct, titles misleading; title fix awaiting approval | PENDING |
+| 35 | D4–D6: SKU check, type already correct, titles misleading | PASS |
+| 36 | D4–D6: 3 titles + 2 SEO titles updated, userErrors empty, handles unchanged, live page titles show new SEO title | PASS |
 
-**Result:** 30 PASS / 4 PENDING / 1 PARTIAL. Phase 2 steps 1–9 done.
+**Result:** 32 PASS / 3 PENDING / 1 PARTIAL. Phase 2 steps 1–10 done.

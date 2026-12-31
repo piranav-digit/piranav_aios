@@ -6645,4 +6645,6 @@ The logs were checked for secrets before committing: none found.
 
 **Step 9 (2026-12-31):** D3 done (CODCCR → Abzweigdosen & Verbinder). D4–D6 SKU check: types are correct and titles are wrong; title fixes proposed.
 
-**Status:** OPEN — Phase 1 PASS; Steps 1–9 PASS (step 7 hover awaits browser check); D4–D6 title fixes / D7 drafts / wall-light + shade tagging awaiting approval
+**Step 10 (2026-12-31):** D4–D6 titles corrected (2 wall lights, 1 shade), plus 2 SEO titles. Handles unchanged.
+
+**Status:** OPEN — Phase 1 PASS; Steps 1–10 PASS (step 7 hover awaits browser check); D7 drafts / wall-light + shade tagging awaiting approval
