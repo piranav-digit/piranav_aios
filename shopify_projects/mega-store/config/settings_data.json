@@ -86,6 +86,7 @@
     "gift_wrap": "gift-wrap",
     "cart_shipping_rates_calculator": true,
     "footer_layout": "footer-2",
+    "show_compare": false,
     "show_review": true,
     "show_product_type": true,
     "content_center": false,
@@ -357,6 +358,18 @@
               "icon_width_image": 50
             }
           },
+          "hm-transformatoren": {
+            "type": "dropdown",
+            "settings": {
+              "title": "Transformatoren",
+              "url": "shopify://collections/transformatoren",
+              "menu": "menu-transformatoren",
+              "open_link": false,
+              "label": "",
+              "icon_font": "",
+              "icon_width_image": 50
+            }
+          },
           "hm-lampenschirme": {
             "type": "single_link",
             "settings": {
@@ -405,6 +418,7 @@
         },
         "block_order": [
           "hm-leuchten",
+          "hm-transformatoren",
           "hm-lampenschirme",
           "hm-lampenzubehoer",
           "hm-leuchtmittel",
@@ -505,6 +519,18 @@
               "title": "Leuchten",
               "url": "shopify://collections/leuchten",
               "menu": "menu-leuchten",
+              "open_link": false,
+              "label": "",
+              "icon_font": "",
+              "icon_width_image": 20
+            }
+          },
+          "vm-transformatoren": {
+            "type": "dropdown",
+            "settings": {
+              "title": "Transformatoren",
+              "url": "shopify://collections/transformatoren",
+              "menu": "menu-transformatoren",
               "open_link": false,
               "label": "",
               "icon_font": "",
@@ -648,6 +674,7 @@
         },
         "block_order": [
           "vm-01",
+          "vm-transformatoren",
           "vm-02",
           "vm-03",
           "vm-04",
