@@ -6733,3 +6733,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None. 7 match-ANY collections (lampes-suspendues, lumieres-led-dinterieur, ajustement-facile, conduit-metallique, eclairage-de-cuisine, eclairage-de-tuyaux, crochets-et-anneaux) still show out-of-stock products — need a different approach |
 | Next step | Piranav choice: ANY collections approach; menu additions; filters; homepage |
 | Status | PASS |
+
+### LEDSFR-MENU-2026-12-31-002 — LED Sone FR collections missing from the header
+| Field | Value |
+|---|---|
+| Task | Add collections not reachable from the header. Header check showed Câbles + Transformateur de courant constant already present (theme mega-menu blocks); added Modules LED (Ampoule LED menu) and Éclairage de plug-in (Lumières menu) |
+| Asset | `prompts/shopify/shopify-menu-links-labels-cleanup.md` (same menu prompt) |
+| Evidence | `evidence/piranav/ledsone-fr-playbook-check-2026-12-31.md` (Step 4) |
+| Validation | In evidence: menuUpdate userErrors [] ×2; live homepage links found for all 4 collections — PASS |
+| GitHub commit | this commit (not pushed) |
+| Queryability | YES |
+| Capability / Docs / Handover / Reports / Duplicate-risk / Source-map | N/A — no new capability/source; lesson noted in evidence |
+| Blockers | None |
+| Next step | Piranav choice: 7 match-ANY collections; filters; homepage |
+| Status | PASS |

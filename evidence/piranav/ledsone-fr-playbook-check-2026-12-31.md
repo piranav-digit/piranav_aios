@@ -128,3 +128,17 @@ Prompt: `prompts/shopify/shopify-collection-in-stock-rule.md`.
 **Verified:** re-read all 68 collections — all 55 ALL-match smart collections now carry the variant-inventory rule; matchType unchanged; 7 ANY + 6 manual untouched. Live storefront `products.json`: lumieres-de-conduit-metal 9, panneaux-led 3, rideau-de-douche 1, transformateurs-led 57, cables 83 (published only) — sold-out products shown: 0 in each.
 
 **To watch:** Lumières de conduit 30 → 9 and Panneaux LED 10 → 3 — many out-of-stock products; Rideau de douche shows 1 product. Products reappear automatically when restocked.
+
+## Step 4 done — collections missing from menus (Piranav: "Add the 4 collections that are in no menu")
+**Correction of the Step 0 audit:** the header is the theme's `horizontal-menu` mega menu (`config/settings_data.json`, not `header-group.json`, which is empty). It mixes menus with theme blocks:
+- **Câbles** — already a top-level header item (`menu_item` "Câbles", url `shopify://collections/cables`) with the 4 cable sub-collections as tiles → not missing.
+- **Transformateur de courant constant** — already a collection tile in the Transformateurs LED mega menu → not missing.
+- Only **Modules LED** and **Éclairage de plug-in** were really unreachable from the header.
+
+**Applied** (`menuUpdate`, full lists, existing IDs/order kept, new item appended; userErrors []):
+- `ampoule-led` (Menu 198331236427, header dropdown "Ampoule LED"): + **Modules LED** → COLLECTION 295564279883.
+- `lumi-res` (Menu 198184337483, header mega menu "Lumières"): + **Éclairage de plug-in** → COLLECTION 280665030731.
+
+**Verified live** (`https://ledsone.fr/`): `collections/modules-led` 1 link, `collections/eclairage-de-plug-in` 2 links, `/collections/cables` header link 1, `transformateur-de-courant-constant` 4 links.
+
+Lesson for the playbook: on Umino/mega-store, audit the header from `horizontal-menu` blocks in `config/settings_data.json` (or header-group) — menus alone do not show what customers see.
