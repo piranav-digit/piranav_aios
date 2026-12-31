@@ -481,6 +481,7 @@
     },
     "57df02ca-a514-4383-8303-8f4c626d889c": {
       "type": "products-carousel",
+      "disabled": true,
       "settings": {
         "heading_logo_svg": "",
         "heading": "Wandleuchten",
@@ -509,8 +510,7 @@
         "padding_top": 0,
         "padding_bottom": 60,
         "reset_spacing": true
-      },
-      "disabled": true
+      }
     },
     "collection_packery_WBVazc": {
       "type": "collection-packery",
@@ -563,7 +563,6 @@
         "style_steam",
         "style_schirm"
       ],
-      "disabled": false,
       "settings": {
         "heading_logo_svg": "",
         "heading": "Entdecken Sie Ihren Stil",
@@ -1007,6 +1006,91 @@
         "padding_bottom": 40,
         "reset_spacing": true
       }
+    },
+    "banner_trafo_hm": {
+      "type": "banner-with-text",
+      "blocks": {
+        "trafo_sub": {
+          "type": "subheading",
+          "settings": {
+            "sub_title": "LED-Transformatoren",
+            "subheading_fs": 13,
+            "subheading_fw": "600",
+            "subheading_tf": "uppercase",
+            "subheading_mt": 0,
+            "subheading_mb": 12
+          }
+        },
+        "trafo_head": {
+          "type": "heading",
+          "settings": {
+            "title": "Die Kraft hinter jedem Licht.",
+            "heading_fs": 44,
+            "heading_fw": "700",
+            "heading_tf": "unset",
+            "heading_mt": 0,
+            "heading_mb": 14
+          }
+        },
+        "trafo_text": {
+          "type": "text",
+          "settings": {
+            "txt_content": "<p>LED-Netzteile und Trafos für Streifen, Spots und Module – von kompakt und slim bis wasserdicht nach IP67.</p>",
+            "txt_fs": 16,
+            "txt_fw": "default",
+            "txt_tf": "unset",
+            "txt_mt": 0,
+            "txt_mb": 20
+          }
+        },
+        "trafo_chips": {
+          "type": "html",
+          "settings": {
+            "content_html": "<div class=\"hm-volts\"><span>5V</span><span>12V</span><span>24V</span><span>IP67</span><span>Slim</span><span>Konstantspannung</span></div>",
+            "html_mt": 0,
+            "html_mb": 26
+          }
+        },
+        "trafo_btn": {
+          "type": "buttons",
+          "settings": {
+            "btn_content": "Transformatoren ansehen →",
+            "button_type": "primary",
+            "button_link": "shopify://collections/transformatoren",
+            "button_target": false,
+            "b_mt": 0,
+            "b_mb": 0
+          }
+        }
+      },
+      "block_order": [
+        "trafo_sub",
+        "trafo_head",
+        "trafo_text",
+        "trafo_chips",
+        "trafo_btn"
+      ],
+      "settings": {
+        "container": "container",
+        "color_scheme": "scheme-013ccfbf-beb5-42e6-bc8f-8a36ab634ca7",
+        "image_behavior": "none",
+        "banner_type": "image",
+        "image": "shopify://shop_images/dc-5v-6a-led-transformator-ip20-fuer-led-lichtbaender.jpg",
+        "link": "shopify://collections/transformatoren",
+        "open_link": "_self",
+        "bn_design": "text_column",
+        "text_align": "text-left",
+        "text_horizontal_position": "left",
+        "text_position": "center",
+        "content_width": 100,
+        "img_position": "right",
+        "banner_width": "col-md-4",
+        "column_gap": 40,
+        "hover_effect": "none",
+        "padding_top": 20,
+        "padding_bottom": 40,
+        "reset_spacing": true
+      }
     }
   },
   "order": [
@@ -1018,6 +1102,7 @@
     "collection_list_D8AnCE",
     "collection_tab_hm",
     "collection_packery_WBVazc",
+    "banner_trafo_hm",
     "c1fdb0ad-db54-433c-b92b-3c7ffe1b276b",
     "57df02ca-a514-4383-8303-8f4c626d889c",
     "5727c44b-73b9-41f4-8157-2e2f82c0f9f8",
