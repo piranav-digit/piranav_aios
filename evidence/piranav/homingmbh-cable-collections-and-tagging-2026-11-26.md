@@ -84,3 +84,5 @@ Live storefront counts after the change: 2-adrige gedrehte 10 → 12; 2-adrige R
 Open: product type of "2m Textilkabel Schwarz mit Schalter" still "Textilkabel & Kabelzubehör" (should be Pendelleuchten; needs a separate yes). Optional 5th sub-collection "Kabelzubehör" for the 3 accessories. Parent collection has no in-stock rule (11 sold out shown).
 
 Same session, product options: Farbe → Ausführung / Lichtfarbe renamed on 3 products, see `docs/homingmbh/farbe-filter-grouping-2026-12-31.md`.
+
+Follow-up (Piranav "ok"): product 15637658829137 "2m Textilkabel Schwarz mit Schalter" product type changed "Textilkabel & Kabelzubehör" → "Pendelleuchten" (`productUpdate`). Collections now: pendelleuchten, leuchten (was textilkabel-und-kabelzubehoer, lampenzubehoer). Storefront cable collection 60 → 59. Pendel-Kabelsets will show it once in stock (tag present, sold out). Its internal tags `cat:textilkabel-und-kabelzubehoer` / `dept:Lampenzubehör` are unchanged (not used by any collection rule).
