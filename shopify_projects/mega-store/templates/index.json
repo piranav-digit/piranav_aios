@@ -871,59 +871,59 @@
         "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-0": {
           "type": "iconbox",
           "settings": {
-            "heading": "Schneller Versand",
-            "description": "<p>Versand aus Trossingen innerhalb von 1 Werktag</p>"
+            "heading": "Versand in 1 Werktag",
+            "description": "<p>direkt aus Trossingen</p>"
           }
         },
         "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-1": {
           "type": "iconbox",
           "settings": {
             "heading": "Sichere Zahlung",
-            "description": "<p>PayPal, Kreditkarte, Klarna und mehr</p>"
+            "description": "<p>PayPal, Klarna, Kreditkarte</p>"
           }
         },
         "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-2": {
           "type": "iconbox",
           "settings": {
-            "heading": "14 Tage Widerrufsrecht",
-            "description": "<p>Gesetzliches Widerrufsrecht für Verbraucher</p>"
+            "heading": "30 Tage Rückgabe",
+            "description": "<p>plus 14 Tage Widerrufsrecht</p>"
           }
         },
         "9725192a-3b8b-4716-b494-2cdedb2128da": {
           "type": "iconbox",
           "settings": {
-            "heading": "Kontakt",
-            "description": "<p>Fragen? Schreiben Sie uns über das Kontaktformular</p>"
+            "heading": "Gratis-Versand ab 30 €",
+            "description": "<p>innerhalb Deutschlands</p>"
           }
         }
       },
       "block_order": [
         "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-0",
+        "9725192a-3b8b-4716-b494-2cdedb2128da",
         "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-1",
-        "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-2",
-        "9725192a-3b8b-4716-b494-2cdedb2128da"
+        "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-2"
       ],
-      "disabled": true,
+      "disabled": false,
       "settings": {
         "heading_logo_svg": "",
         "heading": "",
         "description": "",
         "text_alignment": "text-center",
-        "container": "container-fluid",
+        "container": "container",
         "custom_column": 4,
-        "column_gap": 30,
+        "column_gap": 16,
         "color_scheme": "",
-        "icon_width": 30,
-        "icon_spacing": 10,
+        "icon_width": 42,
+        "icon_spacing": 14,
         "ib_h_font_size": 15,
-        "ib_h_font_weight": "500",
-        "ib_spacing": 5,
-        "ib_desc_font_size": 14,
+        "ib_h_font_weight": "600",
+        "ib_spacing": 2,
+        "ib_desc_font_size": 13,
         "ib_img_view": "default",
-        "img_position": "position-top",
-        "content_text_alignment": "text-center",
-        "padding_top": 30,
-        "padding_bottom": 10,
+        "img_position": "position-left",
+        "content_text_alignment": "text-left",
+        "padding_top": 24,
+        "padding_bottom": 8,
         "reset_spacing": true
       }
     },
@@ -942,6 +942,7 @@
   "order": [
     "2e2f1ef1-d950-4daf-8521-a65f25d0e351",
     "0c521c75-5d82-4dd6-aecc-f519d8907411",
+    "a33b07e7-4bfe-49be-b75c-f5ca36b7975d",
     "homin_seasonal_banners_6HNCbE",
     "1cd2b5f2-fadd-4ff0-acc8-c70a1d64767f",
     "collection_list_D8AnCE",
@@ -953,7 +954,6 @@
     "5af0da23-e463-43ec-9fe5-4771956d6f34",
     "ed1c661f-a07f-493d-b805-859f35f9edc0",
     "30c7af88-821e-458e-b0b2-60d4e544b18c",
-    "a33b07e7-4bfe-49be-b75c-f5ca36b7975d",
     "14df2a8c-4b8f-4ab3-a367-f639b63f3564"
   ]
 }
