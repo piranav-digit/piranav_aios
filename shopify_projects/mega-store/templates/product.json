@@ -141,10 +141,10 @@
           "settings": {
             "show_vendors": true,
             "show_available": true,
-            "show_sku": true,
+            "show_sku": false,
             "show_barcode": false,
             "show_type": true,
-            "show_collection": true
+            "show_collection": false
           }
         },
         "e3c98e10-4e94-4a55-bf4e-364e68cbe829": {
@@ -273,13 +273,13 @@
         },
         "cc1f49b6-1977-4f1f-9ab8-719556bd5832": {
           "type": "custom_tab",
+          "disabled": true,
           "settings": {
             "title": "Return Policies",
             "tab_content": "content",
             "content": "<p>Returns will be accepted for up to 10 days of Customer’s receipt or tracking number on unworn items. You, as a Customer, are obliged to inform us via email before you return the item, only in the case of:</p><p>–  Received the wrong item.<br/>–  Item arrived not as expected (ie. damaged packaging).<br/>–  Item had defects.<br/>–  Over delivery time.<br/>–  The shipper does not allow the goods to be inspected before payment.</p><p>The returned product(s) must be in the original packaging, safety wrapped, undamaged and unworn. This means that the item(s) must be safely packed in a carton box for protection during transport, possibly the same carton used to ship to you as a customer.</p>",
             "page": ""
-          },
-          "disabled": true
+          }
         }
       },
       "block_order": [
@@ -299,6 +299,14 @@
         "reset_spacing": false
       }
     },
+    "homin-faq": {
+      "type": "homin-faq",
+      "settings": {
+        "heading": "Häufig gestellte Fragen",
+        "padding_top": 40,
+        "padding_bottom": 48
+      }
+    },
     "b85c568e-3b8d-48c8-ac89-c45b5bb72dc6": {
       "type": "products-recently-viewed",
       "settings": {
@@ -309,8 +317,8 @@
         "container": "container",
         "color_scheme": "",
         "limit_products": 6,
-        "item_desktop": 4,
-        "column_gap": 30,
+        "item_desktop": 6,
+        "column_gap": 10,
         "carousel_autoplay": false,
         "carousel_loop": false,
         "carousel_arrows": true,
@@ -328,29 +336,21 @@
         "text_alignment": "text-center",
         "container": "container",
         "product_recommendations_background_color": "#ffffff",
-        "limit_products": 4,
-        "item_desktop": 4,
-        "column_gap": 30,
+        "limit_products": 6,
+        "item_desktop": 6,
+        "column_gap": 15,
         "carousel_autoplay": false,
         "carousel_loop": false,
         "carousel_arrows": true,
         "carousel_pagination": "carousel_none",
         "padding_top": 0,
         "padding_bottom": 0,
-        "reset_spacing": false
+        "reset_spacing": true
       }
     },
     "loox-product-reviews-app-section": {
       "type": "apps",
       "settings": {}
-    },
-    "homin-faq": {
-      "type": "homin-faq",
-      "settings": {
-        "heading": "Häufig gestellte Fragen",
-        "padding_top": 40,
-        "padding_bottom": 48
-      }
     }
   },
   "order": [

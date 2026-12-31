@@ -146,6 +146,7 @@
       "blocks": {
         "35c81196-1f20-4b1d-98e4-1bea284fe6d7": {
           "type": "categories",
+          "disabled": true,
           "settings": {
             "title": "Category",
             "menu": ""
@@ -157,6 +158,7 @@
         },
         "2039056a-3cc3-4534-a522-d35bdfbaef6c": {
           "type": "popular_product",
+          "disabled": true,
           "settings": {
             "title": "Featured Product",
             "collection": "digital-cameras",
@@ -166,6 +168,7 @@
         },
         "8fe431f8-91f7-4b21-a605-4b55df7293e1": {
           "type": "image_banner",
+          "disabled": true,
           "settings": {
             "url": "shopify://products/colorful-wind-coats",
             "open_link": false
@@ -193,6 +196,14 @@
         "enable_sidebar": true,
         "sidebar_position": "dropdonw_sidebar",
         "show_count": true
+      }
+    },
+    "homin-faq": {
+      "type": "homin-faq",
+      "settings": {
+        "heading": "Häufig gestellte Fragen",
+        "padding_top": 40,
+        "padding_bottom": 48
       }
     },
     "sub-collection": {
@@ -229,14 +240,6 @@
         "padding_top": 0,
         "padding_bottom": 0,
         "reset_spacing": false
-      }
-    },
-    "homin-faq": {
-      "type": "homin-faq",
-      "settings": {
-        "heading": "Häufig gestellte Fragen",
-        "padding_top": 40,
-        "padding_bottom": 48
       }
     }
   },
