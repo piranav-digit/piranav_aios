@@ -6605,4 +6605,10 @@ The logs were checked for secrets before committing: none found.
 
 **Transformatoren list (2026-12-31):** read-only exact list of 92 power supplies with the tags each will get. Report `reports/homingmbh/homingmbh-transformatoren-product-list-2026-12-31.md`. Nothing tagged yet.
 
+**Transformatoren list v2 (2026-12-31, SKU-based, Piranav request):**
+- Classified by variant SKU. The SKU codes were decoded and confirmed in LEDSone `inventory.products` (all 114 base SKUs found), and the format rules come from the knowledge base (`sku-format-rules.md`).
+- 15 of 92 products changed vs the title-based list: +5 Blau-Orange (12BO), +7 Schwarz-Weiß (CCBK/CCGN), +2 Slim (12SIP67), −1 Slim (12MIP = Mini).
+- No blue-white SKU exists.
+- Script `reports/homingmbh/classify_trafo_sku-2026-12-31.py`.
+
 **Status:** OPEN — Phase 1 PASS; Steps 1–3 PASS; remaining pendant groups (Hanfseil, Flaschenzug, Einzel, Mehrflammig, Kabelsets) / Transformatoren tagging / L2 awaiting approval

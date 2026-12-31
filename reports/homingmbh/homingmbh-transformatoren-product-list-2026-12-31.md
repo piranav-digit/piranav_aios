@@ -1,27 +1,53 @@
-# Homingmbh: Transformatoren + Konstantstrom product list (for Piranav review)
+# Homingmbh: Transformatoren + Konstantstrom product list, SKU-based (for Piranav review)
 
 **Date:** 2026-12-31 · **Status:** READ-ONLY. Nothing has been tagged yet.
+**Version 2:** classified by **variant SKU**, at Piranav's request. The SKU meaning was confirmed against LEDSone `inventory.products` (title and description) via ledsone-db-mcp, and the SKU format rules come from the ledsone-aios-knowledge-base (`business/rules/sku-format-rules.md`: the `<char>PK` pack suffix is stripped first). This replaces the title-based v1, which is kept in git history (`cf8a9a2`).
 **Parent audit:** `reports/homingmbh/homingmbh-product-collection-organisation-audit-2026-12-31.md` §3a.
-**Source:** live storefront feed `/collections/netzteile-und-led-treiber/products.json`. It returned 92 products, the same as Admin after D1.
-**Method:** title rules (script `reports/homingmbh/classify_trafo-2026-12-31.py`). One product can get several tags.
-- Constant-current drivers are recognised by Konstantstrom, a mA rating, or an output range such as "DC 34–68V". They get only `treiber-konstantstrom`.
-- Everything else is constant-voltage and gets `cat-transformatoren`, plus:
-  - IP20 (or no IP rating in the title) → `trafo-normal` plus the voltage;
-  - IP67, wasserdicht or wasserfest → `trafo-ip67` plus the voltage;
-  - Slim and Mini by title.
-- The 9 existing collections already require **tag AND stock > 0**, so out-of-stock products only appear once restocked.
+**Sources:**
+- Admin GraphQL: variant SKUs of all 92 "Netzteile & LED-Treiber" products (187 variants, 150 unique SKUs).
+- `inventory.products`: all 114 base SKUs were found (`inventory_bool = true`).
+- Storefront feed: stock status.
 
-## Points for Piranav to check
-1. **"IP nicht im Titel → als IP20 gewertet":** 24 products have no IP rating in the title. I counted them as normal (IP20), because open-frame and aluminium supplies are normally IP20. If any of them is waterproof, tell me the number.
-2. **Mini-Transformatoren** has only 1 product (#14, which is also Slim). Keep it, or hide the Mini collection from the menu?
-3. **Case-colour collections** (Blau-Orange / Blau-Weiß / Schwarz-Weiß): not in this list, because titles don't show the case colour.
-4. **#34 DC-Stromanschluss** (connector) gets no Transformatoren tag. Its type will move to "Abzweigdosen & Verbinder" (D3) if you approve.
-5. **#74 "Schaltnetzteil 5V 30A 150W Trafo-Deckenlampen halter":** the title looks wrong ("Deckenlampen halter"). Tagged as 5V normal. The title could be cleaned later.
+## SKU decoding (confirmed in inventory.products)
+
+| SKU pattern | Meaning | Inventory evidence |
+|---|---|---|
+| `5…` / `12…` / `24…` | Output voltage 5V / 12V / 24V | "DC 5V …", "DC 12V …", "DC24V …" |
+| `…IP20…` / `…IP67…` | IP20 indoor / IP67 waterproof | "IP20 Indoor", "IP67 … Waterproof" |
+| `12ASIP20…` | Slim (aluminium), IP20 | Shop titles say "Slim Netzteil"; inventory says "Constant voltage" |
+| `12SIP67…` | **Slim + IP67** | "IP67 Ultra slim Waterproof LED Transformer" |
+| `12MIP20…` | Mini, IP20 | "Small" / "Mini Universal Regulated Switching" |
+| `12BO…` | **Blue-orange case**, 12V indoor | "18w Blue and Orange case" |
+| `12SAN…` | Sanpu constant voltage, indoor, so IP20 | "Constant Voltage … Indoor Use" |
+| `12DE2P…` | DE 2-pin plug power supply, 12V | "DE 2 PIN DC 12V 2A power supply" |
+| `CC…` | Constant current | "Constant Current LED driver" |
+| `CCBK…` / `CCGN…` | **Black-white case** (constant current) | "black & white transformer" (in text for 4 SKUs; the other 4 follow the same prefix) |
+| `CCOR…` / `CCRD…` | Orange-white / red-white case (constant current) | "orange & white", "Red And White". No collection exists for these. |
+| `CODC…` | DC connector, not a power supply | "DC Power Connector Female Jack" |
+
+**Rule per product:** a product gets the union of the tags of all its variant SKUs. For example, "12V IP20 & IP67" has both IP20 and IP67 variants and goes into both.
+
+## What changed vs v1 (title-based): 15 of 92 products
+
+| Change | Products |
+|---|---|
+| **+ Blau-Orange case** (`12BO…`) | 12V 100W LED Treiber · 18W Transformator 12V · LED Treiber 12V 28W · LED Treiber 12V DC 18W–100W · 12V LED Netzteil 48W (2er-Pack `12BO482PK`) |
+| **+ Schwarz-Weiß case** (`CCBK…`/`CCGN…`) | the 7 constant-current drivers 300mA / 600mA / 900mA / DC 45–65V |
+| **+ Slim** (`12SIP67…`) | LED transformator 12v 100W IP67 · LED Trafo 12V 150W Wasserdicht |
+| **− Slim** | "12V Mini LED Trafo Slim": its SKUs are `12MIP…` (Mini), so it stays in Mini only |
+| Confirmed, no change | The 24 products without an IP rating in the title are confirmed IP20 by SKU |
+
+## Points for Piranav
+1. **Blau-Weiß Gehäuse:** **no** SKU or inventory record has a blue-white case. Hide this collection from the menu?
+2. **Schwarz-Weiß Gehäuse** contains constant-current drivers only, and it sits under the Transformatoren menu. Is that OK?
+3. **Mini-Transformatoren:** 1 product (the `12MIP` series, 9 wattages). Keep it?
+4. **DC-Stromanschluss** (`CODCCR`) gets no tag. Change its type to "Abzweigdosen & Verbinder" (D3)?
+5. **Orange-white (1) and red-white (1)** constant-current drivers: no collection exists for them. They stay in Konstantstrom only.
 
 ---
-<!-- generated by classify_trafo.py from 92 products in /collections/netzteile-und-led-treiber -->
+<!-- generated by classify_trafo_sku.py: 92 products -->
 
-### Summary per collection
+### Summary per collection (SKU-based)
 
 | Collection | Tag | Products | In stock (will show) |
 |---|---|---|---|
@@ -33,104 +59,107 @@
 | IP67-wasserdichte Transformatoren | `trafo-ip67` | 20 | 16 |
 | IP67 12V Transformatoren | `trafo-ip67-12v` | 8 | 6 |
 | IP67 24V Transformatoren | `trafo-ip67-24v` | 12 | 10 |
-| Slim-Transformatoren | `trafo-slim` | 7 | 5 |
+| Slim-Transformatoren | `trafo-slim` | 8 | 5 |
 | Mini-Transformatoren | `trafo-mini` | 1 | 1 |
+| Transformatoren mit blau-orangenem Gehäuse | `trafo-case-blue-orange` | 5 | 5 |
+| Transformatoren mit blau-weißem Gehäuse | `trafo-case-blue-white` | 0 | 0 |
+| Transformatoren mit schwarz-weißem Gehäuse | `trafo-case-black-white` | 7 | 7 |
 | Konstantstrom LED-Treiber (NEU) | `treiber-konstantstrom` | 17 | 16 |
-| Kein Transformatoren-Tag | — | 1 | — |
+| No tag (connector) | — | 1 | — |
 
-### Per product (all tags it will get)
+### Per product
 
-| # | Product ID | Title | In stock | Tags | Check |
+| # | Product ID | Title | SKU(s) | In stock | Tags |
 |---|---|---|---|---|---|
-| 1 | 15637459304785 | 120W 12V 10A Schaltnetzteil Netzteil LED Trafo | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` | IP nicht im Titel → als IP20 gewertet |
-| 2 | 11319779459409 | 12V 100W LED Treiber IP20 Trafo Konstantspannung Netzteil | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |  |
-| 3 | 15637461303633 | 12V 50A 600W LED Netzteil Trafo Schalt Adapter Treiber | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` | IP nicht im Titel → als IP20 gewertet |
-| 4 | 15637460746577 | 12V IP20 500W Schaltnetzteil TRAFO | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |  |
-| 5 | 15637458092369 | 12V LED Netzteil 48W 4A Trafo für LED Lampe | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` | IP nicht im Titel → als IP20 gewertet |
-| 6 | 11319779721553 | 12V LED Netzteil Trafo – IP20 & IP67 DC Netzteil | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-12v`, `trafo-normal`, `trafo-normal-12v` |  |
-| 7 | 15637456060753 | 12V LED Trafo 100W 8,3A Konstantspannung – Slim Netzteil Treiber / IP20 | no | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v`, `trafo-slim` |  |
-| 8 | 11319778050385 | 12V LED Trafo 150W 12,5A Konstantspannung – Slim Netzteil Treiber / IP20 | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v`, `trafo-slim` |  |
-| 9 | 11319778148689 | 12V LED Trafo 200W 16,6A Konstantspannung – Slim Netzteil Treiber / IP20 | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v`, `trafo-slim` |  |
-| 10 | 11319778279761 | 12V LED Trafo 300W 25A Konstantspannung – Slim Netzteil Treiber / IP20 | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v`, `trafo-slim` |  |
-| 11 | 11319780376913 | 12V LED Treiber 35W Netzteil trafo 240V flimmerfrei | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` | IP nicht im Titel → als IP20 gewertet |
-| 12 | 15637456650577 | 12V LED Treiber 60W 5A – Slim Netzteil für LED | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v`, `trafo-slim` | IP nicht im Titel → als IP20 gewertet |
-| 13 | 11319779656017 | 12V LED-Transformator 15W Stabiles Netzteil IP20 | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |  |
-| 14 | 11319780311377 | 12V Mini LED Trafo Slim Netzteil 15W-360W Transformator | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v`, `trafo-slim`, `trafo-mini` | IP nicht im Titel → als IP20 gewertet |
-| 15 | 15637458649425 | 12v Netzteil 100w Konstantspannung / IP20 | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |  |
-| 16 | 11319779524945 | 12V Netzteil mit EU-Stecker – 2 A, 5 A, 10 A | no | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` | IP nicht im Titel → als IP20 gewertet |
-| 17 | 15637460255057 | 12V wasserfestes Netzteil stabilisiert 20,83A / 250W / IP67 | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-12v` |  |
-| 18 | 15637456781649 | 18W Transformator 12V Konstantspannung LED-Treiber | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` | IP nicht im Titel → als IP20 gewertet |
-| 19 | 15637464351057 | 24V 180W Netzteil – Professioneller Trafo IP20 | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` |  |
-| 20 | 15637469397329 | 24V LED Netzteil 100W – IP67 Wasserdicht für Außen | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |  |
-| 21 | 15637469495633 | 24V LED Trafo 20W IP67 – Konstantspannung für LED Streifen | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |  |
-| 22 | 15637469299025 | 24V Netzteil 2A DC 48W Leistung Kompakter IP20 | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` |  |
-| 23 | 15637470445905 | 36W LED Netzteil 24V IP67 Wasserdicht Treiber | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |  |
-| 24 | 15637469462865 | 50W LED-Trafo 24V Netzteil Wasserdichter für LED-Streifen | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |  |
-| 25 | 15637471953233 | 5V 10A 50W IP20 LED-Transformator-Treiber-Schaltnetzteil | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` |  |
-| 26 | 15637460910417 | 60W 12V 5A Netzteil Industrienetzteil LED Trafo | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` | IP nicht im Titel → als IP20 gewertet |
-| 27 | 11319781687633 | AC 110-220V auf DC 24 Volt 1A 24W Schaltnetzteil Transformator | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` | IP nicht im Titel → als IP20 gewertet |
-| 28 | 11319779950929 | DC 12V 3A 36W Netzgerät LED Schaltnetzteil IP20 Transformator | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |  |
-| 29 | 15637468447057 | DC 24V 400W Schaltnetzteil - AC 110V/220V für LED-Streifen | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` | IP nicht im Titel → als IP20 gewertet |
-| 30 | 15637469954385 | DC 24V, 8.3A, 200W Netzteil IP67 LED Netzgerät Wasserdicht Treiber | no | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |  |
-| 31 | 15637473296721 | DC 5 V Netzteil-LED-IP20 Transformator-Konverter | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` |  |
-| 32 | 15637470544209 | DC 5V 100W IP20 Universeller geregelter LED Transformator | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` |  |
-| 33 | 15637471723857 | DC 5V 6A LED Transformator (IP20) für LED-Lichtbänder | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` |  |
-| 34 | 15637473427793 | DC-Stromanschluss 2,1 × 5,5mm–Weiblicher Stecker | yes | — | Stecker/Anschluss → Abzweigdosen & Verbinder (D3) |
-| 35 | 15637459468625 | DC12V 150W LED Trafo / 12,5A / Schaltnetzteil IP20 | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |  |
-| 36 | 15637470478673 | DC24V LED Trafo Netzteil Schaltnetzteil 80W Wasserdichter IP67 | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |  |
-| 37 | 11319782080849 | Industrie Netzteil 5V 60A 300W – Aluminium Schaltnetzteil | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` | IP nicht im Titel → als IP20 gewertet |
-| 38 | 15637467431249 | Industrie Schaltnetzteil 24V DC 15A 360 Watt | no | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` | IP nicht im Titel → als IP20 gewertet |
-| 39 | 15637471297873 | Kaufen 200W 5V 40A Netzteil DC 5V Schaltnetzteil Aluminium | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` | IP nicht im Titel → als IP20 gewertet |
-| 40 | 11319780344145 | LED Netzteil 12V 15W – Schaltnetzteil für LED-Streifen | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` | IP nicht im Titel → als IP20 gewertet |
-| 41 | 11319779852625 | LED Netzteil 12V 20A 250W IP20 Trafo | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |  |
-| 42 | 15637460681041 | LED Netzteil 12V 40W 3.2A Aluminium Transformator IP20 | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |  |
-| 43 | 11293596713297 | LED Netzteil 12V IP20 Schaltnetzteil Trafo ~1007 | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |  |
-| 44 | 11319781884241 | LED Netzteil 24V 20A 480W Aluminium Transformator | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` | IP nicht im Titel → als IP20 gewertet |
-| 45 | 15637469331793 | LED Netzteil 24V 3A 72W IP20 Aluminium Schaltnetzteil | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` |  |
-| 46 | 15637470314833 | LED Netzteil 24V DC 24W 1A IP67 / Wasserdichtes LED Netzgerät Treiber | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |  |
-| 47 | 11293674176849 | LED Netzteil 24V IP20 Schaltnetzteil Trafo ~1008 | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` |  |
-| 48 | 15637466448209 | LED Netzteil 24V,10A, 240W, IP20 Transformator Fur Streifen | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` |  |
-| 49 | 11293315432785 | LED Netzteil 5V IP20 Schaltnetzteil Trafo ~1006 | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` |  |
-| 50 | 11319782015313 | LED Netzteil 60W 24V 2.5A IP67 LED wasserdichte Stromversorgung | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |  |
-| 51 | 11293233185105 | LED Netzteil IP20 Schaltnetzteil Trafo 5V / 12V / 24V ~1005 | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v`, `trafo-normal-12v`, `trafo-normal-24v` |  |
-| 52 | 15637473001809 | LED Netzteil Schaltnetzteil 5V DC, 2A, 25W, IP20 Transformator | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` |  |
-| 53 | 15637469430097 | LED Netzteil Wasserdicht 24V DC 120W 5A IP67 | no | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |  |
-| 54 | 15637463794001 | LED Schaltnetzteil 120W 24V / IP20 Netzteil für LED Streifen | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` |  |
-| 55 | 15637466022225 | LED Schaltnetzteil 24V 200W 8.33A Aluminium | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` | IP nicht im Titel → als IP20 gewertet |
-| 56 | 15637461729617 | LED trafo 12 volt 10A / 120W / IP67 Wasserdicht netzteil | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-12v` |  |
-| 57 | 15637462778193 | LED Trafo 12V 150W 12,5A DC Wasserdicht LED Netzteil | no | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-12v` |  |
-| 58 | 11319781589329 | LED Trafo 12V 7W – Netzteil 230V auf 12V DC | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` | IP nicht im Titel → als IP20 gewertet |
-| 59 | 11319780213073 | LED Trafo 12V IP67 wasserdicht – Schaltnetzteil | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-12v` |  |
-| 60 | 11319781818705 | LED Trafo 24V 300W IP20 – Schaltnetzteil | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` |  |
-| 61 | 15637470511441 | LED Trafo DC 5V 10W IP20 gedrehter Transformator | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` |  |
-| 62 | 15637460549969 | LED Trafos Schaltnetzteil 12V 300W 25A für LED Lampen | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` | IP nicht im Titel → als IP20 gewertet |
-| 63 | 15637459534161 | LED Transformator 12V DC IP67 wasserdicht 29,16A / 350W | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-12v` |  |
-| 64 | 15637462221137 | LED transformator 12v / 8,33A /100W /IP67 | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-12v` |  |
-| 65 | 15637457600849 | LED Treiber 12V 28W Konstantspannung Netzteil | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` | IP nicht im Titel → als IP20 gewertet |
-| 66 | 11319779787089 | LED Treiber 12V 80W 6.6A IP20 Netzteil Trafo | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |  |
-| 67 | 15637457994065 | LED Treiber 12V DC / 18W - 100W Constant Voltage Trafo | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` | IP nicht im Titel → als IP20 gewertet |
-| 68 | 15637472641361 | LED-Transformator für DC 5V Gleichstrom Schaltnetzteil | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` | IP nicht im Titel → als IP20 gewertet |
-| 69 | 15637463368017 | LED-Treiber 12V 200W 16.7A IP67 Wasserdichtes Netzteil Slim | no | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-12v`, `trafo-slim` |  |
-| 70 | 11319780278609 | LED-Treiber 24V 10W IP67 wasserdicht – Schaltnetzteil | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |  |
-| 71 | 11319781982545 | LED-Treiber 24V 45W IP67 wasserdicht – Netzteil AC 110–230V auf DC 24V | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |  |
-| 72 | 11319780475217 | Sanpu LED-Treiber 60W 12V / 5A / IP40 - Netzteil-Transformator | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` | IP40 → als normal gewertet |
-| 73 | 15637472051537 | Schaltnetzteil 5V 30A 150W Trafo-Deckenlampen halter | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` | IP nicht im Titel → als IP20 gewertet |
-| 74 | 15637459108177 | Trafo 230v auf 12V 1A Schaltnetzteil Transformation | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` | IP nicht im Titel → als IP20 gewertet |
-| 75 | 15637470413137 | Wasserdichtes LED-Netzteil 30W 24V IP67–LED-Treiber | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |  |
-| 76 | 11319782146385 | 18W LED Treiber Konstantstrom 280mA, DC 34-68V Netzteil | yes | `treiber-konstantstrom` |  |
-| 77 | 11319788732753 | Konstantstrom 900mA LED-Treiber 36W Netzteil für LEDs | yes | `treiber-konstantstrom` |  |
-| 78 | 11319785914705 | Konstantstrom Netzteil Transformator LED Treiber 300mA | yes | `treiber-konstantstrom` |  |
-| 79 | 11319782179153 | LED 24W Konstantstrom Treiber Netzteil LED Trafo | yes | `treiber-konstantstrom` |  |
-| 80 | 11319782113617 | LED Treiber 12W Konstantstrom 280mA, DC 34–46V | yes | `treiber-konstantstrom` |  |
-| 81 | 11319787749713 | LED Treiber 24W - Konstantstrom 600mA, High Power Trafo | yes | `treiber-konstantstrom` |  |
-| 82 | 11319788405073 | LED Treiber 24W Konstantstrom 600mA, DC 30–40V | yes | `treiber-konstantstrom` |  |
-| 83 | 11319790043473 | LED Treiber 24W Konstantstrom-Netzteil für LED Leuchten | no | `treiber-konstantstrom` |  |
-| 84 | 11319790436689 | LED Treiber 36W-50W / Konstantstrom Trafo 300mA | yes | `treiber-konstantstrom` |  |
-| 85 | 11319788077393 | LED Treiber 48W Konstantstrom 600mA | yes | `treiber-konstantstrom` |  |
-| 86 | 11319782342993 | LED Treiber 5W 280mA Konstantstrom Netzteil DC14-19V Trafo | yes | `treiber-konstantstrom` |  |
-| 87 | 15637473362257 | LED Treiber 7W Konstantstrom Netzteil Transformator | yes | `treiber-konstantstrom` |  |
-| 88 | 11319784407377 | LED Treiber 9W Konstantstrom 240mA – kompakter Trafo | yes | `treiber-konstantstrom` |  |
-| 89 | 11319782211921 | LED Treiber DC 3W 8-11V Konstantstrom Niedervolt LED Trafo | yes | `treiber-konstantstrom` |  |
-| 90 | 11319782277457 | LED Treiber Netzteil 25-36W Konstantstrom Kompakt | yes | `treiber-konstantstrom` |  |
-| 91 | 11319789420881 | LED-Treiber 48W, DC 45–65V, Eingang AC 85–265V | yes | `treiber-konstantstrom` |  |
-| 92 | 11319787258193 | Trafo LED Treiber Netzteil Konstantstrom | yes | `treiber-konstantstrom` |  |
+| 1 | 15637456060753 | 12V LED Trafo 100W 8,3A Konstantspannung – Slim Netzteil Treiber / IP20 | `12ASIP20100` | no | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v`, `trafo-slim` |
+| 2 | 11319778050385 | 12V LED Trafo 150W 12,5A Konstantspannung – Slim Netzteil Treiber / IP20 | `12ASIP20150` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v`, `trafo-slim` |
+| 3 | 11319778148689 | 12V LED Trafo 200W 16,6A Konstantspannung – Slim Netzteil Treiber / IP20 | `12ASIP20200` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v`, `trafo-slim` |
+| 4 | 11319778279761 | 12V LED Trafo 300W 25A Konstantspannung – Slim Netzteil Treiber / IP20 | `12ASIP20300` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v`, `trafo-slim` |
+| 5 | 15637456650577 | 12V LED Treiber 60W 5A – Slim Netzteil für LED | `12ASIP2060` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v`, `trafo-slim` |
+| 6 | 11319779459409 | 12V 100W LED Treiber IP20 Trafo Konstantspannung Netzteil | `12BO100` | yes | `cat-transformatoren`, `trafo-case-blue-orange`, `trafo-normal`, `trafo-normal-12v` |
+| 7 | 15637456781649 | 18W Transformator 12V Konstantspannung LED-Treiber | `12BO18` | yes | `cat-transformatoren`, `trafo-case-blue-orange`, `trafo-normal`, `trafo-normal-12v` |
+| 8 | 15637457600849 | LED Treiber 12V 28W Konstantspannung Netzteil | `12BO28` | yes | `cat-transformatoren`, `trafo-case-blue-orange`, `trafo-normal`, `trafo-normal-12v` |
+| 9 | 15637457994065 | LED Treiber 12V DC / 18W - 100W Constant Voltage Trafo | `12BO48 12BO72` | yes | `cat-transformatoren`, `trafo-case-blue-orange`, `trafo-normal`, `trafo-normal-12v` |
+| 10 | 15637458092369 | 12V LED Netzteil 48W 4A Trafo für LED Lampe | `12BO482PK` | yes | `cat-transformatoren`, `trafo-case-blue-orange`, `trafo-normal`, `trafo-normal-12v` |
+| 11 | 11319779524945 | 12V Netzteil mit EU-Stecker – 2 A, 5 A, 10 A | `12DE2P2A 12DE2P2A5PK 12DE2P5A 12DE2P10A … (+1)` | no | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |
+| 12 | 15637458649425 | 12v Netzteil 100w Konstantspannung / IP20 | `12IP20100` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |
+| 13 | 15637459108177 | Trafo 230v auf 12V 1A Schaltnetzteil Transformation | `12IP2012` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |
+| 14 | 15637459304785 | 120W 12V 10A Schaltnetzteil Netzteil LED Trafo | `12IP20120` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |
+| 15 | 11319779656017 | 12V LED-Transformator 15W Stabiles Netzteil IP20 | `12IP2015` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |
+| 16 | 15637459468625 | DC12V 150W LED Trafo / 12,5A / Schaltnetzteil IP20 | `12IP20150` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |
+| 17 | 11293596713297 | LED Netzteil 12V IP20 Schaltnetzteil Trafo ~1007 | `12IP2024 12IP2030 12IP2040 12IP2060 … (+13)` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |
+| 18 | 11319779852625 | LED Netzteil 12V 20A 250W IP20 Trafo | `12IP20250` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |
+| 19 | 15637460549969 | LED Trafos Schaltnetzteil 12V 300W 25A für LED Lampen | `12IP20300` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |
+| 20 | 11319779950929 | DC 12V 3A 36W Netzgerät LED Schaltnetzteil IP20 Transformator | `12IP2036` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |
+| 21 | 15637460681041 | LED Netzteil 12V 40W 3.2A Aluminium Transformator IP20 | `12IP2040` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |
+| 22 | 15637460746577 | 12V IP20 500W Schaltnetzteil TRAFO | `12IP20500` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |
+| 23 | 15637460910417 | 60W 12V 5A Netzteil Industrienetzteil LED Trafo | `12IP2060` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |
+| 24 | 15637461303633 | 12V 50A 600W LED Netzteil Trafo Schalt Adapter Treiber | `12IP20600` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |
+| 25 | 11319779721553 | 12V LED Netzteil Trafo – IP20 & IP67 DC Netzteil | `12IP2072 12IP20200 12IP20240 12IP20480 … (+3)` | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-12v`, `trafo-normal`, `trafo-normal-12v` |
+| 26 | 11319779787089 | LED Treiber 12V 80W 6.6A IP20 Netzteil Trafo | `12IP2080` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |
+| 27 | 11319780213073 | LED Trafo 12V IP67 wasserdicht – Schaltnetzteil | `12IP67100 12IP67200 12IP67300` | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-12v` |
+| 28 | 15637461729617 | LED trafo 12 volt 10A / 120W / IP67 Wasserdicht netzteil | `12IP67120OL2` | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-12v` |
+| 29 | 15637459534161 | LED Transformator 12V DC IP67 wasserdicht 29,16A / 350W | `12IP67150` | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-12v` |
+| 30 | 15637460255057 | 12V wasserfestes Netzteil stabilisiert 20,83A / 250W / IP67 | `12IP67250` | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-12v` |
+| 31 | 11319780311377 | 12V Mini LED Trafo Slim Netzteil 15W-360W Transformator | `12MIP2015 12MIP2080 12MIP20100 12MIP20150 … (+5)` | yes | `cat-transformatoren`, `trafo-mini`, `trafo-normal`, `trafo-normal-12v` |
+| 32 | 11319780344145 | LED Netzteil 12V 15W – Schaltnetzteil für LED-Streifen | `12SAN15` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |
+| 33 | 11319780376913 | 12V LED Treiber 35W Netzteil trafo 240V flimmerfrei | `12SAN35` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |
+| 34 | 11319780475217 | Sanpu LED-Treiber 60W 12V / 5A / IP40 - Netzteil-Transformator | `12SAN60` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |
+| 35 | 11319781589329 | LED Trafo 12V 7W – Netzteil 230V auf 12V DC | `12SAN7` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v` |
+| 36 | 15637462221137 | LED transformator 12v / 8,33A /100W /IP67 | `12SIP67100` | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-12v`, `trafo-slim` |
+| 37 | 15637462778193 | LED Trafo 12V 150W 12,5A DC Wasserdicht LED Netzteil | `12SIP67150` | no | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-12v`, `trafo-slim` |
+| 38 | 15637463368017 | LED-Treiber 12V 200W 16.7A IP67 Wasserdichtes Netzteil Slim | `12SIP67200` | no | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-12v`, `trafo-slim` |
+| 39 | 15637463794001 | LED Schaltnetzteil 120W 24V / IP20 Netzteil für LED Streifen | `24IP20120` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` |
+| 40 | 15637464351057 | 24V 180W Netzteil – Professioneller Trafo IP20 | `24IP20180` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` |
+| 41 | 15637466022225 | LED Schaltnetzteil 24V 200W 8.33A Aluminium | `24IP20200` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` |
+| 42 | 11319781687633 | AC 110-220V auf DC 24 Volt 1A 24W Schaltnetzteil Transformator | `24IP2024` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` |
+| 43 | 15637466448209 | LED Netzteil 24V,10A, 240W, IP20 Transformator Fur Streifen | `24IP20240` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` |
+| 44 | 11319781818705 | LED Trafo 24V 300W IP20 – Schaltnetzteil | `24IP20300` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` |
+| 45 | 15637467431249 | Industrie Schaltnetzteil 24V DC 15A 360 Watt | `24IP20360` | no | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` |
+| 46 | 15637468447057 | DC 24V 400W Schaltnetzteil - AC 110V/220V für LED-Streifen | `24IP20400` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` |
+| 47 | 11293674176849 | LED Netzteil 24V IP20 Schaltnetzteil Trafo ~1008 | `24IP2048 24IP2072 24IP20120 24IP20180 … (+6)` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` |
+| 48 | 15637469299025 | 24V Netzteil 2A DC 48W Leistung Kompakter IP20 | `24IP2048` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` |
+| 49 | 11319781884241 | LED Netzteil 24V 20A 480W Aluminium Transformator | `24IP20480` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` |
+| 50 | 15637469331793 | LED Netzteil 24V 3A 72W IP20 Aluminium Schaltnetzteil | `24IP2072` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-24v` |
+| 51 | 11319780278609 | LED-Treiber 24V 10W IP67 wasserdicht – Schaltnetzteil | `24IP6710` | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |
+| 52 | 15637469397329 | 24V LED Netzteil 100W – IP67 Wasserdicht für Außen | `24IP67100` | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |
+| 53 | 15637469430097 | LED Netzteil Wasserdicht 24V DC 120W 5A IP67 | `24IP67120` | no | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |
+| 54 | 15637469495633 | 24V LED Trafo 20W IP67 – Konstantspannung für LED Streifen | `24IP6720` | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |
+| 55 | 15637469954385 | DC 24V, 8.3A, 200W Netzteil IP67 LED Netzgerät Wasserdicht Treiber | `24IP67200` | no | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |
+| 56 | 15637470314833 | LED Netzteil 24V DC 24W 1A IP67 / Wasserdichtes LED Netzgerät Treiber | `24IP6724` | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |
+| 57 | 15637470413137 | Wasserdichtes LED-Netzteil 30W 24V IP67–LED-Treiber | `24IP6730` | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |
+| 58 | 15637470445905 | 36W LED Netzteil 24V IP67 Wasserdicht Treiber | `24IP6736` | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |
+| 59 | 11319781982545 | LED-Treiber 24V 45W IP67 wasserdicht – Netzteil AC 110–230V auf DC 24V | `24IP6745` | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |
+| 60 | 15637469462865 | 50W LED-Trafo 24V Netzteil Wasserdichter für LED-Streifen | `24IP6750` | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |
+| 61 | 11319782015313 | LED Netzteil 60W 24V 2.5A IP67 LED wasserdichte Stromversorgung | `24IP6760` | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |
+| 62 | 15637470478673 | DC24V LED Trafo Netzteil Schaltnetzteil 80W Wasserdichter IP67 | `24IP6780` | yes | `cat-transformatoren`, `trafo-ip67`, `trafo-ip67-24v` |
+| 63 | 15637470511441 | LED Trafo DC 5V 10W IP20 gedrehter Transformator | `5IP2010` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` |
+| 64 | 15637470544209 | DC 5V 100W IP20 Universeller geregelter LED Transformator | `5IP20100` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` |
+| 65 | 15637472051537 | Schaltnetzteil 5V 30A 150W Trafo-Deckenlampen halter | `5IP20150` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` |
+| 66 | 15637472641361 | LED-Transformator für DC 5V Gleichstrom Schaltnetzteil | `5IP2020` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` |
+| 67 | 15637471297873 | Kaufen 200W 5V 40A Netzteil DC 5V Schaltnetzteil Aluminium | `5IP20200` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` |
+| 68 | 15637473001809 | LED Netzteil Schaltnetzteil 5V DC, 2A, 25W, IP20 Transformator | `5IP2025` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` |
+| 69 | 11293233185105 | LED Netzteil IP20 Schaltnetzteil Trafo 5V / 12V / 24V ~1005 | `5IP2028 5IP2050 5IP20100 5IP20150 … (+26)` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-12v`, `trafo-normal-24v`, `trafo-normal-5v` |
+| 70 | 11293315432785 | LED Netzteil 5V IP20 Schaltnetzteil Trafo ~1006 | `5IP2028 5IP2050 5IP20100 5IP20150 … (+6)` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` |
+| 71 | 15637473296721 | DC 5 V Netzteil-LED-IP20 Transformator-Konverter | `5IP2028` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` |
+| 72 | 15637471723857 | DC 5V 6A LED Transformator (IP20) für LED-Lichtbänder | `5IP2030` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` |
+| 73 | 11319782080849 | Industrie Netzteil 5V 60A 300W – Aluminium Schaltnetzteil | `5IP20300` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` |
+| 74 | 15637471953233 | 5V 10A 50W IP20 LED-Transformator-Treiber-Schaltnetzteil | `5IP2050` | yes | `cat-transformatoren`, `trafo-normal`, `trafo-normal-5v` |
+| 75 | 15637473427793 | DC-Stromanschluss 2,1 × 5,5mm–Weiblicher Stecker | `CODCCR CODCCR5PK CODCCRAPK` | yes | — |
+| 76 | 11319782113617 | LED Treiber 12W Konstantstrom 280mA, DC 34–46V | `CCBC12` | yes | `treiber-konstantstrom` |
+| 77 | 11319782146385 | 18W LED Treiber Konstantstrom 280mA, DC 34-68V Netzteil | `CCBC18` | yes | `treiber-konstantstrom` |
+| 78 | 11319782179153 | LED 24W Konstantstrom Treiber Netzteil LED Trafo | `CCBC24` | yes | `treiber-konstantstrom` |
+| 79 | 11319782211921 | LED Treiber DC 3W 8-11V Konstantstrom Niedervolt LED Trafo | `CCBC3` | yes | `treiber-konstantstrom` |
+| 80 | 11319782277457 | LED Treiber Netzteil 25-36W Konstantstrom Kompakt | `CCBC36` | yes | `treiber-konstantstrom` |
+| 81 | 11319782342993 | LED Treiber 5W 280mA Konstantstrom Netzteil DC14-19V Trafo | `CCBC5` | yes | `treiber-konstantstrom` |
+| 82 | 15637473362257 | LED Treiber 7W Konstantstrom Netzteil Transformator | `CCBC7 CCBC73PK` | yes | `treiber-konstantstrom` |
+| 83 | 11319784407377 | LED Treiber 9W Konstantstrom 240mA – kompakter Trafo | `CCBC9` | yes | `treiber-konstantstrom` |
+| 84 | 11319785914705 | Konstantstrom Netzteil Transformator LED Treiber 300mA | `CCBKNWE40 CCBKNWE48` | yes | `trafo-case-black-white`, `treiber-konstantstrom` |
+| 85 | 11319787258193 | Trafo LED Treiber Netzteil Konstantstrom | `CCBKNWE5` | yes | `trafo-case-black-white`, `treiber-konstantstrom` |
+| 86 | 11319787749713 | LED Treiber 24W - Konstantstrom 600mA, High Power Trafo | `CCGNNSWE24` | yes | `trafo-case-black-white`, `treiber-konstantstrom` |
+| 87 | 11319788077393 | LED Treiber 48W Konstantstrom 600mA | `CCGNNSWE48` | yes | `trafo-case-black-white`, `treiber-konstantstrom` |
+| 88 | 11319788405073 | LED Treiber 24W Konstantstrom 600mA, DC 30–40V | `CCGNNWE24` | yes | `trafo-case-black-white`, `treiber-konstantstrom` |
+| 89 | 11319788732753 | Konstantstrom 900mA LED-Treiber 36W Netzteil für LEDs | `CCGNNWE36` | yes | `trafo-case-black-white`, `treiber-konstantstrom` |
+| 90 | 11319789420881 | LED-Treiber 48W, DC 45–65V, Eingang AC 85–265V | `CCGNNWE48` | yes | `trafo-case-black-white`, `treiber-konstantstrom` |
+| 91 | 11319790043473 | LED Treiber 24W Konstantstrom-Netzteil für LED Leuchten | `CCORNWH24` | no | `treiber-konstantstrom` |
+| 92 | 11319790436689 | LED Treiber 36W-50W / Konstantstrom Trafo 300mA | `CCRDNWE50` | yes | `treiber-konstantstrom` |
