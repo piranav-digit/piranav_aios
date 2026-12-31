@@ -41,3 +41,17 @@ These products use the option name "Farbe" for something else. Grouping can't hi
 - Only products with an option named exactly "Farbe" appear. Options like "Halterfarbe", "Lampenfarbe", "Lampenschirmfarbe", "Materialfarbe" (≈ 16 products) are separate and not included.
 - ~500 single-colour lamps have no colour option at all (only "Default Title"), so they do not appear under any colour. Full coverage needs a colour metafield on every product.
 - The admin list can show extra values from draft/archived products; customers only see values of published products.
+
+## Done 2026-12-31 (Piranav: "yes rename those 5 products")
+
+Renamed via Admin GraphQL `productOptionUpdate` (option name only; values, variants, prices, stock unchanged):
+
+| Product | Option ID | Farbe → | Storefront check |
+|---|---|---|---|
+| Industrielle Vintage-LED-Pendelleuchte (15633241375057) | 18136155881809 | Ausführung | 5 values, 5 variants |
+| Industrial Deckenleuchte Flush Mount Metall Vintage (15632909074769) | 18135800021329 | Ausführung | 4 values, 4 variants |
+| 200 * LED Modul DC 12V / AC 220V … (15637724627281) | 18141136486737 | Lichtfarbe | 2 values, 2 variants |
+
+Not renamed (renaming would remove real colours from the filter):
+- Vintage Retro Lampenschirm … Easy Fit Schwarz (11325535617361): Farbe = Gebürstetes Kupfer, Grünes Messing, Satiniertes Nickel, **Standard**. Only "Standard" is unclear. Leave ungrouped, or rename that one value once Piranav confirms what colour it is.
+- Lampenschirme für CooliePendelleuchten … (11325493117265): Farbe = Typ 2 Blau / Typ 2 Grün / Typ 2 Sandstein. These are colours: group "Typ 2 Blau" → Blau, "Typ 2 Grün" → Grün, "Typ 2 Sandstein" → Braun.
