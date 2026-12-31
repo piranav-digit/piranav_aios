@@ -6623,4 +6623,10 @@ The logs were checked for secrets before committing: none found.
 - Blau-Weiß is not linked anywhere live.
 - Evidence §Step 5.
 
+**Pendant list v2 (2026-12-31, SKU-based, read-only):**
+- All 423 pendant and ceiling products were reclassified by SKU, with all 307 `ENC` codes resolved via `sku_original`.
+- Result: Spinne 47 (+16) / Hanf 51 / Flaschenzug 10 (title-based, because the SKU can't tell) / Mehrflammig 65 / Einzel 201 / Kabelset 33.
+- Report `reports/homingmbh/homingmbh-pendant-subcategory-product-list-2026-12-31.md`, script `classify_pendants_sku-2026-12-31.py`.
+- Nothing tagged.
+
 **Status:** OPEN — Phase 1 PASS; Steps 1–5 PASS; remaining pendant groups (Hanfseil, Flaschenzug, Einzel, Mehrflammig, Kabelsets) / D3 CODCCR / L2 awaiting approval

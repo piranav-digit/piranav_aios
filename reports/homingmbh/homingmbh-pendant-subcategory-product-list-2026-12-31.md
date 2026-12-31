@@ -1,553 +1,496 @@
-# Homingmbh: Pendant sub-category product list (for Piranav review)
+# Homingmbh: Pendant sub-category product list, SKU-based (for Piranav review)
 
-**Date:** 2026-12-31 · **Status:** Spinnenlampen DONE 2026-12-31: 31 tagged `pendel-spinne`, collection `spinnenlampen` live, and Deckenleuchten separated (100). The other groups are not tagged yet.
-**Parent audit:** `reports/homingmbh/homingmbh-product-collection-organisation-audit-2026-12-31.md`. This list replaces proposals N2/N3/N3b/N3c there.
-**Source:** public storefront feed `/collections/<handle>/products.json`. It returned 296 Pendelleuchten and 127 Deckenleuchten & Spinnenlampen, the same as Shopify's ACTIVE counts.
-**Method:** title keyword rules (script `classify_pendants.py`; the rules are below). A product can be in more than one group. "In stock" means at least one variant is available. The collections will use the rule **tag AND stock > 0**, so out-of-stock products only appear once they're restocked.
+**Date:** 2026-12-31 · **Status:** READ-ONLY v2. Spinnenlampen (31) is already live since step 2. The other groups are not tagged yet.
+**Version 2:** reclassified by **variant SKU**, the same method as the Transformatoren list. v1 (title-based) is in git history.
+**Sources:**
+- Storefront feed: 296 Pendelleuchten + 127 Deckenleuchten & Spinnenlampen, every variant with a SKU.
+- `inventory.products` (ledsone-db-mcp): all 307 `ENC` codes resolved via `sku_original`, none left unresolved.
+- Knowledge base `business/rules/sku-format-rules.md`: Rule 1 (`PK`), Rule 2 (`+` combo), Rule 4 (`ENC`).
+**Parent audit:** `reports/homingmbh/homingmbh-product-collection-organisation-audit-2026-12-31.md`.
 
-## Summary
+## SKU decoding (confirmed in inventory.products)
 
-| Sub-category (German) | Your name | Tag (proposed) | Products | In stock (will show) | Applies to |
-|---|---|---|---|---|---|
-| Spinnenlampen | Spider lights | `pendel-spinne` ✅ live | 31 | 29 | 27 ceiling + 4 pendants |
-| Hanfseil-Pendelleuchten | Hemp lights | `pendel-hanfseil` | 46 | 45 | 45 pendants + 1 ceiling |
-| Flaschenzug-Pendelleuchten | Pulley lights | `pendel-flaschenzug` | 10 | 10 | 7 pendants + 3 ceiling |
-| Mehrflammige Pendelleuchten | Multi lights | `pendel-mehrflammig` | 56 | 51 | pendants |
-| Einzel-Pendelleuchten | Single lights | `pendel-einzel` | 215 | 198 | pendants |
-| Pendel-Kabelsets | Cable sets (lampholder + cable, no shade) | `pendel-kabelset` | 26 | 22 | pendants |
-| (no sub-category) | | — | 97 | 90 | all are ceiling lights: flush mounts, chandeliers. They stay in Deckenleuchten. |
+| Component | Meaning | Evidence (inventory title) |
+|---|---|---|
+| `CRSF100` / `CRSF120` / `CRFF100/108/140` | single ceiling rose (1 outlet) | "1 Outlet … Ceiling Rose" |
+| `CRSF120N` / `CRSF200N` / `CRFF200N` / `CRFF500N` | rose with **N outlets** | "3 Outlet …", "8 Way Ceiling Rose", "Square 5 Outlet 500mm" |
+| `CRFF500` + parts `×3PK` | square plate carrying 3 lamps | "Black Metal Ceiling Rose Square 500mm" |
+| rose itself `…3PK` (e.g. `CRSF120BM3PK`) | **pack of 3 separate single lamps**, not a multi-light | Rule 1 pack quantity |
+| `SPUP` / `SPUW` / `SPWR` / `SPSD` | spider hook parts | "Ceiling Hook … for Spider Light" |
+| `PHHR…`, `PHDH…`, `…HET…`, `LS…HE`, hemp cages `WCFR`/`WCWODV`/`WCRN…` | **hemp rope** holder, shade or cage | "Hemp Rope Pendant", "Short Holder With Hemp Rope" |
+| `PH…` / `LH…` without `LS`/`WC`/`BL`/`PL` | **bare holder + cable = Kabelset** | "E27 … Holder … 1m Cable" |
 
-## Rules used
-- **Spinnenlampen:** title has Spinne / Spinnen / Spider / Oktopus / Octopus / Deckenspinne, or "dezentral" together with a multi-light word. "Spinnenmotiv" (single lamp with a spider pattern) is excluded.
-- **Hanfseil:** Hanf / Hemp / Seil. Seilzug is excluded because that's a pulley.
-- **Flaschenzug:** Flaschenzug / Seilzug / Riemenscheibe / Pulley.
-- **Pendel-Kabelsets:** Fassung / Lampenfassung / Pendelkabel / Kabelset / Halter / Kit / Deckenrosette / "langem Kabel" **and** no shade word (Schirm, Käfig, Kuppel, Glas, Trichter, Kegel …). "Schalter" no longer counts as "Halter".
-- **Mehrflammig:** 2–9 flammig / Kopf / Head / Licht / Wege / armig, Kaskade, Balken, gestufte, Kronleuchter. "1 / 3-flammig" (a variant choice) goes into both Einzel and Mehrflammig.
-- **Einzel:** every other pendant. 2er/3er/5er **packs** of separate single lamps stay in Einzel and are flagged "Set/Pack".
+## Rules
+- **Spinnenlampen:** spider word in the title (the 31 already live are kept), **or** ≥ 2 outlets **and** spider hooks. A hook on a single lamp is an offset ("dezentral") single pendant, not a spider.
+- **Mehrflammig:** one rose with ≥ 2 outlets, or a double-ended holder. Spider lights are excluded because they have their own collection. Bare-bulb multi kits are included.
+- **Einzel:** single-outlet pendants with a shade. **Packs** of singles stay here, marked "Set" (15 products).
+- **Pendel-Kabelsets:** holder + cable with no shade, cage or full-set part.
+- **Hanfseil:** any hemp component (applies to pendants and ceiling lights).
+- **Flaschenzug:** **title keywords, not SKU.** In the inventory, `SPUP`, `SPUW` and `SPWR` share one title and have no description, so the SKU cannot tell a pulley from a spider hook. All 10 do contain `SPWR`.
 
-## Points for Piranav to decide
-1. **Packs:** 13 "2er/3er Set" or "5 Stück" products are packs of single lamps. Keep them in Einzel (my recommendation) or make a separate "Pendelleuchten-Sets" collection?
-2. **Spider lights of type Deckenleuchten:** 24 of the 31 are typed as ceiling lights. The collection uses tags, so no type change is needed.
-3. **Flaschenzug** has only 10 products. Keep it as its own collection, or merge it into a wider "Höhenverstellbare Pendelleuchten"?
-4. **Extra, optional:** about 14 Kronleuchter (chandeliers) in the no-sub-category ceiling group could become their own collection later.
+## What changed vs v1 (title-based)
+
+| Group | v1 | v2 | Why |
+|---|---|---|---|
+| Spinnenlampen | 31 (live) | **47** | +16 two- and three-light offset lamps with spider hooks (CRSF1202/2003 + SPUP). 11 of them are typed Deckenleuchten, so tagging moves them out of Deckenleuchten. 0 removed. |
+| Hanfseil | 46 | **51** | +5 with hemp holders (`PHUH…HET`, `PHSH1HETYB`) whose title doesn't say "Hanf". 0 removed. |
+| Flaschenzug | 10 | 10 | unchanged (title) |
+| Mehrflammig | 56 | **65** | +11 SKU multi-lights with no number in the title, e.g. "Kegelschirm" CRSF2003, CRFF500 + 3PK. Spider lights were moved out. 3 single or pack products were moved out ("Gestufte", "3 lichtern" = 3 separate lamps). |
+| Einzel | 215 | **201** | 3-way roses → Mehrflammig; bare holders → Kabelsets |
+| Pendel-Kabelsets | 26 | **33** | +13 bare holders (hemp bare-bulb, "Pendelleuchte Set Gelbmessing" …). −6 that actually include a shade (`LSDO`/`LSCY`/`WCB1`). |
+
+## Points for Piranav
+1. **Packs:** 15 "Set" products (2/3/5 separate lamps). Keep them in Einzel (my recommendation) or make a separate collection?
+2. **Flaschenzug:** 10 products. Keep it as its own collection, or merge it into "Höhenverstellbar"?
+3. **Spider +16:** 11 of these are typed Deckenleuchten. Tagging them moves them from Deckenleuchten (100 live) to Spinnenlampen (29 → about 45 live). Is that OK?
 
 ---
+<!-- generated by classify_pendants_sku.py: 423 products -->
 
-## Full product lists
-<!-- generated by classify_pendants.py: 296 pendants, 127 ceiling -->
+### Summary (SKU-based)
 
-### Spinnenlampen: 31 products (29 in stock)
+| Sub-category | Tag | Products | In stock (will show) |
+|---|---|---|---|
+| Spinnenlampen | `pendel-spinne` | 47 | 45 |
+| Hanfseil-Pendelleuchten | `pendel-hanfseil` | 51 | 49 |
+| Flaschenzug-Pendelleuchten | `pendel-flaschenzug` | 10 | 10 |
+| Mehrflammige Pendelleuchten | `pendel-mehrflammig` | 65 | 58 |
+| Einzel-Pendelleuchten | `pendel-einzel` | 201 | 185 |
+| Pendel-Kabelsets | `pendel-kabelset` | 33 | 30 |
 
-| # | Type | Product ID | Title | In stock | Check |
-|---|---|---|---|---|---|
-| 1 | Decke | 15632963731793 | 2 Stirnlampen aus Metall mit Spinnenlicht Ø 22cm/E27 | yes |  |
-| 2 | Decke | 15632970416465 | 2m moderne industrielle Spinnen-Pendelleuchte 2-flammige Hängelampe E27 | yes |  |
-| 3 | Decke | 15632975003985 | 3 flammige Spider Dchschräge Pendelleuchte | yes |  |
-| 4 | Decke | 15632968352081 | 3 Head Industrie Pendelleuchte Retro Vintage Kronleuchter Hanfseil Deckenspinne | no |  |
-| 5 | Decke | 15632972808529 | 3-flammige Spinnenlampe – Dezentrale Vintage Industrie Hängelampe / Ø22cm / E27 | yes | dezentral (Kabel über Haken) |
-| 6 | Decke | 15632965501265 | 5 armige Pendelleuchte verstellbare Oktopusleuchte | yes |  |
-| 7 | Decke | 15632973168977 | 5 Wege Spinnenleuchte E27 Pendelleuchte kegelförmiger Lampenschirm | yes |  |
-| 8 | Decke | 15632971563345 | 5-flammige Oktopus Pendelleuchte – Dezentrale Vintage Pendelleuchte Loft | yes | dezentral (Kabel über Haken) |
-| 9 | Decke | 15632946626897 | 8-fach Vintage Spider Pendelleuchte Decken Leuchte Schirm Industrial | yes |  |
-| 10 | Decke | 15632973660497 | Dreikopf Hänge Spinne Pendelleuchte | yes |  |
-| 11 | Decke | 15632948691281 | Hängelampen modern, Spinne, Ø 22 cm, 2-flg, Gelbe, E27 | yes |  |
-| 12 | Decke | 15632931422545 | Industrial Spinnen Käfig Kronleuchter E27 Schwarz 2m kabel | yes |  |
-| 13 | Decke | 15632895279441 | Industrielle 8 Weg Spinne Kronleuchter 2m Fur esstisch | yes |  |
-| 14 | Decke | 15632974217553 | Industrielle Dreikopf Kücheninsel Spinne Pendelleuchte | yes |  |
-| 15 | Decke | 15632953213265 | Klassische Spinnenlampe 50er Jahre Vintage-Stil Ø 22cm/E27 | yes |  |
-| 16 | Decke | 15632964419921 | Moderne industrielle rustikale rote Spinne Decken-Pendelleuchte | no |  |
-| 17 | Decke | 15632944202065 | Moderne Vintage 6-flammig Spinnenlampe Decke Schwarz Pendelleuchte | yes |  |
-| 18 | Decke | 15632966746449 | Retro Spider Pendelleuchte Höhenverstellbar | yes |  |
-| 19 | Decke | 15632968024401 | Schwarze Spinnenlampe Vintage – Industrie Pendelleuchte Auswählbar / Ø 22cm | yes |  |
-| 20 | Decke | 15632969204049 | Spider Light Fittings 2 Kopf Decken Pendelleuchte Kronleuchter | yes |  |
-| 21 | Decke | 15632945480017 | Spider Pendelleuchte Mehrflammig Industrial | yes |  |
-| 22 | Decke | 15632954622289 | Spinnen Deckenleuchte mit Verstellbarem Kabel | yes |  |
-| 23 | Decke | 15632949969233 | Spinnenlampe decke home deco rote lampen Ø 22cm/E27 | yes |  |
-| 24 | Decke | 15632940532049 | Verstellbare 5-Licht-Pendelleuchte Spider Schwarz E27 | yes |  |
-| 25 | Decke | 15632970875217 | Vintage 3-armiger Kronleuchter, verstellbare Spinnenlichter | yes |  |
-| 26 | Decke | 15632943219025 | Vintage Industrial Spinnenlampe Deckenleuchte | yes |  |
-| 27 | Decke | 15632955343185 | Vintage Spider Pendelleuchte 2-flammig Metall E27 Ø22 cm | yes |  |
-| 28 | Pendel | 15633273127249 | 3-flammige Hängelampe – Vintage Dezentrale Pendelleuchte / Ø22cm / E27 | yes | dezentral (Kabel über Haken) |
-| 29 | Pendel | 15633267392849 | 5 Flammige Octopus Pendelleuchte Mix-Schirm Schwarz E27 | yes |  |
-| 30 | Pendel | 15633268932945 | 5 Leuchten Oktopus Kabel Pendelleuchte Mehrfarbig | yes |  |
-| 31 | Pendel | 15633265557841 | Oktopus Pendelleuchte – Dezentrale Vintage Industrie Hängelampe / Ø 22cm / E27 | yes | dezentral (Kabel über Haken) |
+### Spinnenlampen (`pendel-spinne`): 47 products
 
-### Hanfseil: 46 products (45 in stock)
+| # | Type | Product ID | Title | SKU (1st variant) | In stock | Set/Pack |
+|---|---|---|---|---|---|---|
+| 1 | Decke | 15632963731793 | 2 Stirnlampen aus Metall mit Spinnenlicht Ø 22cm/E27 | `ENC2253` | yes |  |
+| 2 | Decke | 15632949379409 | 2-Wege-Kronleuchter, weiß,Metall Ø 22cm/E27 | `ENC2216` | yes |  |
+| 3 | Decke | 15632948166993 | 2-flammige Industrial Pendelleuchte mit Flaschenzug & E27 | `ENC2052` | yes |  |
+| 4 | Decke | 15632957243729 | 2-flammige Vintage Pendelleuchte Ø 22cm Roségold | `ENC2236` | yes |  |
+| 5 | Decke | 15632970416465 | 2m moderne industrielle Spinnen-Pendelleuchte 2-flammige Hängelampe E27 | `ENC4691` | yes |  |
+| 6 | Decke | 15632968352081 | 3 Head Industrie Pendelleuchte Retro Vintage Kronleuchter Hanfseil Deckenspinne | `ENC3515` | no |  |
+| 7 | Decke | 15632975003985 | 3 flammige Spider Dchschräge Pendelleuchte | `ENC7036` | yes |  |
+| 8 | Decke | 15632972808529 | 3-flammige Spinnenlampe – Dezentrale Vintage Industrie Hängelampe / Ø22cm / E27 | `ENC6379` | yes |  |
+| 9 | Decke | 15632973168977 | 5 Wege Spinnenleuchte E27 Pendelleuchte kegelförmiger Lampenschirm | `ENC6501` | yes |  |
+| 10 | Decke | 15632965501265 | 5 armige Pendelleuchte verstellbare Oktopusleuchte | `ENC2374` | yes |  |
+| 11 | Decke | 15632971563345 | 5-flammige Oktopus Pendelleuchte – Dezentrale Vintage Pendelleuchte Loft | `ENC6491` | yes |  |
+| 12 | Decke | 15632946626897 | 8-fach Vintage Spider Pendelleuchte Decken Leuchte Schirm Industrial | `ENC2003` | yes |  |
+| 13 | Decke | 15632951705937 | Deko Blaue industrielle Pendelleuchten 22cm/E27 | `ENC2224` | yes |  |
+| 14 | Decke | 15632973660497 | Dreikopf Hänge Spinne Pendelleuchte | `ENC6980` | yes |  |
+| 15 | Decke | 15632952590673 | Grüne Affenschaukel Pendelleuchte – Dezentrale Hängelampe / Ø 22cm / E27 | `ENC2226` | yes |  |
+| 16 | Decke | 15632948691281 | Hängelampen modern, Spinne, Ø 22 cm, 2-flg, Gelbe, E27 | `ENC2214` | yes |  |
+| 17 | Decke | 15632931422545 | Industrial Spinnen Käfig Kronleuchter E27 Schwarz 2m kabel | `CRSF100BM+PHTT2PBRBM+SPUPBM+WCDC10BM` | yes |  |
+| 18 | Decke | 15632969957713 | Industrie 3 Flammig Seilzug Pendelleuchte Verstellbar | `ENC4590` | yes |  |
+| 19 | Decke | 15632895279441 | Industrielle 8 Weg Spinne Kronleuchter 2m Fur esstisch | `CRFF2008BM+PHBL2PBRBM8PK+SPUPBM8PK` | yes |  |
+| 20 | Decke | 15632974217553 | Industrielle Dreikopf Kücheninsel Spinne Pendelleuchte | `ENC6998` | yes |  |
+| 21 | Decke | 15632953213265 | Klassische Spinnenlampe 50er Jahre Vintage-Stil Ø 22cm/E27 | `ENC2228` | yes |  |
+| 22 | Decke | 15632944202065 | Moderne Vintage 6-flammig Spinnenlampe Decke Schwarz Pendelleuchte | `ENC1898` | yes |  |
+| 23 | Decke | 15632964419921 | Moderne industrielle rustikale rote Spinne Decken-Pendelleuchte | `ENC2322` | no |  |
+| 24 | Decke | 15632958423377 | Nickel matt 2-Flammig Pendllampe,E27,Deckenleuchte | `ENC2238` | yes |  |
+| 25 | Decke | 15632950722897 | Orange Hängelampen für Schlafzimmer Ø 22cm Höhe 17cm | `ENC2222` | yes |  |
+| 26 | Decke | 15632966746449 | Retro Spider Pendelleuchte Höhenverstellbar | `ENC2712` | yes |  |
+| 27 | Decke | 15632968024401 | Schwarze Spinnenlampe Vintage – Industrie Pendelleuchte Auswählbar / Ø 22cm | `ENC2714` | yes |  |
+| 28 | Decke | 15632969204049 | Spider Light Fittings 2 Kopf Decken Pendelleuchte Kronleuchter | `ENC4304` | yes |  |
+| 29 | Decke | 15632945480017 | Spider Pendelleuchte Mehrflammig Industrial | `ENC1987` | yes |  |
+| 30 | Decke | 15632954622289 | Spinnen Deckenleuchte mit Verstellbarem Kabel | `ENC2230` | yes |  |
+| 31 | Decke | 15632949969233 | Spinnenlampe decke home deco rote lampen Ø 22cm/E27 | `ENC2220` | yes |  |
+| 32 | Decke | 15632959373649 | Twin kopf Hängelampen – E27 Messing, Höhe bis 100 cm | `ENC2242` | yes |  |
+| 33 | Decke | 15632940532049 | Verstellbare 5-Licht-Pendelleuchte Spider Schwarz E27 | `CRSF1205BM+PHHT2PBRBM5PK+SPUPBM5PK` | yes |  |
+| 34 | Decke | 15632970875217 | Vintage 3-armiger Kronleuchter, verstellbare Spinnenlichter | `ENC5521` | yes |  |
+| 35 | Decke | 15632961569105 | Vintage Hängeleuchte 2-flammig Ø 22cm Pendelleuchte | `ENC2246` | yes |  |
+| 36 | Decke | 15632943219025 | Vintage Industrial Spinnenlampe Deckenleuchte | `ENC10693` | yes |  |
+| 37 | Decke | 15632955343185 | Vintage Spider Pendelleuchte 2-flammig Metall E27 Ø22 cm | `ENC2232` | yes |  |
+| 38 | Decke | 15632960422225 | Wohnzimmer Inspiration:2-flammig ,chrom ,E27 Pendelleuchten | `ENC2244` | yes |  |
+| 39 | Decke | 15632976544081 | Zwei draht Arm Retro Hängelampen-E27 Messing, 2x100 cm Kabel | `ENC8623` | yes |  |
+| 40 | Pendel | 15633273127249 | 3-flammige Hängelampe – Vintage Dezentrale Pendelleuchte / Ø22cm / E27 | `ENC5526` | yes |  |
+| 41 | Pendel | 15633267392849 | 5 Flammige Octopus Pendelleuchte Mix-Schirm Schwarz E27 | `ENC3549` | yes |  |
+| 42 | Pendel | 15633268932945 | 5 Leuchten Oktopus Kabel Pendelleuchte Mehrfarbig | `ENC4037` | yes |  |
+| 43 | Pendel | 15633280401745 | Dreiflammig Pendelleuchte Mit Harbour Schirm | `ENC7056` | yes |  |
+| 44 | Pendel | 15633241375057 | Industrielle Vintage-LED-Pendelleuchte | `CRSF120BM+PHTT2PBR5BM+SPUPBM+WCMVBM` | yes |  |
+| 45 | Pendel | 15633265557841 | Oktopus Pendelleuchte – Dezentrale Vintage Industrie Hängelampe / Ø 22cm / E27 | `ENC2971` | yes |  |
+| 46 | Pendel | 15633281548625 | Skulpturale Pendelleuchte – Dezentrale Vintage Hängelampe Loft / Ø 29cm / E27 | `ENC7083` | yes |  |
+| 47 | Pendel | 15633257627985 | Vintage Pendelleuchte 2 Kopf Deckenleuchte Hängelampe | `ENC4310` | yes |  |
 
-| # | Type | Product ID | Title | In stock | Check |
-|---|---|---|---|---|---|
-| 1 | Decke | 15632968352081 | 3 Head Industrie Pendelleuchte Retro Vintage Kronleuchter Hanfseil Deckenspinne | no |  |
-| 2 | Pendel | 15633283121489 | 2er Set Boho Hängeleuchten aus Hanfseil Pendellampen | yes | Set/Pack |
-| 3 | Pendel | 15633142350161 | 3-flammig Hanfseil Hängelampe Landhausstil / Esstisch Pendelleuchte E27 | yes |  |
-| 4 | Pendel | 15637149057361 | Boho Hanfseil Pendelleuchte – Vintage Drahtkäfig Hängelampe / E27 | yes |  |
-| 5 | Pendel | 15637135950161 | E27 Black Dome Metal Pendant Light with 100cm Hemp Rope | yes |  |
-| 6 | Pendel | 15637149679953 | E27 Lampenfassung mit Kabel Hanfseil für Pendelleuchte | yes |  |
-| 7 | Pendel | 15637134901585 | Gutsherrenlampe Seil – Industrie Vintage Pendelleuchte Kücheninsel / Ø 29cm | yes |  |
-| 8 | Pendel | 15637152268625 | Hanfseil Gastro Hängeleuchten Harbour Lampenschirm Ø 30cm | yes |  |
-| 9 | Pendel | 15637137359185 | Hanfseil Grun Pendelleuchte Hängelampe Kuppelschirm Ø 30cm | yes |  |
-| 10 | Pendel | 15633303896401 | Hanfseil Hängelampe – Vintage 2m Seil Doppelkopf Pendelhalter E27 | yes |  |
-| 11 | Pendel | 15637135458641 | hanfseil hängelampen an einen anschluss | yes |  |
-| 12 | Pendel | 15637152661841 | Hanfseil Käfig Pendelleuchte Ø30cm / Dezentrale Industrie Esstischlampe E27 | yes |  |
-| 13 | Pendel | 15633261625681 | Hanfseil lampe im gebürstet silber esstisch hängelampen | yes |  |
-| 14 | Pendel | 15637144863057 | Hanfseil Pendelleuchte Schwarz / E27 Landhausstil Vintage Hängelampe Ø29cm | yes |  |
-| 15 | Pendel | 15637150761297 | Hanfseil Pendelleuchte Vintage Rot / Rustikale Retro Hängelampe | yes |  |
-| 16 | Pendel | 15637140111697 | Hanfseil Pendelleuchte Ø30cm Höhenverstellbar | yes |  |
-| 17 | Pendel | 15637148205393 | Hängelampe Vintage Landhausstil, E27 rustikale Hanfseillampe | yes |  |
-| 18 | Pendel | 15637138473297 | Hängeleuchte industrielle Hanfseil Metallkuppelschirm | yes |  |
-| 19 | Pendel | 15637137785169 | Hängeleuchte industrielle Hanfseil Metallkuppelschirm | yes |  |
-| 20 | Pendel | 15637138014545 | Hängeleuchte industrielle Hanfseil Metallkuppelschirm | yes |  |
-| 21 | Pendel | 15637135688017 | Hängeleuchte industrielle Hanfseil Metallkuppelschirm | yes |  |
-| 22 | Pendel | 15637139652945 | Industrial Hanfseil Pendelleuchte Mit E27 Deckenlampe | yes |  |
-| 23 | Pendel | 15637152399697 | Industrie Käfig Pendelleuchte Hanfseil Gastronomie | yes |  |
-| 24 | Pendel | 15637136900433 | Industrie Pendelleuchte Mit Hanfseil Verstellbares Kabel | yes |  |
-| 25 | Pendel | 15637153513809 | Industrielle Lampe, Vintage-Loft-Hängeleuchte, Retro-Seil-Pendelleuchte | yes |  |
-| 26 | Pendel | 15637146861905 | Industrielle Maritim Hanfseil Pendelleuchte E27 | yes |  |
-| 27 | Pendel | 15637153710417 | Industrielle Vintage-Pendelleuchte Hanfseil & Metallkäfig | yes |  |
-| 28 | Pendel | 15633308189009 | Knoten Hanfseil Pendelleuchte Einfaches Design / 1m & 2m | yes |  |
-| 29 | Pendel | 15633142939985 | Kombüse Tauwerk Pendel 3-flammig – Vintage Hanfseil Lampe / Ø22cm / E27 | yes |  |
-| 30 | Pendel | 15637134344529 | Maritim 1m Hanfseil Pendelleuchte Vintage E27 Lampenfassung | yes |  |
-| 31 | Pendel | 15633168073041 | Maritime Seil Pendelleuchte Hanfseil Trommel Käfig Schwarz / E27 | yes |  |
-| 32 | Pendel | 15637141553489 | Moderne Schwarz Hanfseil-Pendelleuchte | yes |  |
-| 33 | Pendel | 15633309925713 | Pendelleuchte Schwarz Hanfseil Vintage E27 30cm Industrial | yes |  |
-| 34 | Pendel | 15637151875409 | Retro Esstisch Pendelleuchte Glühbirne Retro seillampe | yes |  |
-| 35 | Pendel | 15637152137553 | Retro Hanfseil Schwarz Pendelleuchte & Hängelampe | yes |  |
-| 36 | Pendel | 15633259725137 | Rustikale Pendelleuchte schwarz in Schirmform mit Seil Ø 22cm/E27 | yes |  |
-| 37 | Pendel | 15637142700369 | Schwarz Hängeleuchte im Vintage-Stil aus Hanfseil | yes |  |
-| 38 | Pendel | 15633307042129 | Vintage Hanfseil Pendelleuchte 2-Kopf Seillampe | yes |  |
-| 39 | Pendel | 15637153349969 | Vintage Hängelampe Käfig Hanf Seil Pendelleuchte 1m | yes |  |
-| 40 | Pendel | 15637151220049 | Vintage Industrial Hanf-Metall Pendelleuchte | yes |  |
-| 41 | Pendel | 15633298391377 | Vintage Pendelleuchte Hanfseil mit schwarzem Schirm | yes |  |
-| 42 | Pendel | 15637139128657 | Vintage Pendelleuchte mit Hanfseil & Metallschirm E27 29 cm | yes |  |
-| 43 | Pendel | 15633308778833 | Vintage Retro Hanfseil-Pendelleuchte – E27 Deckenlampe-Doppelseil,1 .5m Länge | yes |  |
-| 44 | Pendel | 15633260642641 | Vintage Seil Hängelampe verstellbar Metall Lampenschirm Ø22cm | yes |  |
-| 45 | Pendel | 15633222402385 | Vintage Seil Pendelleuchte – Industrie Hängelampe Käfig Esstisch / w16cm / E27 | yes |  |
-| 46 | Pendel | 15637140734289 | Vintage Seil-Pendelleuchte E27 aus Hanfseil & Metall | yes |  |
+### Hanfseil-Pendelleuchten (`pendel-hanfseil`): 51 products
 
-### Flaschenzug: 10 products (10 in stock)
+| # | Type | Product ID | Title | SKU (1st variant) | In stock | Set/Pack |
+|---|---|---|---|---|---|---|
+| 1 | Decke | 15632968352081 | 3 Head Industrie Pendelleuchte Retro Vintage Kronleuchter Hanfseil Deckenspinne | `ENC3515` | no |  |
+| 2 | Pendel | 15633283121489 | 2er Set Boho Hängeleuchten aus Hanfseil Pendellampen | `ENC7658` | yes | Set |
+| 3 | Pendel | 15633142350161 | 3-flammig Hanfseil Hängelampe Landhausstil / Esstisch Pendelleuchte E27 | `CRFF500BM+PHUH1HETBM3PK+LSFT220BL3PK` | yes |  |
+| 4 | Pendel | 15637149057361 | Boho Hanfseil Pendelleuchte – Vintage Drahtkäfig Hängelampe / E27 | `PHUH1HETBM+LSHM300HE` | yes |  |
+| 5 | Pendel | 15637135950161 | E27 Black Dome Metal Pendant Light with 100cm Hemp Rope | `PHSH1HETYB+LSCY290BM` | yes |  |
+| 6 | Pendel | 15637149679953 | E27 Lampenfassung mit Kabel Hanfseil für Pendelleuchte | `PHUH1HETBM` | yes |  |
+| 7 | Pendel | 15637134901585 | Gutsherrenlampe Seil – Industrie Vintage Pendelleuchte Kücheninsel / Ø 29cm | `PHSH1HETYB+LSCY290BC` | yes |  |
+| 8 | Pendel | 15637152268625 | Hanfseil Gastro Hängeleuchten Harbour Lampenschirm Ø 30cm | `PHUH1HETBM+LSSS300BL` | yes |  |
+| 9 | Pendel | 15637137359185 | Hanfseil Grun Pendelleuchte Hängelampe Kuppelschirm Ø 30cm | `PHSH1HETYB+LSCY290GR` | yes |  |
+| 10 | Pendel | 15633303896401 | Hanfseil Hängelampe – Vintage 2m Seil Doppelkopf Pendelhalter E27 | `PHDH1HETHE+ICST64E272PK` | yes |  |
+| 11 | Pendel | 15637152661841 | Hanfseil Käfig Pendelleuchte Ø30cm / Dezentrale Industrie Esstischlampe E27 | `PHUH2HETBM+SPSDCSBM+LSHM300HE` | yes |  |
+| 12 | Pendel | 15637144863057 | Hanfseil Pendelleuchte Schwarz / E27 Landhausstil Vintage Hängelampe Ø29cm | `PHUH0.5HETBM+LSCY290BG` | yes |  |
+| 13 | Pendel | 15637150761297 | Hanfseil Pendelleuchte Vintage Rot / Rustikale Retro Hängelampe | `PHUH1HETBM+LSCY290RR` | yes |  |
+| 14 | Pendel | 15637140111697 | Hanfseil Pendelleuchte Ø30cm Höhenverstellbar | `PHSH1HETYB+LSHM300HE+LDMST64E278` | yes |  |
+| 15 | Pendel | 15633261625681 | Hanfseil lampe im gebürstet silber esstisch hängelampen | `ENC1629` | yes |  |
+| 16 | Pendel | 15637148205393 | Hängelampe Vintage Landhausstil, E27 rustikale Hanfseillampe | `PHUH0.5HETBM+LSFT220GS` | yes |  |
+| 17 | Pendel | 15637138473297 | Hängeleuchte industrielle Hanfseil Metallkuppelschirm | `PHSH1HETYB+LSCY290RR` | yes |  |
+| 18 | Pendel | 15637137785169 | Hängeleuchte industrielle Hanfseil Metallkuppelschirm | `PHSH1HETYB+LSCY290GY` | yes |  |
+| 19 | Pendel | 15637138014545 | Hängeleuchte industrielle Hanfseil Metallkuppelschirm | `PHSH1HETYB+LSCY290RE` | yes |  |
+| 20 | Pendel | 15637135688017 | Hängeleuchte industrielle Hanfseil Metallkuppelschirm | `PHSH1HETYB+LSCY290BL` | yes |  |
+| 21 | Pendel | 15637139652945 | Industrial Hanfseil Pendelleuchte Mit E27 Deckenlampe | `PHSH1HETYB+LSCY290YE` | yes |  |
+| 22 | Pendel | 15637152399697 | Industrie Käfig Pendelleuchte Hanfseil Gastronomie | `PHUH1HETBM+WCLNBM` | yes |  |
+| 23 | Pendel | 15637136900433 | Industrie Pendelleuchte Mit Hanfseil Verstellbares Kabel | `PHSH1HETYB+LSCY290BS` | yes |  |
+| 24 | Pendel | 15637153513809 | Industrielle Lampe, Vintage-Loft-Hängeleuchte, Retro-Seil-Pendelleuchte | `WCFRBM+LDMST64E274` | yes |  |
+| 25 | Pendel | 15637146861905 | Industrielle Maritim Hanfseil Pendelleuchte E27 | `PHUH0.5HETBM+LSDO300YE` | yes |  |
+| 26 | Pendel | 15637153710417 | Industrielle Vintage-Pendelleuchte Hanfseil & Metallkäfig | `WCWODV1BM` | yes |  |
+| 27 | Pendel | 15633308189009 | Knoten Hanfseil Pendelleuchte Einfaches Design / 1m & 2m | `PHHR1HETHE` | yes |  |
+| 28 | Pendel | 15633142939985 | Kombüse Tauwerk Pendel 3-flammig – Vintage Hanfseil Lampe / Ø22cm / E27 | `CRFF500BM+PHUH1HETBM3PK+LSFT220GS3PK` | yes |  |
+| 29 | Pendel | 15637134344529 | Maritim 1m Hanfseil Pendelleuchte Vintage E27 Lampenfassung | `PHSH1HETYB` | yes |  |
+| 30 | Pendel | 15633168073041 | Maritime Seil Pendelleuchte Hanfseil Trommel Käfig Schwarz / E27 | `CRSF100BM+PHHT1PBRBM+LSHM300HE` | yes |  |
+| 31 | Pendel | 15637150400849 | Moderne Pendelleuchte in Kuppelform – 29 cm, E27, mehrere Farben | `PHUH1HETBM+LSCY290BC` | yes |  |
+| 32 | Pendel | 15637141553489 | Moderne Schwarz Hanfseil-Pendelleuchte | `PHSH1HETYB+LSSS300BI` | yes |  |
+| 33 | Pendel | 15633309925713 | Pendelleuchte Schwarz Hanfseil Vintage E27 30cm Industrial | `PHHT1FBRBM+LSHM300HE` | yes |  |
+| 34 | Pendel | 15637151875409 | Retro Esstisch Pendelleuchte Glühbirne Retro seillampe | `PHUH1HETBM+LSFT220BC` | yes |  |
+| 35 | Pendel | 15637152137553 | Retro Hanfseil Schwarz Pendelleuchte & Hängelampe | `PHUH1HETBM+LSHM400HE` | yes |  |
+| 36 | Pendel | 15633236492625 | Retro Hängelampe Rot E27 Vintage Pendellampe Ø 32 cm | `ENC8725` | yes |  |
+| 37 | Pendel | 15633259725137 | Rustikale Pendelleuchte schwarz in Schirmform mit Seil Ø 22cm/E27 | `ENC1625` | yes |  |
+| 38 | Pendel | 15633261232465 | Rustikale Pendelleuchte Ø22xH27cm E27 Deckenlampe | `ENC1628` | yes |  |
+| 39 | Pendel | 15637142700369 | Schwarz Hängeleuchte im Vintage-Stil aus Hanfseil | `PHSH1HETYB+SCRN70BM+LSWD360BM` | yes |  |
+| 40 | Pendel | 15633307042129 | Vintage Hanfseil Pendelleuchte 2-Kopf Seillampe | `PHHR1DSTHE+LDSG125LOE2742PK` | yes |  |
+| 41 | Pendel | 15637153349969 | Vintage Hängelampe Käfig Hanf Seil Pendelleuchte 1m | `WCFRBM` | yes |  |
+| 42 | Pendel | 15637151220049 | Vintage Industrial Hanf-Metall Pendelleuchte | `PHUH1HETBM+LSDM220GS` | yes |  |
+| 43 | Pendel | 15637142143313 | Vintage Industrielle Pendelleuchte – Gebürstetes Kupfer Bauernhaus Deckenlampe | `PHSH1HETYB+SCRN70BC+LSWD360BC` | no |  |
+| 44 | Pendel | 15633298391377 | Vintage Pendelleuchte Hanfseil mit schwarzem Schirm | `ENC9717` | yes |  |
+| 45 | Pendel | 15637139128657 | Vintage Pendelleuchte mit Hanfseil & Metallschirm E27 29 cm | `PHSH1HETYB+LSCY290WH` | yes |  |
+| 46 | Pendel | 15633308778833 | Vintage Retro Hanfseil-Pendelleuchte – E27 Deckenlampe-Doppelseil,1 .5m Länge | `PHHR3DSTHE+LDSG125LOE2742PK` | yes |  |
+| 47 | Pendel | 15633260282193 | Vintage Rustikales Rot Ø22cm E27 Industrie Hängelampe | `ENC1626` | yes |  |
+| 48 | Pendel | 15633260642641 | Vintage Seil Hängelampe verstellbar Metall Lampenschirm Ø22cm | `ENC1627` | yes |  |
+| 49 | Pendel | 15633222402385 | Vintage Seil Pendelleuchte – Industrie Hängelampe Käfig Esstisch / w16cm / E27 | `CRSF100BM+WCRN3CBM` | yes | Set |
+| 50 | Pendel | 15637140734289 | Vintage Seil-Pendelleuchte E27 aus Hanfseil & Metall | `PHSH1HETYB+LSHM400HE` | yes |  |
+| 51 | Pendel | 15637135458641 | hanfseil hängelampen an einen anschluss | `PHSH1HETYB+LSCY290BI` | yes |  |
 
-| # | Type | Product ID | Title | In stock | Check |
-|---|---|---|---|---|---|
-| 1 | Decke | 15632948166993 | 2-flammige Industrial Pendelleuchte mit Flaschenzug & E27 | yes |  |
-| 2 | Decke | 15632969957713 | Industrie 3 Flammig Seilzug Pendelleuchte Verstellbar | yes |  |
-| 3 | Decke | 15632977297745 | Vintage Flaschenzug Pendelleuchte E27 Industrial Hängelampe | yes |  |
-| 4 | Pendel | 15633269752145 | Höhenverstellbare Pendelleuchte – Vintage Seilzug Hängelampe / Ø32cm / E27 | yes |  |
-| 5 | Pendel | 15633270735185 | Höhenverstellbare Vintage Pendelleuchte mit Flaschenzug | yes |  |
-| 6 | Pendel | 15633268179281 | Riemenscheibe Pendelleuchte Schwarz 2m Verstellbares Kabel | yes |  |
-| 7 | Pendel | 15633276404049 | Rote Pendelleuchte Flaschenzug Design–2m Kabel | yes |  |
-| 8 | Pendel | 15633263821137 | Vintage Hängelampe mit Gegengewicht – Industrie Pulley Leuchte / Ø21cm / E27 | yes |  |
-| 9 | Pendel | 15633284464977 | Vintage Hängelampe Schwarz Käfig Seilzug E27 2 m Kabel | yes |  |
-| 10 | Pendel | 15633262936401 | Vintage Pendelleuchte Flaschenzug Höhenverstellbare | yes |  |
+### Flaschenzug-Pendelleuchten (`pendel-flaschenzug`): 10 products
 
-### Mehrflammig: 56 products (51 in stock)
+| # | Type | Product ID | Title | SKU (1st variant) | In stock | Set/Pack |
+|---|---|---|---|---|---|---|
+| 1 | Decke | 15632948166993 | 2-flammige Industrial Pendelleuchte mit Flaschenzug & E27 | `ENC2052` | yes |  |
+| 2 | Decke | 15632969957713 | Industrie 3 Flammig Seilzug Pendelleuchte Verstellbar | `ENC4590` | yes |  |
+| 3 | Decke | 15632977297745 | Vintage Flaschenzug Pendelleuchte E27 Industrial Hängelampe | `ENC8907` | yes |  |
+| 4 | Pendel | 15633269752145 | Höhenverstellbare Pendelleuchte – Vintage Seilzug Hängelampe / Ø32cm / E27 | `ENC4431` | yes |  |
+| 5 | Pendel | 15633270735185 | Höhenverstellbare Vintage Pendelleuchte mit Flaschenzug | `ENC4932` | yes |  |
+| 6 | Pendel | 15633268179281 | Riemenscheibe Pendelleuchte Schwarz 2m Verstellbares Kabel | `ENC4032` | yes |  |
+| 7 | Pendel | 15633276404049 | Rote Pendelleuchte Flaschenzug Design–2m Kabel | `ENC5992` | yes |  |
+| 8 | Pendel | 15633284464977 | Vintage Hängelampe Schwarz Käfig Seilzug E27 2 m Kabel | `ENC8131` | yes |  |
+| 9 | Pendel | 15633263821137 | Vintage Hängelampe mit Gegengewicht – Industrie Pulley Leuchte / Ø21cm / E27 | `ENC5993` | yes |  |
+| 10 | Pendel | 15633262936401 | Vintage Pendelleuchte Flaschenzug Höhenverstellbare | `ENC2016` | yes |  |
 
-| # | Type | Product ID | Title | In stock | Check |
-|---|---|---|---|---|---|
-| 1 | Pendel | 15633136779601 | 3 flammig Scheunen Pendelleuchte höhenverstellbar Metall Lampenschirm | yes |  |
-| 2 | Pendel | 15633138319697 | 3 flammige Hängelampe Wohnwagen | yes |  |
-| 3 | Pendel | 15633135141201 | 3 flammige Pendelleuchte Kücheninsel Kegel kupferfarbene | yes |  |
-| 4 | Pendel | 15633245045073 | 3 flammige Retro Birnen Käfigleuchte – Vintage Kaskaden Pendelleuchte / E27 | yes |  |
-| 5 | Pendel | 15633243144529 | 3 flammige Stufenleuchte – Vintage Käfig Kaskade Pendelleuchte / E27 | yes |  |
-| 6 | Pendel | 15633251631441 | 3 Kopf Schwarz Quadratisch Drahtkäfig Pendelleuchte | yes |  |
-| 7 | Pendel | 15637144076625 | 3 lichtern industrielle schwarz mit goldenem Pendelleuchte / Billardtisch Lampe | yes |  |
-| 8 | Pendel | 15633142350161 | 3-flammig Hanfseil Hängelampe Landhausstil / Esstisch Pendelleuchte E27 | yes |  |
-| 9 | Pendel | 15633133404497 | 3-flammige Balken Pendelleuchte – Vintage Trichter Esstisch / Ø22cm / E27 | yes |  |
-| 10 | Pendel | 15633255792977 | 3-flammige Hängelampe Vintage Bunte Pendelleuchte | no |  |
-| 11 | Pendel | 15633273127249 | 3-flammige Hängelampe – Vintage Dezentrale Pendelleuchte / Ø22cm / E27 | yes | dezentral (Kabel über Haken) |
-| 12 | Pendel | 15633244520785 | 3-flammige Kaskaden Pendelleuchte – Vintage Tropfen Hängelampe / Ø 16cm / E27 | yes |  |
-| 13 | Pendel | 15633136025937 | 3-flammige Pendelleuchte Grünes Messing Kücheninsel | yes |  |
-| 14 | Pendel | 15637152792913 | 3-flammige Rohr Pendelleuchte – Vintage Industrie Billardlampe / Ø22cm / E27 | yes |  |
-| 15 | Pendel | 15633248256337 | 3-flammige Vintage Pendelleuchte Schwarz Höhenverstellbar | yes |  |
-| 16 | Pendel | 15633253138769 | 3-Leuchter Retro Style Pendelleuchte (Rustikales Rot Kupfer) | no |  |
-| 17 | Pendel | 15633132781905 | 3-Licht Pendelleuchte Industrielle Hängelampe Schwarzer | yes |  |
-| 18 | Pendel | 15633250615633 | 3-Wege Glas Hängelampe für Wohn & Esszimmer - Modern - Pendelleuchte | yes |  |
-| 19 | Pendel | 15633133732177 | 3er Balken pendelleuchte Individuelle Höhenverstellung | no |  |
-| 20 | Pendel | 15633267392849 | 5 Flammige Octopus Pendelleuchte Mix-Schirm Schwarz E27 | yes |  |
-| 21 | Pendel | 15633268932945 | 5 Leuchten Oktopus Kabel Pendelleuchte Mehrfarbig | yes |  |
-| 22 | Pendel | 15633280401745 | Dreiflammig Pendelleuchte Mit Harbour Schirm | yes |  |
-| 23 | Pendel | 15633279123793 | Dreiflammige Heritage Kücheninsel Pendelleuchte | yes |  |
-| 24 | Pendel | 15633266540881 | E27 Hängeleuchte 3 flammig Höhenverstellbar | yes |  |
-| 25 | Pendel | 15633282138449 | E27 Pendelleuchte 3 Flammig Vintage Metall | yes |  |
-| 26 | Pendel | 15633173905745 | Gestufte Pendelleuchte Schwarz Metall Käfig / 1, 3-flammige landhaus lampen | yes |  |
-| 27 | Pendel | 15633305567569 | Gestufte Pendelleuchte – Industrie Vintage Hängelampe Küche / Ø29cm / E27 | yes |  |
-| 28 | Pendel | 15633274437969 | Industrial Pendelleuchte Schwarz 1 / 3-flammig | yes |  |
-| 29 | Pendel | 15633258348881 | Industrielampe 3 flammig Pendelleuchte I Ø22cm Deckenleuchte | yes |  |
-| 30 | Pendel | 15633247207761 | Industriell 3-flammige Cluster Pendelleuchte mit Verstellbarem Kabel | yes |  |
-| 31 | Pendel | 15633139433809 | Industrielle 3-flammige Pendelleuchte für die Küche | yes |  |
-| 32 | Pendel | 15633144709457 | Industrielle Loft-Deckenleuchte aus Metall mit 3 Leuchten | yes |  |
-| 33 | Pendel | 15633262215505 | Industrielle Retro 3-Kopf Vintage Runde Basis Pendelleuchte Deckenleuchte | yes |  |
-| 34 | Pendel | 15637152956753 | Ketten Hängelampe 3-flammig – Vintage Industrie Billardlampe / Ø21cm / E27 | yes |  |
-| 35 | Pendel | 15633142939985 | Kombüse Tauwerk Pendel 3-flammig – Vintage Hanfseil Lampe / Ø22cm / E27 | yes |  |
-| 36 | Pendel | 15633253859665 | Kupfer Kaskadenleuchte 3-flammig – Vintage Trichter Pendel / Ø 22cm / E27 | yes |  |
-| 37 | Pendel | 15633133076817 | Moderne 3 Kopf Schwarze Pendelleuchte für Esszimmer & Küche | yes |  |
-| 38 | Pendel | 15633254711633 | Moderne 3-Wege-Deckenpendelleuchte Cluster-Leuchte im schwarzen | yes |  |
-| 39 | Pendel | 15633252450641 | Moderne Schwarze 3 Kopf Pendelleuchte mit Verstellbarem Kabel | yes |  |
-| 40 | Pendel | 15633242653009 | Modernes Drahtkäfig 3Wege Pendelleuchten Set in Schwarz | yes |  |
-| 41 | Pendel | 15633138876753 | Pendelleuchte 3 Flammig Hängelampen Schwarz Käfig Lampenschirm | yes |  |
-| 42 | Pendel | 15633143759185 | Pendelleuchte 3 flammige glas geriffelt / K9 Kristall Hängelampe / E27 | yes |  |
-| 43 | Pendel | 15637153022289 | Pendelleuchte 3-flammig lampe rohr Hängelampen schwarz | yes |  |
-| 44 | Pendel | 15633143365969 | Pendelleuchte Deckenleuchte Hängeleuchte E27 3 flammig | yes |  |
-| 45 | Pendel | 15633259495761 | Pendelleuchte Esstisch 3 Flammig E27 Vintage Hängelampe | yes |  |
-| 46 | Pendel | 15633256939857 | Pendelleuchte für esszimmer ,Chrom, Kegel ,3-flammig ,E27 | yes |  |
-| 47 | Pendel | 15633246323025 | Retro 3-flammige Vintage Pendelleuchte Käfig Design E27 | yes |  |
-| 48 | Pendel | 15633134682449 | Retro Pendelleuchte-3-Kopf Metall Deckenleuchte | no |  |
-| 49 | Pendel | 15633141203281 | Schwarz Draht Rechteck Basis 3 Kopf Pendelleuchte Befestigung | yes |  |
-| 50 | Pendel | 15633249730897 | Schwarz pendelleuchte 3-flammig - Vintage E27 LED | yes |  |
-| 51 | Pendel | 15633249075537 | schwarz-weiße innen Pendelleuchte Shades 3 Head E27 Lampensockel | yes |  |
-| 52 | Pendel | 15633140384081 | Vintage Balkenleuchte mit Schalter – 3 flammige Hängelampe / Ø22cm / E27 | no |  |
-| 53 | Pendel | 15633307042129 | Vintage Hanfseil Pendelleuchte 2-Kopf Seillampe | yes |  |
-| 54 | Pendel | 15633219584337 | Vintage Industrie 3-Wege Deckenpendelleuchte Metall Retro Loft Hang Lampenschirm | yes |  |
-| 55 | Pendel | 15633257627985 | Vintage Pendelleuchte 2 Kopf Deckenleuchte Hängelampe | yes |  |
-| 56 | Pendel | 15633276043601 | Vintage Pendelleuchten 3-flammig retro lampen | yes |  |
+### Mehrflammige Pendelleuchten (`pendel-mehrflammig`): 65 products
 
-### Einzel: 215 products (198 in stock)
+| # | Type | Product ID | Title | SKU (1st variant) | In stock | Set/Pack |
+|---|---|---|---|---|---|---|
+| 1 | Pendel | 15633251631441 | 3 Kopf Schwarz Quadratisch Drahtkäfig Pendelleuchte | `CRSF2003BM+WCSC1BM3PK` | yes |  |
+| 2 | Pendel | 15633136779601 | 3 flammig Scheunen Pendelleuchte höhenverstellbar Metall Lampenschirm | `CRFF500BM+PHSH1PBRYB3PK+SCRN70BM3PK+LSTF` | yes |  |
+| 3 | Pendel | 15633138319697 | 3 flammige Hängelampe Wohnwagen | `CRFF500BM+PHSH1PBRYB3PK+WCBLBM3PK` | yes |  |
+| 4 | Pendel | 15633135141201 | 3 flammige Pendelleuchte Kücheninsel Kegel kupferfarbene | `CRFF500BM+PHSH1PBRYB3PK+SCRN70BM3PK+LSFT` | yes |  |
+| 5 | Pendel | 15633245045073 | 3 flammige Retro Birnen Käfigleuchte – Vintage Kaskaden Pendelleuchte / E27 | `CRSF2003BM+PHSH1PBRBM3PK+WCVCBM3PK` | yes |  |
+| 6 | Pendel | 15633243144529 | 3 flammige Stufenleuchte – Vintage Käfig Kaskade Pendelleuchte / E27 | `CRSF2003BM+PHHT1PBRBM3PK+WCFWROBM3PK` | yes |  |
+| 7 | Pendel | 15633253138769 | 3-Leuchter Retro Style Pendelleuchte (Rustikales Rot Kupfer) | `CRSF2003CO+LSGW200RR3PK` | no |  |
+| 8 | Pendel | 15633132781905 | 3-Licht Pendelleuchte Industrielle Hängelampe Schwarzer | `CRFF500BM+PHCH1BMRBM3PK+LSCY210BG3PK+ICS` | yes |  |
+| 9 | Pendel | 15633250615633 | 3-Wege Glas Hängelampe für Wohn & Esszimmer - Modern - Pendelleuchte | `CRSF2003BM+WCCY1ROBM3PK+LDMT130E2743PK` | yes |  |
+| 10 | Pendel | 15633142350161 | 3-flammig Hanfseil Hängelampe Landhausstil / Esstisch Pendelleuchte E27 | `CRFF500BM+PHUH1HETBM3PK+LSFT220BL3PK` | yes |  |
+| 11 | Pendel | 15633133404497 | 3-flammige Balken Pendelleuchte – Vintage Trichter Esstisch / Ø22cm / E27 | `ENC616` | yes |  |
+| 12 | Pendel | 15633255792977 | 3-flammige Hängelampe Vintage Bunte Pendelleuchte | `CRSF2003GB+PHMU1PBRGB3PK+LSDM220GB3PK` | no |  |
+| 13 | Pendel | 15633244520785 | 3-flammige Kaskaden Pendelleuchte – Vintage Tropfen Hängelampe / Ø 16cm / E27 | `ENC7806` | yes |  |
+| 14 | Pendel | 15633136025937 | 3-flammige Pendelleuchte Grünes Messing Kücheninsel | `CRFF500BM+PHSH1PBRYB3PK+SCRN70BM3PK+LSFT` | yes |  |
+| 15 | Pendel | 15637152792913 | 3-flammige Rohr Pendelleuchte – Vintage Industrie Billardlampe / Ø22cm / E27 | `PLADBC+ICST64E273PK` | yes |  |
+| 16 | Pendel | 15633248256337 | 3-flammige Vintage Pendelleuchte Schwarz Höhenverstellbar | `CRSF2003BM+PHTT1PBR5BM3PK+WCMVBM3PK` | yes |  |
+| 17 | Pendel | 15633133732177 | 3er Balken pendelleuchte Individuelle Höhenverstellung | `CRFF500BM+PHMU1PBRFG3PK+LSDM220FG3PK` | no |  |
+| 18 | Pendel | 15633242325329 | Anhängerlampe Kit 3-Kopf Deckenlampe Hängeleuchte | `CRSF2003BM+PHCH1BMRBM3PK+WCB1BM3PK` | yes |  |
+| 19 | Pendel | 15633256251729 | Dimmbar: E27 Hängelampe Schwarz für Bar/Küche | `ENC100` | yes |  |
+| 20 | Pendel | 15633279123793 | Dreiflammige Heritage Kücheninsel Pendelleuchte | `ENC6967` | yes |  |
+| 21 | Pendel | 15633266540881 | E27 Hängeleuchte 3 flammig Höhenverstellbar | `ENC3243` | yes |  |
+| 22 | Pendel | 15633282138449 | E27 Pendelleuchte 3 Flammig Vintage Metall | `ENC7441` | yes |  |
+| 23 | Pendel | 15633173905745 | Gestufte Pendelleuchte Schwarz Metall Käfig / 1, 3-flammige landhaus lampen | `CRSF100BM+PHHT1PBRBM+WCB1BM` | yes |  |
+| 24 | Pendel | 15633303896401 | Hanfseil Hängelampe – Vintage 2m Seil Doppelkopf Pendelhalter E27 | `PHDH1HETHE+ICST64E272PK` | yes |  |
+| 25 | Pendel | 15633274437969 | Industrial Pendelleuchte Schwarz 1 / 3-flammig | `ENC601` | yes |  |
+| 26 | Pendel | 15633243832657 | Industrial Pendelleuchte mit Drahtkäfig Schirm | `CRSF2003BM+PHHT1PBRBM3PK+WCWDBM3PK` | yes |  |
+| 27 | Pendel | 15633132650833 | Industrie Pendelleuchte Schwarz Zylinder Käfig E27 | `CRFF500BM+PHHT1PBRBM3PK+WCLDBM3PK` | yes |  |
+| 28 | Pendel | 15633258348881 | Industrielampe 3 flammig Pendelleuchte I Ø22cm Deckenleuchte | `ENC1112` | yes |  |
+| 29 | Pendel | 15633247207761 | Industriell 3-flammige Cluster Pendelleuchte mit Verstellbarem Kabel | `CRSF2003BM+PHSQ1PBRYB3PK+WCDTBL3PK` | yes |  |
+| 30 | Pendel | 15633139433809 | Industrielle 3-flammige Pendelleuchte für die Küche | `CRFF500BM+PHSH1PBRYB3PK+WCLNBM3PK` | yes |  |
+| 31 | Pendel | 15633144709457 | Industrielle Loft-Deckenleuchte aus Metall mit 3 Leuchten | `CRFF500BM+WCTC1BM3PK` | yes |  |
+| 32 | Pendel | 15633262215505 | Industrielle Retro 3-Kopf Vintage Runde Basis Pendelleuchte Deckenleuchte | `ENC173` | yes |  |
+| 33 | Pendel | 15637152956753 | Ketten Hängelampe 3-flammig – Vintage Industrie Billardlampe / Ø21cm / E27 | `PLADBC+LSDO210BC3PK+ICST64E273PK` | yes |  |
+| 34 | Pendel | 15633142939985 | Kombüse Tauwerk Pendel 3-flammig – Vintage Hanfseil Lampe / Ø22cm / E27 | `CRFF500BM+PHUH1HETBM3PK+LSFT220GS3PK` | yes |  |
+| 35 | Pendel | 15633253859665 | Kupfer Kaskadenleuchte 3-flammig – Vintage Trichter Pendel / Ø 22cm / E27 | `CRSF2003CO+PHCHPBRCO3PK+SCRN70CO3PK+LSFT` | yes |  |
+| 36 | Pendel | 15633264574801 | Lampenschirm weiß – ideal für Küche oder Esszimmer | `ENC289` | yes |  |
+| 37 | Pendel | 15633133928785 | Mehrfachsteckdosen Hängelampen Satin Nickel decken-lampe | `CRFF500BM+PHMU1PBRSN3PK+LSDM220SN3PK` | no |  |
+| 38 | Pendel | 15633133076817 | Moderne 3 Kopf Schwarze Pendelleuchte für Esszimmer & Küche | `ENC1800` | yes |  |
+| 39 | Pendel | 15633254711633 | Moderne 3-Wege-Deckenpendelleuchte Cluster-Leuchte im schwarzen | `CRSF2003CO+PHHN1PBRCO3PK+LSDO210BM3PK` | yes |  |
+| 40 | Pendel | 15633252450641 | Moderne Schwarze 3 Kopf Pendelleuchte mit Verstellbarem Kabel | `CRSF2003BM+WCTC1BM3PK` | yes |  |
+| 41 | Pendel | 15633242653009 | Modernes Drahtkäfig 3Wege Pendelleuchten Set in Schwarz | `CRSF2003BM+PHHT1PBRBM3PK+WCDCBM3PK` | yes |  |
+| 42 | Pendel | 15633138876753 | Pendelleuchte 3 Flammig Hängelampen Schwarz Käfig Lampenschirm | `CRFF500BM+PHSH1PBRYB3PK+WCDCBM3PK` | yes |  |
+| 43 | Pendel | 15633143759185 | Pendelleuchte 3 flammige glas geriffelt / K9 Kristall Hängelampe / E27 | `CRFF500BM+WCCY1ROCH3PK+LDMT130E2743PK` | yes |  |
+| 44 | Pendel | 15637153022289 | Pendelleuchte 3-flammig lampe rohr Hängelampen schwarz | `PLADBM+LSTF40BG3PK` | yes |  |
+| 45 | Pendel | 15633143365969 | Pendelleuchte Deckenleuchte Hängeleuchte E27 3 flammig | `CRFF500BM+PHUP1PBRBM3PK+LSDO210BM3PK` | yes |  |
+| 46 | Pendel | 15633237606737 | Pendelleuchte Doppelfassung / Chrom / Verstellbares Kabel | `CRSF1202CH+PHTT1PCRCH2PK` | yes |  |
+| 47 | Pendel | 15633259495761 | Pendelleuchte Esstisch 3 Flammig E27 Vintage Hängelampe | `ENC1392` | yes |  |
+| 48 | Pendel | 15633296654673 | Pendelleuchte Industrial Metall Kegelschirm | `ENC9526` | yes |  |
+| 49 | Pendel | 15633256939857 | Pendelleuchte für esszimmer ,Chrom, Kegel ,3-flammig ,E27 | `ENC594` | yes |  |
+| 50 | Pendel | 15633246323025 | Retro 3-flammige Vintage Pendelleuchte Käfig Design E27 | `CRSF2003BM+PHSH1PBRYB3PK+WCDCBM3PK` | yes |  |
+| 51 | Pendel | 15633241801041 | Retro Flush 3 way Decken pendelleuchte für esszimmer | `CRSF2003BM+LHNSE27BY3PK+ICST64E273PK` | yes |  |
+| 52 | Pendel | 15633245503825 | Retro Industrial Style 3 Way Deckenlampenschirm Hängependelleuchten | `CRSF2003BM+PHSH1PBRYB3PK+SCRN70BM3PK+LSO` | yes |  |
+| 53 | Pendel | 15633134682449 | Retro Pendelleuchte-3-Kopf Metall Deckenleuchte | `CRFF500BM+PHOP1PBRBM3PK+LSDO210BM3PK` | no |  |
+| 54 | Pendel | 15633141203281 | Schwarz Draht Rechteck Basis 3 Kopf Pendelleuchte Befestigung | `CRFF500BM+PHTT1PBR5BM3PK+WCMVBM3PK` | yes |  |
+| 55 | Pendel | 15633249730897 | Schwarz pendelleuchte 3-flammig - Vintage E27 LED | `CRSF2003BM+WCBCBM3PK` | yes |  |
+| 56 | Pendel | 15633140384081 | Vintage Balkenleuchte mit Schalter – 3 flammige Hängelampe / Ø22cm / E27 | `CRFF500BM+PHSW1PBRBM3PK+LSFT220BL3PK` | no |  |
+| 57 | Pendel | 15633238065489 | Vintage E27 Lampenfassung mit Textilkabel & Deckenrose Fur Pendelleuchte | `CRSF1203CH+PHTT1PCRCH3PK` | yes |  |
+| 58 | Pendel | 15633307042129 | Vintage Hanfseil Pendelleuchte 2-Kopf Seillampe | `PHHR1DSTHE+LDSG125LOE2742PK` | yes |  |
+| 59 | Pendel | 15633134289233 | Vintage Industrial Retro 3-fach Decken Pendelleuchte | `CRFF500BM+PHNW1RRR3PK` | no |  |
+| 60 | Pendel | 15633219584337 | Vintage Industrie 3-Wege Deckenpendelleuchte Metall Retro Loft Hang Lampenschirm | `CRSF2003BM+PHSW1PBRBM3PK+LSFT220BM3PK` | yes |  |
+| 61 | Pendel | 15633276043601 | Vintage Pendelleuchten 3-flammig retro lampen | `ENC590` | yes |  |
+| 62 | Pendel | 15633308778833 | Vintage Retro Hanfseil-Pendelleuchte – E27 Deckenlampe-Doppelseil,1 .5m Länge | `PHHR3DSTHE+LDSG125LOE2742PK` | yes |  |
+| 63 | Pendel | 15633144349009 | Vintage Würfel-Pendelleuchte Schwarz Hängelampe | `CRFF500BM+WCSC1BM3PK` | yes |  |
+| 64 | Pendel | 15633137271121 | Vintage schwarz Farbe neue Hängelampe pendelleuchte höhenverstellbar 3 Weg | `CRFF500BM+PHSH1PBRYB3PK+SCRN70BM3PK+LSUL` | yes |  |
+| 65 | Pendel | 15633249075537 | schwarz-weiße innen Pendelleuchte Shades 3 Head E27 Lampensockel | `CRSF2003BM+PHUP1PBRBM3PK+LSDO210BI3PK` | yes |  |
 
-| # | Type | Product ID | Title | In stock | Check |
-|---|---|---|---|---|---|
-| 1 | Pendel | 15633166467409 | 1m Industrielle Nautical Marine Kordel Pendelleuchte Kette | no |  |
-| 2 | Pendel | 15633283121489 | 2er Set Boho Hängeleuchten aus Hanfseil Pendellampen | yes | Set/Pack |
-| 3 | Pendel | 15633147298129 | 2er Set Werkstattpendel Vintage – Industrie Hängelampe Küche / Ø29cm / E27 | yes | Set/Pack |
-| 4 | Pendel | 15633225023825 | 3 Stück Vintage Retro Pendelleuchte Deckenleuchte E27 | yes | Set/Pack |
-| 5 | Pendel | 15633289249105 | 3er Hängelampe Schwarz innen Gold / Billardtisch Lampe | yes | Set/Pack |
-| 6 | Pendel | 15633277026641 | 3er Set Hängelampe Emaille Look – Vintage Industrie Pendelleuchte / Ø29cm / E27 | yes | Set/Pack |
-| 7 | Pendel | 15633275617617 | 3er set Retro einzel Pendelleuchten für Billardtische | yes | Set/Pack |
-| 8 | Pendel | 15633224434001 | 3er Set Zylinder Pendelleuchte – Modern Loft Lochblech Hängelampe / E27 | yes | Set/Pack |
-| 9 | Pendel | 15633225810257 | 5 Stück Pendelleuchte E27 Vintage DIY Hängeleuchte | yes | Set/Pack |
-| 10 | Pendel | 15633164337489 | Antik Kupfer Pendelleuchte Halbkugel Retro Stil E27 | yes |  |
-| 11 | Pendel | 15637131428177 | Beat Style Long Pendelleuchte LED grauer Lampenschirm | yes |  |
-| 12 | Pendel | 15633157652817 | Blaue Deckenpendelleuchte aus Metall - Industrie Design E27 | yes |  |
-| 13 | Pendel | 15637149057361 | Boho Hanfseil Pendelleuchte – Vintage Drahtkäfig Hängelampe / E27 | yes |  |
-| 14 | Pendel | 15633211523409 | Buntes Pendelleuchten-Set mehrere Stile im Industrie Design 2m | yes | Set/Pack |
-| 15 | Pendel | 15633232396625 | Deckenleuchte Industrial Rustikaler Metalllampenschirm Einbauleuchte | yes |  |
-| 16 | Pendel | 15637129888081 | Deckenpendelleuchte Schwarz mit Lampenschirm Industrie | no |  |
-| 17 | Pendel | 15633235444049 | Design-Hängelampe weiß Drahtkäfig Ø 20 cm für barlampen | no |  |
-| 18 | Pendel | 15633256251729 | Dimmbar: E27 Hängelampe Schwarz für Bar/Küche | yes |  |
-| 19 | Pendel | 15637135950161 | E27 Black Dome Metal Pendant Light with 100cm Hemp Rope | yes |  |
-| 20 | Pendel | 15633302159697 | E27 Vintage Pendellampe – 2m Kabel, schwarz, flexibel | yes |  |
-| 21 | Pendel | 15633193140561 | Esszimmer pendelleuchten / Kuppel / gelb / Ø 29 cm | yes |  |
-| 22 | Pendel | 15633207329105 | Flache Industrial Hängelampe Ø22cm Schwarz E27 Vintage | yes |  |
-| 23 | Pendel | 15633155850577 | Gelb Pendelleuchte, Moderne Hängelampe, Vintage Retro Lampe | yes |  |
-| 24 | Pendel | 15633173905745 | Gestufte Pendelleuchte Schwarz Metall Käfig / 1, 3-flammige landhaus lampen | yes |  |
-| 25 | Pendel | 15633153818961 | Grau Pendelleuchte & Hangelampen mit Schirm Ø 29cm/E27 | yes |  |
-| 26 | Pendel | 15633153327441 | Grün Messing Pendelleuchte & Hangelampen Mit Schirm Ø 29cm | yes |  |
-| 27 | Pendel | 15633153589585 | Grüne Pendelleuchte 29cm E27 / Vintage Hängelampe für Esszimmer | yes |  |
-| 28 | Pendel | 15637134901585 | Gutsherrenlampe Seil – Industrie Vintage Pendelleuchte Kücheninsel / Ø 29cm | yes |  |
-| 29 | Pendel | 15633152868689 | Gutsherrenleuchte Chrom – Vintage Industrie Pendelleuchte Tresen / Ø29cm / E27 | yes |  |
-| 30 | Pendel | 15637152268625 | Hanfseil Gastro Hängeleuchten Harbour Lampenschirm Ø 30cm | yes |  |
-| 31 | Pendel | 15637137359185 | Hanfseil Grun Pendelleuchte Hängelampe Kuppelschirm Ø 30cm | yes |  |
-| 32 | Pendel | 15637135458641 | hanfseil hängelampen an einen anschluss | yes |  |
-| 33 | Pendel | 15637152661841 | Hanfseil Käfig Pendelleuchte Ø30cm / Dezentrale Industrie Esstischlampe E27 | yes |  |
-| 34 | Pendel | 15633261625681 | Hanfseil lampe im gebürstet silber esstisch hängelampen | yes |  |
-| 35 | Pendel | 15637144863057 | Hanfseil Pendelleuchte Schwarz / E27 Landhausstil Vintage Hängelampe Ø29cm | yes |  |
-| 36 | Pendel | 15637150761297 | Hanfseil Pendelleuchte Vintage Rot / Rustikale Retro Hängelampe | yes |  |
-| 37 | Pendel | 15637140111697 | Hanfseil Pendelleuchte Ø30cm Höhenverstellbar | yes |  |
-| 38 | Pendel | 15637143847249 | hangeleuchte schwarz gold metall Ø 32cm E27 | yes |  |
-| 39 | Pendel | 15633209557329 | Hängelampe in Blütenform – Vintage Industrie Pendelleuchte / Ø 22cm / E27 | yes |  |
-| 40 | Pendel | 15637148205393 | Hängelampe Vintage Landhausstil, E27 rustikale Hanfseillampe | yes |  |
-| 41 | Pendel | 15633291510097 | Hängelampe über theke mit pendelleuchte kabel | yes |  |
-| 42 | Pendel | 15633192223057 | Hängelampen grün /Metall /Ø 29 cm / lampen kinderzimmer | yes |  |
-| 43 | Pendel | 15633205395793 | Hängelampen schwarz/ Metall/ Kegelform/ Ø 18 cm/ flurlampen | yes |  |
-| 44 | Pendel | 15637138473297 | Hängeleuchte industrielle Hanfseil Metallkuppelschirm | yes |  |
-| 45 | Pendel | 15637137785169 | Hängeleuchte industrielle Hanfseil Metallkuppelschirm | yes |  |
-| 46 | Pendel | 15637138014545 | Hängeleuchte industrielle Hanfseil Metallkuppelschirm | yes |  |
-| 47 | Pendel | 15637135688017 | Hängeleuchte industrielle Hanfseil Metallkuppelschirm | yes |  |
-| 48 | Pendel | 15633206608209 | Hängende Lampe Für Gartenhaus Innen | yes |  |
-| 49 | Pendel | 15633269752145 | Höhenverstellbare Pendelleuchte – Vintage Seilzug Hängelampe / Ø32cm / E27 | yes |  |
-| 50 | Pendel | 15633270735185 | Höhenverstellbare Vintage Pendelleuchte mit Flaschenzug | yes |  |
-| 51 | Pendel | 15633234592081 | Industrial Deckenleuchte mit rustikalem Metalllampenschirm | yes |  |
-| 52 | Pendel | 15633233772881 | Industrial Deckenleuchte Vintage Hängelampe Metall Käfig Pendelleuchte | no |  |
-| 53 | Pendel | 15637139652945 | Industrial Hanfseil Pendelleuchte Mit E27 Deckenlampe | yes |  |
-| 54 | Pendel | 15633226760529 | Industrial Käfig-Hängelampe Pendelleuchten | yes |  |
-| 55 | Pendel | 15633285415249 | Industrial Loft Pendelleuchte | yes |  |
-| 56 | Pendel | 15633202315601 | Industrial Loft Pendelleuchte 22cm Metall Design bunte | yes |  |
-| 57 | Pendel | 15633146347857 | Industrial Pendelleuchte 24cm Höhenverstellbar | yes |  |
-| 58 | Pendel | 15633210474833 | Industrial Pendelleuchte Diamant Käfig E27 Hängelampe Metall | yes |  |
-| 59 | Pendel | 15633155359057 | Industrial Pendelleuchte Metall Ø 29 cm E27 Hängelampe | yes |  |
-| 60 | Pendel | 15633243832657 | Industrial Pendelleuchte mit Drahtkäfig Schirm | yes |  |
-| 61 | Pendel | 15633160241489 | Industrial Pendelleuchte Nickel Modern küchenlampe decke | yes |  |
-| 62 | Pendel | 15633274437969 | Industrial Pendelleuchte Schwarz 1 / 3-flammig | yes |  |
-| 63 | Pendel | 15633213227345 | Industrial Pendelleuchte Vintage E27 – Ø 36 cm Metallschirm | yes |  |
-| 64 | Pendel | 15633160733009 | Industrial Schwarz Pendelleuchte E27 Metall 36cm Schirm | yes |  |
-| 65 | Pendel | 15633152737617 | Industrie Fabrikpendelleuchte Ø 29cm Retro Hängeleuchte | yes |  |
-| 66 | Pendel | 15637152399697 | Industrie Käfig Pendelleuchte Hanfseil Gastronomie | yes |  |
-| 67 | Pendel | 15633151197521 | Industrie Pendelleuchte & Hangelampen mit Schirm Ø 29cm | yes |  |
-| 68 | Pendel | 15633155555665 | Industrie Pendelleuchte Metall Weiß / Ø29cm Schirm / E27 Fassung | yes |  |
-| 69 | Pendel | 15633218765137 | Industrie Pendelleuchte mit Drehschalter – E27 Retro Bunte Küchenlampe | yes |  |
-| 70 | Pendel | 15637136900433 | Industrie Pendelleuchte Mit Hanfseil Verstellbares Kabel | yes |  |
-| 71 | Pendel | 15633199923537 | Industrie Pendelleuchte moderne hängende Retro Lampe Deckenleuchten | yes |  |
-| 72 | Pendel | 15633178624337 | Industrie Pendelleuchte Schwarz Verstellbare Kabel Positionsleuchte E27 2m | yes |  |
-| 73 | Pendel | 15633132650833 | Industrie Pendelleuchte Schwarz Zylinder Käfig E27 | yes |  |
-| 74 | Pendel | 15633188520273 | Industrie Pendelleuchte Schwarz Ø 29cm | yes |  |
-| 75 | Pendel | 15633154244945 | Industrie Rot Pendelleuchte / Ø 29cm / E27 | yes |  |
-| 76 | Pendel | 15633198874961 | Industrie-Hängelampe Schwarz E27 Vintage Pendelleuchte | yes |  |
-| 77 | Pendel | 15633154015569 | Industrielle Decken-Hängeleuchte mit Metallschirm | yes |  |
-| 78 | Pendel | 15633132323153 | Industrielle Deckenleuchte Unterputz Kupfer Retro Hängeleuchte | yes |  |
-| 79 | Pendel | 15633165156689 | Industrielle Deckenpendelleuchte Hängeleuchten | yes |  |
-| 80 | Pendel | 15637153513809 | Industrielle Lampe, Vintage-Loft-Hängeleuchte, Retro-Seil-Pendelleuchte | yes |  |
-| 81 | Pendel | 15637146861905 | Industrielle Maritim Hanfseil Pendelleuchte E27 | yes |  |
-| 82 | Pendel | 15633158177105 | Industrielle Pendelleuchte Mit Einstellbarer Höhe | yes |  |
-| 83 | Pendel | 15633149264209 | Industrielle Pendelleuchte mit Kupfer-Metallschirm | yes |  |
-| 84 | Pendel | 15633201168721 | Industrielle Pendelleuchten Vintage Lampen deckenleuchte | yes |  |
-| 85 | Pendel | 15633221550417 | Industrielle schwarze Draht Pendelleuchte Metall | yes |  |
-| 86 | Pendel | 15633150607697 | Industrielle schwarze Pendelleuchte im Vintage-Design | yes |  |
-| 87 | Pendel | 15633241375057 | Industrielle Vintage-LED-Pendelleuchte | yes |  |
-| 88 | Pendel | 15637153710417 | Industrielle Vintage-Pendelleuchte Hanfseil & Metallkäfig | yes |  |
-| 89 | Pendel | 15633228955985 | Industrieller Pendelleuchtenschirm – Vintage Loft Deckenlampenabdeckung in | yes |  |
-| 90 | Pendel | 15633308189009 | Knoten Hanfseil Pendelleuchte Einfaches Design / 1m & 2m | yes |  |
-| 91 | Pendel | 15633157390673 | Konische Pendelleuchte – Vintage Industrie Hängelampe Küchentresen / Ø 22cm | yes |  |
-| 92 | Pendel | 15633221779793 | Kuppel_Deckenleuchte Hängelampe Lampenschirm Pub Diner Schwarzlicht | yes |  |
-| 93 | Pendel | 15633264574801 | Lampenschirm weiß – ideal für Küche oder Esszimmer | yes |  |
-| 94 | Pendel | 15633170563409 | LED Hängelampe Home Deco Pendelleuchte Ø 32 cm / E27 | yes |  |
-| 95 | Pendel | 15633168073041 | Maritime Seil Pendelleuchte Hanfseil Trommel Käfig Schwarz / E27 | yes |  |
-| 96 | Pendel | 15633302651217 | Mehrfach Pendelleuchte Vintage Hängelampe verstellbarem | yes |  |
-| 97 | Pendel | 15633133928785 | Mehrfachsteckdosen Hängelampen Satin Nickel decken-lampe | no |  |
-| 98 | Pendel | 15633294066001 | Modern küchenlampe landhaus still | yes |  |
-| 99 | Pendel | 15633167090001 | Modern Pendelleuchte & Hangelampen mit Coolie Lampenschirm | yes |  |
-| 100 | Pendel | 15633236984145 | Moderne dezentrale Hängelampe einzeln / 2m buntem Textilkabel Pendel E27 | yes |  |
-| 101 | Pendel | 15633223975249 | Moderne Dreieck Drahtkorb Pendelleuchte Schwarz | yes |  |
-| 102 | Pendel | 15633163223377 | Moderne industrielle blaue Käfig-Hängelampe – E27-Deckenleuchte | yes |  |
-| 103 | Pendel | 15633129898321 | Moderne konische LED Aluminium Pendelleuchte/Industriebeleuchtung | yes |  |
-| 104 | Pendel | 15637153153361 | Moderne Kristall-Pendelleuchte E27 / K9 Glas | yes |  |
-| 105 | Pendel | 15633181311313 | Moderne Kupfer Pendelleuchte E27 - 95 cm Kabel verstellbar | yes |  |
-| 106 | Pendel | 15633130946897 | Moderne LED Pendelleuchte Zylinder Aluminium 28cm | yes |  |
-| 107 | Pendel | 15637150400849 | Moderne Pendelleuchte in Kuppelform – 29 cm, E27, mehrere Farben | yes |  |
-| 108 | Pendel | 15633182064977 | Moderne Pendelleuchte in Nickel satiniert / Kuppelschirm | yes |  |
-| 109 | Pendel | 15633191207249 | Moderne Pendelleuchte Kücheninsel Höhenverstellbar Ø 29cm | yes |  |
-| 110 | Pendel | 15633151951185 | Moderne Pendelleuchte mit orangefarbenem Stoffschirm – E27 | yes |  |
-| 111 | Pendel | 15633182949713 | Moderne Pendelleuchte schwarz Metall Hängelampe | yes |  |
-| 112 | Pendel | 15633283744081 | Moderne Pendelleuchte Schwarz-Gold – E27 Hängelampe mit Metallschirm | yes |  |
-| 113 | Pendel | 15633189273937 | Moderne Retro Loft Deckenlampenschirm hängende Pendelleuchten | yes |  |
-| 114 | Pendel | 15637141553489 | Moderne Schwarz Hanfseil-Pendelleuchte | yes |  |
-| 115 | Pendel | 15633217454417 | Moderne schwarze Pendelleuchte – E27, 95cm Kabel, Metall/PVC | yes |  |
-| 116 | Pendel | 15633130324305 | Moderne Zylindrische Pendelleuchte Schwarz Hängelampe | yes |  |
-| 117 | Pendel | 15633186521425 | Neu Moderne Hängelampe kabel beleuchtung | yes |  |
-| 118 | Pendel | 15633146610001 | Pendelleuchte Esstisch Hangelampen Ø 22cm MetallSchirm | yes |  |
-| 119 | Pendel | 15633169318225 | Pendelleuchte esstisch Hängelampe LED Pendelleuchte Pendellampe 240V | no |  |
-| 120 | Pendel | 15633196351825 | Pendelleuchte Industrial für Zuhause und Café | yes |  |
-| 121 | Pendel | 15633296654673 | Pendelleuchte Industrial Metall Kegelschirm | yes |  |
-| 122 | Pendel | 15633187176785 | Pendelleuchte Kücheninsel Höhenverstellbare / Ø 29 cm | yes |  |
-| 123 | Pendel | 15633130750289 | Pendelleuchte röhre schwarz , gold / Ø30cm / bar lampe | yes |  |
-| 124 | Pendel | 15633309925713 | Pendelleuchte Schwarz Hanfseil Vintage E27 30cm Industrial | yes |  |
-| 125 | Pendel | 15633301766481 | Pendelleuchte Schwarz Vintage Ø 30cm / 21cm | yes |  |
-| 126 | Pendel | 15633216143697 | Pendelleuchte Schwarz Ø 21cm / Lampenschirm Decke Hängelampe | yes |  |
-| 127 | Pendel | 15633223287121 | Pendelleuchte Würfel mit Metall Käfig E27 Fassung | yes |  |
-| 128 | Pendel | 15637143519569 | Pendelleuchten kinderzimmer/Metall/Ø 29 cm/blaue lampen | yes |  |
-| 129 | Pendel | 15633150902609 | Pendelleuchten vintage, gebürstetes Silber ,Innenlampe | yes |  |
-| 130 | Pendel | 15633227907409 | Pendelleuchten-Set Retro Metall E27 Ø32cm | yes | Set/Pack |
-| 131 | Pendel | 15633240719697 | Retro Bistrolampe Esstisch – Industrie Loft Hängeleuchte / Ø29cm / E27 | yes |  |
-| 132 | Pendel | 15633159815505 | Retro Decken led pendelleuchten fur Schlafzimmer | yes |  |
-| 133 | Pendel | 15633271914833 | Retro Deckenlampe Vintage Pendelleuchte Hängelampe E27 / Ø 29cm | yes |  |
-| 134 | Pendel | 15637151875409 | Retro Esstisch Pendelleuchte Glühbirne Retro seillampe | yes |  |
-| 135 | Pendel | 15633241801041 | Retro Flush 3 way Decken pendelleuchte für esszimmer | yes |  |
-| 136 | Pendel | 15637152137553 | Retro Hanfseil Schwarz Pendelleuchte & Hängelampe | yes |  |
-| 137 | Pendel | 15633287840081 | Retro Hängelampe Esstisch Kupfer Gebürstet Kuppel E27 | yes |  |
-| 138 | Pendel | 15633195368785 | Retro hängelampe Harbour Lampenschirm pendelleuchte Ø 30cm | yes |  |
-| 139 | Pendel | 15633236492625 | Retro Hängelampe Rot E27 Vintage Pendellampe Ø 32 cm | yes |  |
-| 140 | Pendel | 15633147035985 | Retro Höhenverstellbar Pendelleuchte E27 Küchenlampe | yes |  |
-| 141 | Pendel | 15633172005201 | Retro Industrial Pendelleuchte mit 30cm Metall-Schirm | yes |  |
-| 142 | Pendel | 15633245503825 | Retro Industrial Style 3 Way Deckenlampenschirm Hängependelleuchten | yes |  |
-| 143 | Pendel | 15633183637841 | Retro Industrielle Pendelleuchte – Grüner Messing Deckenlampenschirm | no |  |
-| 144 | Pendel | 15633193926993 | Retro Moroccan Pendelleuchte Messing Gehämmert E27 | yes |  |
-| 145 | Pendel | 15633151590737 | Retro Pendelleuchte Blau Hangelampen / Ø 29cm / E27 | yes |  |
-| 146 | Pendel | 15637143224657 | Retro Pendelleuchte E27 Schwarz & Gold Industrial | yes |  |
-| 147 | Pendel | 15637130936657 | Retro Pendelleuchte Schwarz – E27, 95cm Kabel, Dimmbar, 60W | yes |  |
-| 148 | Pendel | 15633239736657 | Retro Verstellbar Pendelleuchten Ø 36 cm – Stilvoll Hangelampen | no |  |
-| 149 | Pendel | 15633154965841 | Retro-Industrie Pendelleuchte E27, Metall, Rustikales Rot, 95cm | yes |  |
-| 150 | Pendel | 15633208312145 | Retro-Pendelleuchte in verschiedenen Farben Ø 26cm | yes |  |
-| 151 | Pendel | 15633268179281 | Riemenscheibe Pendelleuchte Schwarz 2m Verstellbares Kabel | yes |  |
-| 152 | Pendel | 15633168662865 | Rosa Pendelleuchte im Retro-Stil – E27, 95cm, Metall/PVC | no |  |
-| 153 | Pendel | 15633154539857 | Roségold Pendelleuchte Ø 29cm – Moderne Hängelampe | no |  |
-| 154 | Pendel | 15633276404049 | Rote Pendelleuchte Flaschenzug Design–2m Kabel | yes |  |
-| 155 | Pendel | 15633259725137 | Rustikale Pendelleuchte schwarz in Schirmform mit Seil Ø 22cm/E27 | yes |  |
-| 156 | Pendel | 15633261232465 | Rustikale Pendelleuchte Ø22xH27cm E27 Deckenlampe | yes |  |
-| 157 | Pendel | 15633184358737 | Rustikaler Mid Century Stil Esszimmer Hängelampe lampen licht | yes |  |
-| 158 | Pendel | 15637142700369 | Schwarz Hängeleuchte im Vintage-Stil aus Hanfseil | yes |  |
-| 159 | Pendel | 15633149624657 | Schwarz Innenseite Pendelleuchte & Hangelampen mit Schirm | yes |  |
-| 160 | Pendel | 15633197859153 | Schwarz Pendelleuchte Mit höhenverstellbare 95cm Kabel | yes |  |
-| 161 | Pendel | 15633161879889 | Schwarz-Pendelleuchte Retro Deckenlampe Vintage-Leuchte Hängelampe Industrie | yes |  |
-| 162 | Pendel | 15633180164433 | Schwarze vintage pendelleuchte metallschirm Deckenleuchte | yes |  |
-| 163 | Pendel | 15633175707985 | Schwarzes industrielles Loft Eisen Drahtkäfig Glasschirm Hängelampe | yes |  |
-| 164 | Pendel | 15633166795089 | Skandinavische Metall-Pendelleuchte Bunt | yes |  |
-| 165 | Pendel | 15633281548625 | Skulpturale Pendelleuchte – Dezentrale Vintage Hängelampe Loft / Ø 29cm / E27 | yes |  |
-| 166 | Pendel | 15633156702545 | Stilvolle Retro Hängeleuchte – Industrial Loft Design | yes |  |
-| 167 | Pendel | 15633203724625 | Vintage Coolie Pendelleuchte Metall Antik E27 / Bistro Esstischlampe Ø24cm | yes |  |
-| 168 | Pendel | 15633179607377 | Vintage Deckenleuchte - schwarzes Metall - E27 - verstellbares Design | yes |  |
-| 169 | Pendel | 15633148379473 | Vintage Deckenleuchte Retro Halbeinbauleuchte LED Retro Lampe Leuchten | yes |  |
-| 170 | Pendel | 15633230397777 | Vintage Deckenleuchte Rustikales Rot Metall Lampenschirm | yes |  |
-| 171 | Pendel | 15633238917457 | Vintage E27 Hängelampe | yes |  |
-| 172 | Pendel | 15637128282449 | Vintage E27 Lampenpendel Schwarz Matt mit 2m Kabel | yes |  |
-| 173 | Pendel | 15633159127377 | Vintage E27 Pendelleuchte Schwarz Verstellbar | yes |  |
-| 174 | Pendel | 15637128773969 | Vintage E27 Pendelleuchte Set Gelbmessing | yes | Set/Pack |
-| 175 | Pendel | 15637133099345 | Vintage E27 Pendelleuchte Set – 2M Textilkabel | yes | Set/Pack |
-| 176 | Pendel | 15633235181905 | Vintage Esstisch Pendelleuchte Ø 36cm / Bunte Hängelampe Metall Küche E27 | no |  |
-| 177 | Pendel | 15633236132177 | Vintage Fabriklampe – Industrie Pendelleuchte Esstisch Retro / Ø32cm / E27 | yes |  |
-| 178 | Pendel | 15633163944273 | Vintage Flurlicht Pendelleuchte Rose Gloss E27 | yes |  |
-| 179 | Pendel | 15633228661073 | Vintage Forge Pendelleuchte – Industrie Gutsherren Hängelampe / Ø 29cm / E27 | yes |  |
-| 180 | Pendel | 15633156145489 | Vintage gelbe kurvige Schatten-⌀29cm-PendantLicht | yes |  |
-| 181 | Pendel | 15637153349969 | Vintage Hängelampe Käfig Hanf Seil Pendelleuchte 1m | yes |  |
-| 182 | Pendel | 15633263821137 | Vintage Hängelampe mit Gegengewicht – Industrie Pulley Leuchte / Ø21cm / E27 | yes |  |
-| 183 | Pendel | 15633284464977 | Vintage Hängelampe Schwarz Käfig Seilzug E27 2 m Kabel | yes |  |
-| 184 | Pendel | 15633165549905 | Vintage Hängelampen einzeln Set E27 | yes | Set/Pack |
-| 185 | Pendel | 15637151220049 | Vintage Industrial Hanf-Metall Pendelleuchte | yes |  |
-| 186 | Pendel | 15633220895057 | Vintage Industrial Pendelleuchte mit Deckenschalter | yes |  |
-| 187 | Pendel | 15633134289233 | Vintage Industrial Retro 3-fach Decken Pendelleuchte | no |  |
-| 188 | Pendel | 15633299997009 | Vintage Industrie Deckenlampenschirm–Metall | yes |  |
-| 189 | Pendel | 15637142143313 | Vintage Industrielle Pendelleuchte – Gebürstetes Kupfer Bauernhaus Deckenlampe | no |  |
-| 190 | Pendel | 15633147724113 | Vintage Kuppelleuchte – Skandinavische Halbschalen Pendellampe / Ø 30cm / E27 | yes |  |
-| 191 | Pendel | 15633148969297 | Vintage Laternen Pendelleuchte – Industrie Schiffslaterne Hängelampe / E27 | no |  |
-| 192 | Pendel | 15633131209041 | Vintage Leuchtenkette Fur Kronleuchte Und Pendelleuchte | yes |  |
-| 193 | Pendel | 15633240064337 | Vintage Loft Pendelleuchte / Ø 29cm / Gebürstetes Messing | yes |  |
-| 194 | Pendel | 15633234100561 | Vintage Nest Metall Drahtkäfig Decken Pendelleuchte | no |  |
-| 195 | Pendel | 15633159455057 | Vintage Pendelleuchte & Hangelampe Schirm 22cm /E27 | yes |  |
-| 196 | Pendel | 15633204543825 | Vintage Pendelleuchte E27 Silber Gebürstet Verstellbar | yes |  |
-| 197 | Pendel | 15633262936401 | Vintage Pendelleuchte Flaschenzug Höhenverstellbare | yes |  |
-| 198 | Pendel | 15633298391377 | Vintage Pendelleuchte Hanfseil mit schwarzem Schirm | yes |  |
-| 199 | Pendel | 15633149985105 | Vintage Pendelleuchte Industriedesign – Blau, Ø 29 cm | yes |  |
-| 200 | Pendel | 15637139128657 | Vintage Pendelleuchte mit Hanfseil & Metallschirm E27 29 cm | yes |  |
-| 201 | Pendel | 15633168400721 | Vintage Pendelleuchte schwarz -E27-⌀18cm | yes |  |
-| 202 | Pendel | 15633167483217 | Vintage Pendelleuchte Schwarz Ø 22cm | yes |  |
-| 203 | Pendel | 15633308778833 | Vintage Retro Hanfseil-Pendelleuchte – E27 Deckenlampe-Doppelseil,1 .5m Länge | yes |  |
-| 204 | Pendel | 15633260282193 | Vintage Rustikales Rot Ø22cm E27 Industrie Hängelampe | yes |  |
-| 205 | Pendel | 15633137271121 | Vintage schwarz Farbe neue Hängelampe pendelleuchte höhenverstellbar 3 Weg | yes |  |
-| 206 | Pendel | 15633260642641 | Vintage Seil Hängelampe verstellbar Metall Lampenschirm Ø22cm | yes |  |
-| 207 | Pendel | 15633222402385 | Vintage Seil Pendelleuchte – Industrie Hängelampe Käfig Esstisch / w16cm / E27 | yes |  |
-| 208 | Pendel | 15637140734289 | Vintage Seil-Pendelleuchte E27 aus Hanfseil & Metall | yes |  |
-| 209 | Pendel | 15633158701393 | Vintage Wellenrand Pendelleuchte – Industrie Hängelampe Küche / Ø 22cm / E27 | yes |  |
-| 210 | Pendel | 15633144349009 | Vintage Würfel-Pendelleuchte Schwarz Hängelampe | yes |  |
-| 211 | Pendel | 15637131821393 | Vintage Zwiebel Pendelleuchte – Industrie Hängelampe Küche / Ø31,5cm / E27 | yes |  |
-| 212 | Pendel | 15633197105489 | Vintage-Pendelleuchte – Big Barn Design – Gebürstetes Kupfer Metall | no |  |
-| 213 | Pendel | 15633190060369 | Wohnzimmerlampen hängend, burgunder farbe , E27, Ø 29 cm | yes |  |
-| 214 | Pendel | 15633212342609 | XL Hängelampe Kupfer 36cm Industrial Pendelleuchte | no |  |
-| 215 | Pendel | 15633176953169 | Zylinder Pendelleuchte Lochblech – Modern Loft Hängelampe Gitter | yes |  |
+### Einzel-Pendelleuchten (`pendel-einzel`): 201 products
 
-### Pendel-Kabelsets: 26 products (22 in stock)
+| # | Type | Product ID | Title | SKU (1st variant) | In stock | Set/Pack |
+|---|---|---|---|---|---|---|
+| 1 | Pendel | 15633166467409 | 1m Industrielle Nautical Marine Kordel Pendelleuchte Kette | `PHHCF1BMRBM` | no |  |
+| 2 | Pendel | 15633283121489 | 2er Set Boho Hängeleuchten aus Hanfseil Pendellampen | `ENC7658` | yes | Set |
+| 3 | Pendel | 15633147298129 | 2er Set Werkstattpendel Vintage – Industrie Hängelampe Küche / Ø29cm / E27 | `CRSF100BC2PK+PHCH1PBRBC2PK+LSCY290BC2PK` | yes | Set |
+| 4 | Pendel | 15633225023825 | 3 Stück Vintage Retro Pendelleuchte Deckenleuchte E27 | `CRSF100BM3PK+PHSQ1PBRYB3PK+LSSS300BS3PK` | yes | Set |
+| 5 | Pendel | 15637144076625 | 3 lichtern industrielle schwarz mit goldenem Pendelleuchte / Billardtisch Lampe | `PHSHF1PBRYB3PK+LSMS320BG3PK` | yes | Set |
+| 6 | Pendel | 15633289249105 | 3er Hängelampe Schwarz innen Gold / Billardtisch Lampe | `ENC8908` | yes | Set |
+| 7 | Pendel | 15633277026641 | 3er Set Hängelampe Emaille Look – Vintage Industrie Pendelleuchte / Ø29cm / E27 | `ENC6641` | yes | Set |
+| 8 | Pendel | 15633224434001 | 3er Set Zylinder Pendelleuchte – Modern Loft Lochblech Hängelampe / E27 | `ENC9658` | yes | Set |
+| 9 | Pendel | 15633275617617 | 3er set Retro einzel Pendelleuchten für Billardtische | `ENC5806` | yes | Set |
+| 10 | Pendel | 15633164337489 | Antik Kupfer Pendelleuchte Halbkugel Retro Stil E27 | `CRSF100BM+PHCHPCRYB+LSCY290YB` | yes |  |
+| 11 | Pendel | 15637131428177 | Beat Style Long Pendelleuchte LED grauer Lampenschirm | `PHSF1PBR40WH+LSBS160GY` | yes |  |
+| 12 | Pendel | 15633157652817 | Blaue Deckenpendelleuchte aus Metall - Industrie Design E27 | `CRSF100BM+PHCH1BMRBM+LSFT220BL` | yes |  |
+| 13 | Pendel | 15637149057361 | Boho Hanfseil Pendelleuchte – Vintage Drahtkäfig Hängelampe / E27 | `PHUH1HETBM+LSHM300HE` | yes |  |
+| 14 | Pendel | 15633211523409 | Buntes Pendelleuchten-Set mehrere Stile im Industrie Design 2m | `ENC5948` | yes |  |
+| 15 | Pendel | 15633232396625 | Deckenleuchte Industrial Rustikaler Metalllampenschirm Einbauleuchte | `CRSF100GB+LHNSE27GB+LSHH240BB` | yes |  |
+| 16 | Pendel | 15637132214609 | Deckenleuchte mit Langem Kabel 1m | `PHSF1PWR20WH+LSWE315BU` | no |  |
+| 17 | Pendel | 15637129888081 | Deckenpendelleuchte Schwarz mit Lampenschirm Industrie | `PHSF1PBR20WH+LSWE315BM` | no |  |
+| 18 | Pendel | 15633235444049 | Design-Hängelampe weiß Drahtkäfig Ø 20 cm für barlampen | `CRSF100WH+PHHT1PWRWH+WCDTWH` | no |  |
+| 19 | Pendel | 15637135950161 | E27 Black Dome Metal Pendant Light with 100cm Hemp Rope | `PHSH1HETYB+LSCY290BM` | yes |  |
+| 20 | Pendel | 15633193140561 | Esszimmer pendelleuchten / Kuppel / gelb / Ø 29 cm | `CRSF100BM+PHSH1PBRYB+LSCY290YE` | yes |  |
+| 21 | Pendel | 15633207329105 | Flache Industrial Hängelampe Ø22cm Schwarz E27 Vintage | `ENC1874` | yes |  |
+| 22 | Pendel | 15633155850577 | Gelb Pendelleuchte, Moderne Hängelampe, Vintage Retro Lampe | `CRSF100BM+PHCH1BMRBM+LSCY290YB` | yes |  |
+| 23 | Pendel | 15633173905745 | Gestufte Pendelleuchte Schwarz Metall Käfig / 1, 3-flammige landhaus lampen | `CRSF100BM+PHHT1PBRBM+WCB1BM` | yes |  |
+| 24 | Pendel | 15633305567569 | Gestufte Pendelleuchte – Industrie Vintage Hängelampe Küche / Ø29cm / E27 | `PHFSH1PBRBM+LSCY290BU` | yes |  |
+| 25 | Pendel | 15633153818961 | Grau Pendelleuchte & Hangelampen mit Schirm Ø 29cm/E27 | `CRSF100BM+PHCH1BMRBM+LSCY290GY` | yes |  |
+| 26 | Pendel | 15633153327441 | Grün Messing Pendelleuchte & Hangelampen Mit Schirm Ø 29cm | `CRSF100BM+PHCH1BMRBM+LSCY290GB` | yes |  |
+| 27 | Pendel | 15633153589585 | Grüne Pendelleuchte 29cm E27 / Vintage Hängelampe für Esszimmer | `CRSF100BM+PHCH1BMRBM+LSCY290GR` | yes |  |
+| 28 | Pendel | 15637134901585 | Gutsherrenlampe Seil – Industrie Vintage Pendelleuchte Kücheninsel / Ø 29cm | `PHSH1HETYB+LSCY290BC` | yes |  |
+| 29 | Pendel | 15633152868689 | Gutsherrenleuchte Chrom – Vintage Industrie Pendelleuchte Tresen / Ø29cm / E27 | `CRSF100BM+PHCH1BMRBM+LSCY290CH` | yes |  |
+| 30 | Pendel | 15637152268625 | Hanfseil Gastro Hängeleuchten Harbour Lampenschirm Ø 30cm | `PHUH1HETBM+LSSS300BL` | yes |  |
+| 31 | Pendel | 15637137359185 | Hanfseil Grun Pendelleuchte Hängelampe Kuppelschirm Ø 30cm | `PHSH1HETYB+LSCY290GR` | yes |  |
+| 32 | Pendel | 15637152661841 | Hanfseil Käfig Pendelleuchte Ø30cm / Dezentrale Industrie Esstischlampe E27 | `PHUH2HETBM+SPSDCSBM+LSHM300HE` | yes |  |
+| 33 | Pendel | 15637144863057 | Hanfseil Pendelleuchte Schwarz / E27 Landhausstil Vintage Hängelampe Ø29cm | `PHUH0.5HETBM+LSCY290BG` | yes |  |
+| 34 | Pendel | 15637150761297 | Hanfseil Pendelleuchte Vintage Rot / Rustikale Retro Hängelampe | `PHUH1HETBM+LSCY290RR` | yes |  |
+| 35 | Pendel | 15637140111697 | Hanfseil Pendelleuchte Ø30cm Höhenverstellbar | `PHSH1HETYB+LSHM300HE+LDMST64E278` | yes |  |
+| 36 | Pendel | 15633261625681 | Hanfseil lampe im gebürstet silber esstisch hängelampen | `ENC1629` | yes |  |
+| 37 | Pendel | 15637148205393 | Hängelampe Vintage Landhausstil, E27 rustikale Hanfseillampe | `PHUH0.5HETBM+LSFT220GS` | yes |  |
+| 38 | Pendel | 15633209557329 | Hängelampe in Blütenform – Vintage Industrie Pendelleuchte / Ø 22cm / E27 | `ENC2164` | yes |  |
+| 39 | Pendel | 15633185538385 | Hängelampe mit langem kabel 2m | `CRSF100BM+PHRY2PCRBM+SPUPBM+LSCY210BC` | yes |  |
+| 40 | Pendel | 15633291510097 | Hängelampe über theke mit pendelleuchte kabel | `ENC9379` | yes |  |
+| 41 | Pendel | 15633192223057 | Hängelampen grün /Metall /Ø 29 cm / lampen kinderzimmer | `CRSF100BM+PHSH1PBRYB+LSCY290GR` | yes |  |
+| 42 | Pendel | 15633205395793 | Hängelampen schwarz/ Metall/ Kegelform/ Ø 18 cm/ flurlampen | `CRSF100BM+PHSH1PBRYB+SCRN70BM+LSOL180BG` | yes |  |
+| 43 | Pendel | 15637138473297 | Hängeleuchte industrielle Hanfseil Metallkuppelschirm | `PHSH1HETYB+LSCY290RR` | yes |  |
+| 44 | Pendel | 15637137785169 | Hängeleuchte industrielle Hanfseil Metallkuppelschirm | `PHSH1HETYB+LSCY290GY` | yes |  |
+| 45 | Pendel | 15637138014545 | Hängeleuchte industrielle Hanfseil Metallkuppelschirm | `PHSH1HETYB+LSCY290RE` | yes |  |
+| 46 | Pendel | 15637135688017 | Hängeleuchte industrielle Hanfseil Metallkuppelschirm | `PHSH1HETYB+LSCY290BL` | yes |  |
+| 47 | Pendel | 15633206608209 | Hängende Lampe Für Gartenhaus Innen | `ENC3920` | yes |  |
+| 48 | Pendel | 15633269752145 | Höhenverstellbare Pendelleuchte – Vintage Seilzug Hängelampe / Ø32cm / E27 | `ENC4431` | yes |  |
+| 49 | Pendel | 15633270735185 | Höhenverstellbare Vintage Pendelleuchte mit Flaschenzug | `ENC4932` | yes |  |
+| 50 | Pendel | 15633233772881 | Industrial Deckenleuchte Vintage Hängelampe Metall Käfig Pendelleuchte | `CRSF100RR+CNT900CO+PHNW1RRR` | no |  |
+| 51 | Pendel | 15633234592081 | Industrial Deckenleuchte mit rustikalem Metalllampenschirm | `CRSF100SN+LHNSE27SN+LSHH240BS` | yes |  |
+| 52 | Pendel | 15637139652945 | Industrial Hanfseil Pendelleuchte Mit E27 Deckenlampe | `PHSH1HETYB+LSCY290YE` | yes |  |
+| 53 | Pendel | 15633226760529 | Industrial Käfig-Hängelampe Pendelleuchten | `CRSF100BS+PHSH1PBRBS+WCBNBS` | yes |  |
+| 54 | Pendel | 15633285415249 | Industrial Loft Pendelleuchte | `ENC8312` | yes |  |
+| 55 | Pendel | 15633202315601 | Industrial Loft Pendelleuchte 22cm Metall Design bunte | `CRSF100BM+PHSH1PBRYB+SCRN70BM+LSFT220OR` | yes |  |
+| 56 | Pendel | 15633146347857 | Industrial Pendelleuchte 24cm Höhenverstellbar | `CRSF100BC+PHCH1PBRBC+LSHH240BC` | yes |  |
+| 57 | Pendel | 15633210474833 | Industrial Pendelleuchte Diamant Käfig E27 Hängelampe Metall | `CRSF100BM+PHSH1PBRYB+WCLNBM` | yes |  |
+| 58 | Pendel | 15633155359057 | Industrial Pendelleuchte Metall Ø 29 cm E27 Hängelampe | `CRSF100BM+PHCH1BMRBM+LSCY290SN` | yes |  |
+| 59 | Pendel | 15633160241489 | Industrial Pendelleuchte Nickel Modern küchenlampe decke | `CRSF100BM+PHCH1BMRBM+SCRN70BM+LSTF40SN` | yes |  |
+| 60 | Pendel | 15633274437969 | Industrial Pendelleuchte Schwarz 1 / 3-flammig | `ENC601` | yes |  |
+| 61 | Pendel | 15633213227345 | Industrial Pendelleuchte Vintage E27 – Ø 36 cm Metallschirm | `CRSF100BM+PHSH2PBRYB+SCRN70BM+LSWD360BM` | yes |  |
+| 62 | Pendel | 15633160733009 | Industrial Schwarz Pendelleuchte E27 Metall 36cm Schirm | `CRSF100BM+PHCH1BMRBM+SCRN70BM+LSWD360BM` | yes |  |
+| 63 | Pendel | 15633152737617 | Industrie Fabrikpendelleuchte Ø 29cm Retro Hängeleuchte | `CRSF100BM+PHCH1BMRBM+LSCY290CB` | yes |  |
+| 64 | Pendel | 15637152399697 | Industrie Käfig Pendelleuchte Hanfseil Gastronomie | `PHUH1HETBM+WCLNBM` | yes |  |
+| 65 | Pendel | 15633151197521 | Industrie Pendelleuchte & Hangelampen mit Schirm Ø 29cm | `CRSF100BM+PHCH1BMRBM+LSCY290BU` | yes |  |
+| 66 | Pendel | 15633155555665 | Industrie Pendelleuchte Metall Weiß / Ø29cm Schirm / E27 Fassung | `CRSF100BM+PHCH1BMRBM+LSCY290WH` | yes |  |
+| 67 | Pendel | 15637136900433 | Industrie Pendelleuchte Mit Hanfseil Verstellbares Kabel | `PHSH1HETYB+LSCY290BS` | yes |  |
+| 68 | Pendel | 15633178624337 | Industrie Pendelleuchte Schwarz Verstellbare Kabel Positionsleuchte E27 2m | `CRSF100BM+PHHT2PBRBM+SPUPBM+LSSS300BG` | yes |  |
+| 69 | Pendel | 15633132650833 | Industrie Pendelleuchte Schwarz Zylinder Käfig E27 | `CRFF500BM+PHHT1PBRBM3PK+WCLDBM3PK` | yes |  |
+| 70 | Pendel | 15633188520273 | Industrie Pendelleuchte Schwarz Ø 29cm | `CRSF100BM+PHSH1PBRYB+LSCY290BM` | yes |  |
+| 71 | Pendel | 15633218765137 | Industrie Pendelleuchte mit Drehschalter – E27 Retro Bunte Küchenlampe | `CRSF100BM+PHSW1PBRBM+LSFT220BL` | yes |  |
+| 72 | Pendel | 15633199923537 | Industrie Pendelleuchte moderne hängende Retro Lampe Deckenleuchten | `CRSF100BM+PHSH1PBRYB+SCRN70BM+LSFT220BG` | yes |  |
+| 73 | Pendel | 15633154244945 | Industrie Rot Pendelleuchte / Ø 29cm / E27 | `CRSF100BM+PHCH1BMRBM+LSCY290RE` | yes |  |
+| 74 | Pendel | 15633198874961 | Industrie-Hängelampe Schwarz E27 Vintage Pendelleuchte | `CRSF100BM+PHSH1PBRYB+SCRN70BM+LSDO210BI` | yes |  |
+| 75 | Pendel | 15633154015569 | Industrielle Decken-Hängeleuchte mit Metallschirm | `CRSF100BM+PHCH1BMRBM+LSCY290OR` | yes |  |
+| 76 | Pendel | 15633132323153 | Industrielle Deckenleuchte Unterputz Kupfer Retro Hängeleuchte | `CRFF140GL+LHNSE27YB+SCRN70BM+LSDO210BC` | yes |  |
+| 77 | Pendel | 15633165156689 | Industrielle Deckenpendelleuchte Hängeleuchten | `CRSF100BM+PHHS1PBRBM+LSLT360BM` | yes |  |
+| 78 | Pendel | 15637153513809 | Industrielle Lampe, Vintage-Loft-Hängeleuchte, Retro-Seil-Pendelleuchte | `WCFRBM+LDMST64E274` | yes |  |
+| 79 | Pendel | 15637146861905 | Industrielle Maritim Hanfseil Pendelleuchte E27 | `PHUH0.5HETBM+LSDO300YE` | yes |  |
+| 80 | Pendel | 15633158177105 | Industrielle Pendelleuchte Mit Einstellbarer Höhe | `CRSF100BM+PHCH1BMRBM+LSMS320BT` | yes |  |
+| 81 | Pendel | 15633149264209 | Industrielle Pendelleuchte mit Kupfer-Metallschirm | `CRSF100BM+PHCH1BMRBM+LSCY290BC` | yes |  |
+| 82 | Pendel | 15633201168721 | Industrielle Pendelleuchten Vintage Lampen deckenleuchte | `CRSF100BM+PHSH1PBRYB+SCRN70BM+LSFT220BL` | yes |  |
+| 83 | Pendel | 15633241375057 | Industrielle Vintage-LED-Pendelleuchte | `CRSF120BM+PHTT2PBR5BM+SPUPBM+WCMVBM` | yes |  |
+| 84 | Pendel | 15637153710417 | Industrielle Vintage-Pendelleuchte Hanfseil & Metallkäfig | `WCWODV1BM` | yes |  |
+| 85 | Pendel | 15633221550417 | Industrielle schwarze Draht Pendelleuchte Metall | `CRSF100BM+PHTT1PBR5BM+WCMVBM` | yes |  |
+| 86 | Pendel | 15633150607697 | Industrielle schwarze Pendelleuchte im Vintage-Design | `CRSF100BM+PHCH1BMRBM+LSCY290BM` | yes | Set |
+| 87 | Pendel | 15633228955985 | Industrieller Pendelleuchtenschirm – Vintage Loft Deckenlampenabdeckung in | `CRSF100CH+PHSH1PCRCH+LSDM220CH` | yes |  |
+| 88 | Pendel | 15633157390673 | Konische Pendelleuchte – Vintage Industrie Hängelampe Küchentresen / Ø 22cm | `CRSF100BM+PHCH1BMRBM+LSFT220YE` | yes |  |
+| 89 | Pendel | 15633221779793 | Kuppel_Deckenleuchte Hängelampe Lampenschirm Pub Diner Schwarzlicht | `CRSF100BM+PHUP1PBRBM+LSDO210BI` | yes |  |
+| 90 | Pendel | 15633170563409 | LED Hängelampe Home Deco Pendelleuchte Ø 32 cm / E27 | `CRSF100BM+PHHT1PBRBM+LSMS320CB` | yes |  |
+| 91 | Pendel | 15633168073041 | Maritime Seil Pendelleuchte Hanfseil Trommel Käfig Schwarz / E27 | `CRSF100BM+PHHT1PBRBM+LSHM300HE` | yes |  |
+| 92 | Pendel | 15633167090001 | Modern Pendelleuchte & Hangelampen mit Coolie Lampenschirm | `CRSF100BM+PHHT1PBRBM+LSCP150GY` | yes |  |
+| 93 | Pendel | 15633294066001 | Modern küchenlampe landhaus still | `ENC9377` | yes |  |
+| 94 | Pendel | 15633223975249 | Moderne Dreieck Drahtkorb Pendelleuchte Schwarz | `CRSF100BM+WCTC1BM` | yes |  |
+| 95 | Pendel | 15637153153361 | Moderne Kristall-Pendelleuchte E27 / K9 Glas | `WCCY1ROCH+LDMT45E274` | yes |  |
+| 96 | Pendel | 15633181311313 | Moderne Kupfer Pendelleuchte E27 - 95 cm Kabel verstellbar | `CRSF100BM+PHOP1PBRBM+LSDO300CO` | yes |  |
+| 97 | Pendel | 15633130946897 | Moderne LED Pendelleuchte Zylinder Aluminium 28cm | `BLGRBM280GD` | yes |  |
+| 98 | Pendel | 15633191207249 | Moderne Pendelleuchte Kücheninsel Höhenverstellbar Ø 29cm | `CRSF100BM+PHSH1PBRYB+LSCY290CY` | yes |  |
+| 99 | Pendel | 15633230987601 | Moderne Pendelleuchte Lampenfassung Hängelampe gebürstetem Kupfer | `CRSF100CO+PHMU1PBRCO+LSDO210BC` | yes |  |
+| 100 | Pendel | 15633283744081 | Moderne Pendelleuchte Schwarz-Gold – E27 Hängelampe mit Metallschirm | `ENC80` | yes |  |
+| 101 | Pendel | 15637150400849 | Moderne Pendelleuchte in Kuppelform – 29 cm, E27, mehrere Farben | `PHUH1HETBM+LSCY290BC` | yes |  |
+| 102 | Pendel | 15633182064977 | Moderne Pendelleuchte in Nickel satiniert / Kuppelschirm | `CRSF100BM+PHOP1PBRBM+LSDO300SN` | yes |  |
+| 103 | Pendel | 15633151951185 | Moderne Pendelleuchte mit orangefarbenem Stoffschirm – E27 | `CRSF100BM+PHSH1PBRYB+LSCY290OR` | yes |  |
+| 104 | Pendel | 15633182949713 | Moderne Pendelleuchte schwarz Metall Hängelampe | `CRSF100BM+PHRB1PBR40BM+LSBS160BM` | yes |  |
+| 105 | Pendel | 15633189273937 | Moderne Retro Loft Deckenlampenschirm hängende Pendelleuchten | `CRSF100BM+PHSH1PBRYB+LSCY290BS` | yes |  |
+| 106 | Pendel | 15637141553489 | Moderne Schwarz Hanfseil-Pendelleuchte | `PHSH1HETYB+LSSS300BI` | yes |  |
+| 107 | Pendel | 15633130324305 | Moderne Zylindrische Pendelleuchte Schwarz Hängelampe | `BL1S0200BM+LDCRLE145` | yes |  |
+| 108 | Pendel | 15633163223377 | Moderne industrielle blaue Käfig-Hängelampe – E27-Deckenleuchte | `CRSF100BM+PHCH1PWRSBL+WCDTBL` | yes |  |
+| 109 | Pendel | 15633129898321 | Moderne konische LED Aluminium Pendelleuchte/Industriebeleuchtung | `BL1CC300BM` | yes |  |
+| 110 | Pendel | 15633217454417 | Moderne schwarze Pendelleuchte – E27, 95cm Kabel, Metall/PVC | `CRSF100BM+PHSW1PBRBM+LSDO210BM` | yes |  |
+| 111 | Pendel | 15633186521425 | Neu Moderne Hängelampe kabel beleuchtung | `CRSF100BM+PHSH1PBRBC+SCRN70BC+LSOL180BC` | yes |  |
+| 112 | Pendel | 15633146610001 | Pendelleuchte Esstisch Hangelampen Ø 22cm MetallSchirm | `CRSF100BC+PHCH1PBRBC+LSUL220BC` | yes |  |
+| 113 | Pendel | 15633196351825 | Pendelleuchte Industrial für Zuhause und Café | `CRSF100BM+PHSH1PBRYB+LSTF40BG` | yes |  |
+| 114 | Pendel | 15633187176785 | Pendelleuchte Kücheninsel Höhenverstellbare / Ø 29 cm | `CRSF100BM+PHSH1PBRYB+LSCY290BC` | yes |  |
+| 115 | Pendel | 15633309925713 | Pendelleuchte Schwarz Hanfseil Vintage E27 30cm Industrial | `PHHT1FBRBM+LSHM300HE` | yes |  |
+| 116 | Pendel | 15633301766481 | Pendelleuchte Schwarz Vintage Ø 30cm / 21cm | `PHBAF1BMRBM+LSDO300BI` | yes |  |
+| 117 | Pendel | 15633216143697 | Pendelleuchte Schwarz Ø 21cm / Lampenschirm Decke Hängelampe | `CRSF100BM+PHSH2PBRYB+SPUWBM+SPWRBM+LSDO2` | yes |  |
+| 118 | Pendel | 15633223287121 | Pendelleuchte Würfel mit Metall Käfig E27 Fassung | `CRSF100BM+WCSC1BM` | yes |  |
+| 119 | Pendel | 15633169318225 | Pendelleuchte esstisch Hängelampe LED Pendelleuchte Pendellampe 240V | `CRSF100BM+PHHT1PBRBM+LSHQ150RE` | no |  |
+| 120 | Pendel | 15633130750289 | Pendelleuchte röhre schwarz , gold / Ø30cm / bar lampe | `BL1S8300GD` | yes |  |
+| 121 | Pendel | 15637143519569 | Pendelleuchten kinderzimmer/Metall/Ø 29 cm/blaue lampen | `PHSHF1PBRYB+LSCY290NB` | yes |  |
+| 122 | Pendel | 15633150902609 | Pendelleuchten vintage, gebürstetes Silber ,Innenlampe | `CRSF100BM+PHCH1BMRBM+LSCY290BS` | yes |  |
+| 123 | Pendel | 15633227907409 | Pendelleuchten-Set Retro Metall E27 Ø32cm | `CRSF100CH+PHCHPCRCH+LSMS320CB` | yes |  |
+| 124 | Pendel | 15633240719697 | Retro Bistrolampe Esstisch – Industrie Loft Hängeleuchte / Ø29cm / E27 | `CRSF120BM+PHSH1PBRYB+LSCY290CH` | yes |  |
+| 125 | Pendel | 15633159815505 | Retro Decken led pendelleuchten fur Schlafzimmer | `CRSF100BM+PHCH1BMRBM+SCRN70BM+LSTF40GB` | yes |  |
+| 126 | Pendel | 15633271914833 | Retro Deckenlampe Vintage Pendelleuchte Hängelampe E27 / Ø 29cm | `PHSHF1PBRYB+LSCY290BU` | yes |  |
+| 127 | Pendel | 15637151875409 | Retro Esstisch Pendelleuchte Glühbirne Retro seillampe | `PHUH1HETBM+LSFT220BC` | yes |  |
+| 128 | Pendel | 15633145168209 | Retro Factory Glow Pendelleuchte E27 Fassung aus antikem Kupfer | `CRSF100BC+PHCH1PBRBC+LSCY290BC` | yes |  |
+| 129 | Pendel | 15637152137553 | Retro Hanfseil Schwarz Pendelleuchte & Hängelampe | `PHUH1HETBM+LSHM400HE` | yes |  |
+| 130 | Pendel | 15633287840081 | Retro Hängelampe Esstisch Kupfer Gebürstet Kuppel E27 | `ENC8611` | yes | Set |
+| 131 | Pendel | 15633236492625 | Retro Hängelampe Rot E27 Vintage Pendellampe Ø 32 cm | `ENC8725` | yes |  |
+| 132 | Pendel | 15633147035985 | Retro Höhenverstellbar Pendelleuchte E27 Küchenlampe | `CRSF100RR+PHCH1PBRRR+LSUL220RR` | yes |  |
+| 133 | Pendel | 15633172005201 | Retro Industrial Pendelleuchte mit 30cm Metall-Schirm | `CRSF100BM+PHHT1PBRBM+LSSS300BL` | yes |  |
+| 134 | Pendel | 15633183637841 | Retro Industrielle Pendelleuchte – Grüner Messing Deckenlampenschirm | `CRSF100BM+PHRI1PBRGB+LSDM220GB` | no |  |
+| 135 | Pendel | 15633193926993 | Retro Moroccan Pendelleuchte Messing Gehämmert E27 | `CRSF100BM+PHSH1PBRYB+LSRP260YB` | yes |  |
+| 136 | Pendel | 15633151590737 | Retro Pendelleuchte Blau Hangelampen / Ø 29cm / E27 | `CRSF100BM+PHCH1BMRBM+LSCY290NB` | yes |  |
+| 137 | Pendel | 15637143224657 | Retro Pendelleuchte E27 Schwarz & Gold Industrial | `PHSHF1PBRYB+LSSS300BG` | yes |  |
+| 138 | Pendel | 15637130936657 | Retro Pendelleuchte Schwarz – E27, 95cm Kabel, Dimmbar, 60W | `PHSF1PBR40WH+LSBS160BM` | yes |  |
+| 139 | Pendel | 15633239736657 | Retro Verstellbar Pendelleuchten Ø 36 cm – Stilvoll Hangelampen | `CRSF120BC+PHCH1PBRBC+SCRN70BC+LSWD360BC` | no |  |
+| 140 | Pendel | 15633195368785 | Retro hängelampe Harbour Lampenschirm pendelleuchte Ø 30cm | `CRSF100BM+PHSH1PBRYB+LSSS300BL` | yes |  |
+| 141 | Pendel | 15633154965841 | Retro-Industrie Pendelleuchte E27, Metall, Rustikales Rot, 95cm | `CRSF100BM+PHCH1BMRBM+LSCY290RR` | yes |  |
+| 142 | Pendel | 15633208312145 | Retro-Pendelleuchte in verschiedenen Farben Ø 26cm | `CRSF100BM+PHSH1PBRYB+SCRN70BM+LSTL260BC` | yes |  |
+| 143 | Pendel | 15633268179281 | Riemenscheibe Pendelleuchte Schwarz 2m Verstellbares Kabel | `ENC4032` | yes |  |
+| 144 | Pendel | 15633168662865 | Rosa Pendelleuchte im Retro-Stil – E27, 95cm, Metall/PVC | `CRSF100BM+PHHT1PBRBM+LSHQ150PI` | no |  |
+| 145 | Pendel | 15633154539857 | Roségold Pendelleuchte Ø 29cm – Moderne Hängelampe | `CRSF100BM+PHCH1BMRBM+LSCY290RO` | no |  |
+| 146 | Pendel | 15633276404049 | Rote Pendelleuchte Flaschenzug Design–2m Kabel | `ENC5992` | yes |  |
+| 147 | Pendel | 15633259725137 | Rustikale Pendelleuchte schwarz in Schirmform mit Seil Ø 22cm/E27 | `ENC1625` | yes |  |
+| 148 | Pendel | 15633261232465 | Rustikale Pendelleuchte Ø22xH27cm E27 Deckenlampe | `ENC1628` | yes |  |
+| 149 | Pendel | 15633184358737 | Rustikaler Mid Century Stil Esszimmer Hängelampe lampen licht | `CRSF100BM+PHRI1PBRYB+LSUL220BM` | yes |  |
+| 150 | Pendel | 15637142700369 | Schwarz Hängeleuchte im Vintage-Stil aus Hanfseil | `PHSH1HETYB+SCRN70BM+LSWD360BM` | yes |  |
+| 151 | Pendel | 15633149624657 | Schwarz Innenseite Pendelleuchte & Hangelampen mit Schirm | `CRSF100BM+PHCH1BMRBM+LSCY290BI` | yes |  |
+| 152 | Pendel | 15633131471185 | Schwarz Pendelleuchte & Hängelampe E27 Lampenfassung | `CRFF100BM+PHSH1PBRYB+LSDO210BG` | yes |  |
+| 153 | Pendel | 15633197859153 | Schwarz Pendelleuchte Mit höhenverstellbare 95cm Kabel | `CRSF100BM+PHSH1PBRYB+SCRN70BM+LSDO210BG` | yes |  |
+| 154 | Pendel | 15633161879889 | Schwarz-Pendelleuchte Retro Deckenlampe Vintage-Leuchte Hängelampe Industrie | `CRSF100BM+PHCH1BMRBM+WCB6BM` | yes |  |
+| 155 | Pendel | 15633180164433 | Schwarze vintage pendelleuchte metallschirm Deckenleuchte | `CRSF100BM+PHOP1PBRBM+LSDO300BI` | yes |  |
+| 156 | Pendel | 15633175707985 | Schwarzes industrielles Loft Eisen Drahtkäfig Glasschirm Hängelampe | `CRSF100BM+PHHT1PBRBM+WCBLBM` | yes |  |
+| 157 | Pendel | 15633166795089 | Skandinavische Metall-Pendelleuchte Bunt | `CRSF100BM+PHHT1PBRBM+LSCP150BL` | yes |  |
+| 158 | Pendel | 15633156702545 | Stilvolle Retro Hängeleuchte – Industrial Loft Design | `CRSF100BM+PHCH1BMRBM+LSDO210BC` | yes |  |
+| 159 | Pendel | 15633203724625 | Vintage Coolie Pendelleuchte Metall Antik E27 / Bistro Esstischlampe Ø24cm | `CRSF100BM+PHSH1PBRYB+SCRN70BM+LSHH240BC` | yes |  |
+| 160 | Pendel | 15633179607377 | Vintage Deckenleuchte - schwarzes Metall - E27 - verstellbares Design | `CRSF100BM+PHOP1PBRBM+LSDO210BM` | yes |  |
+| 161 | Pendel | 15633148379473 | Vintage Deckenleuchte Retro Halbeinbauleuchte LED Retro Lampe Leuchten | `CRSF100BM+LHNSE27BY+SCRN70BM+LSWD360BM` | yes |  |
+| 162 | Pendel | 15633230397777 | Vintage Deckenleuchte Rustikales Rot Metall Lampenschirm | `CRSF100CO+LHNSE27CO+LSHH240RR` | yes |  |
+| 163 | Pendel | 15633159127377 | Vintage E27 Pendelleuchte Schwarz Verstellbar | `CRSF100BM+PHCH1BMRBM+SCRN70BM+LSTF40BM` | yes |  |
+| 164 | Pendel | 15633235181905 | Vintage Esstisch Pendelleuchte Ø 36cm / Bunte Hängelampe Metall Küche E27 | `CRSF100WH+PHHS1PWRBT+LSLT360BT` | no |  |
+| 165 | Pendel | 15633236132177 | Vintage Fabriklampe – Industrie Pendelleuchte Esstisch Retro / Ø32cm / E27 | `ENC8730` | yes |  |
+| 166 | Pendel | 15633163944273 | Vintage Flurlicht Pendelleuchte Rose Gloss E27 | `CRSF100BM+PHCHPBRRO+LSFT220RO` | yes |  |
+| 167 | Pendel | 15633228661073 | Vintage Forge Pendelleuchte – Industrie Gutsherren Hängelampe / Ø 29cm / E27 | `CRSF100CH+PHSH1PCRCH+LSCY290CH` | yes |  |
+| 168 | Pendel | 15637153349969 | Vintage Hängelampe Käfig Hanf Seil Pendelleuchte 1m | `WCFRBM` | yes |  |
+| 169 | Pendel | 15633284464977 | Vintage Hängelampe Schwarz Käfig Seilzug E27 2 m Kabel | `ENC8131` | yes |  |
+| 170 | Pendel | 15633263821137 | Vintage Hängelampe mit Gegengewicht – Industrie Pulley Leuchte / Ø21cm / E27 | `ENC5993` | yes |  |
+| 171 | Pendel | 15637151220049 | Vintage Industrial Hanf-Metall Pendelleuchte | `PHUH1HETBM+LSDM220GS` | yes |  |
+| 172 | Pendel | 15633220895057 | Vintage Industrial Pendelleuchte mit Deckenschalter | `CRSF100BM+PHSW1PBRBM+LSSS300YE` | yes |  |
+| 173 | Pendel | 15633219584337 | Vintage Industrie 3-Wege Deckenpendelleuchte Metall Retro Loft Hang Lampenschirm | `CRSF2003BM+PHSW1PBRBM3PK+LSFT220BM3PK` | yes |  |
+| 174 | Pendel | 15633299997009 | Vintage Industrie Deckenlampenschirm–Metall | `LSWD360BM+RPR44WH` | yes |  |
+| 175 | Pendel | 15637142143313 | Vintage Industrielle Pendelleuchte – Gebürstetes Kupfer Bauernhaus Deckenlampe | `PHSH1HETYB+SCRN70BC+LSWD360BC` | no |  |
+| 176 | Pendel | 15633147724113 | Vintage Kuppelleuchte – Skandinavische Halbschalen Pendellampe / Ø 30cm / E27 | `CRSF100YE+PHHS1PWRYE+LSDO300YE` | yes |  |
+| 177 | Pendel | 15633148969297 | Vintage Laternen Pendelleuchte – Industrie Schiffslaterne Hängelampe / E27 | `CRSF100BM+PHCGF1BMRBM` | no |  |
+| 178 | Pendel | 15633131209041 | Vintage Leuchtenkette Fur Kronleuchte Und Pendelleuchte | `CNP1000CH` | yes |  |
+| 179 | Pendel | 15633240064337 | Vintage Loft Pendelleuchte / Ø 29cm / Gebürstetes Messing | `CRSF120BM+PHCH1BMRBM+LSCY290BB` | yes |  |
+| 180 | Pendel | 15633234100561 | Vintage Nest Metall Drahtkäfig Decken Pendelleuchte | `CRSF100RR+PHNW1RRR` | no |  |
+| 181 | Pendel | 15633159455057 | Vintage Pendelleuchte & Hangelampe Schirm 22cm /E27 | `CRSF100BM+PHCH1BMRBM+SCRN70BM+LSTF40CH` | yes |  |
+| 182 | Pendel | 15633204543825 | Vintage Pendelleuchte E27 Silber Gebürstet Verstellbar | `CRSF100BM+PHSH1PBRYB+SCRN70BM+LSHH240BS` | yes |  |
+| 183 | Pendel | 15633262936401 | Vintage Pendelleuchte Flaschenzug Höhenverstellbare | `ENC2016` | yes |  |
+| 184 | Pendel | 15633298391377 | Vintage Pendelleuchte Hanfseil mit schwarzem Schirm | `ENC9717` | yes |  |
+| 185 | Pendel | 15633149985105 | Vintage Pendelleuchte Industriedesign – Blau, Ø 29 cm | `CRSF100BM+PHCH1BMRBM+LSCY290BL` | yes |  |
+| 186 | Pendel | 15633167483217 | Vintage Pendelleuchte Schwarz Ø 22cm | `CRSF100BM+PHHT1PBRBM+LSFT220BM` | yes |  |
+| 187 | Pendel | 15637139128657 | Vintage Pendelleuchte mit Hanfseil & Metallschirm E27 29 cm | `PHSH1HETYB+LSCY290WH` | yes |  |
+| 188 | Pendel | 15633168400721 | Vintage Pendelleuchte schwarz -E27-⌀18cm | `CRSF100BM+PHHT1PBRBM+LSHQ150BM` | yes |  |
+| 189 | Pendel | 15633260282193 | Vintage Rustikales Rot Ø22cm E27 Industrie Hängelampe | `ENC1626` | yes |  |
+| 190 | Pendel | 15633260642641 | Vintage Seil Hängelampe verstellbar Metall Lampenschirm Ø22cm | `ENC1627` | yes |  |
+| 191 | Pendel | 15633222402385 | Vintage Seil Pendelleuchte – Industrie Hängelampe Käfig Esstisch / w16cm / E27 | `CRSF100BM+WCRN3CBM` | yes | Set |
+| 192 | Pendel | 15637140734289 | Vintage Seil-Pendelleuchte E27 aus Hanfseil & Metall | `PHSH1HETYB+LSHM400HE` | yes |  |
+| 193 | Pendel | 15633158701393 | Vintage Wellenrand Pendelleuchte – Industrie Hängelampe Küche / Ø 22cm / E27 | `CRSF100BM+PHCH1BMRBM+LSUL220BM` | yes |  |
+| 194 | Pendel | 15637131821393 | Vintage Zwiebel Pendelleuchte – Industrie Hängelampe Küche / Ø31,5cm / E27 | `PHSF1PWR20WH+LSWE315GY` | yes |  |
+| 195 | Pendel | 15633156145489 | Vintage gelbe kurvige Schatten-⌀29cm-PendantLicht | `CRSF100BM+PHCH1BMRBM+LSCY290YE` | yes |  |
+| 196 | Pendel | 15633197105489 | Vintage-Pendelleuchte – Big Barn Design – Gebürstetes Kupfer Metall | `CRSF100BM+PHSH1PBRYB+SCRN70BC+LSWD360BC` | no |  |
+| 197 | Pendel | 15633190060369 | Wohnzimmerlampen hängend, burgunder farbe , E27, Ø 29 cm | `CRSF100BM+PHSH1PBRYB+LSCY290BU` | yes |  |
+| 198 | Pendel | 15633212342609 | XL Hängelampe Kupfer 36cm Industrial Pendelleuchte | `CRSF100BM+PHSH2PBRYB+SCRN70BC+LSWD360BC` | no |  |
+| 199 | Pendel | 15633176953169 | Zylinder Pendelleuchte Lochblech – Modern Loft Hängelampe Gitter | `CRSF100BM+PHHT1PBRBM+WCBLBM+ICT130E2760` | yes |  |
+| 200 | Pendel | 15637135458641 | hanfseil hängelampen an einen anschluss | `PHSH1HETYB+LSCY290BI` | yes |  |
+| 201 | Pendel | 15637143847249 | hangeleuchte schwarz gold metall Ø 32cm E27 | `PHSHF1PBRYB+LSMS320BG` | yes |  |
 
-| # | Type | Product ID | Title | In stock | Check |
-|---|---|---|---|---|---|
-| 1 | Pendel | 15637128446289 | 20 mm Decken Pendelleuchte weißer Kunststoff Glühbirnen Anhängerhalter | yes |  |
-| 2 | Pendel | 15633242325329 | Anhängerlampe Kit 3-Kopf Deckenlampe Hängeleuchte | yes |  |
-| 3 | Pendel | 15637132214609 | Deckenleuchte mit Langem Kabel 1m | no |  |
-| 4 | Pendel | 15633227448657 | E27 Deckenrosette Leuchte Pendelleuchte Lampenfassung | yes |  |
-| 5 | Pendel | 15633237180753 | E27 Fassung Deckenrosette Höhenverstellbare Pendelleuchte Kable | yes |  |
-| 6 | Pendel | 15637127430481 | E27 Lampenfassung mit 90 cm Pendelkabel – Schwarz mit | yes |  |
-| 7 | Pendel | 15637149679953 | E27 Lampenfassung mit Kabel Hanfseil für Pendelleuchte | yes |  |
-| 8 | Pendel | 15633232920913 | E27 Pendelleuchte Kabelset mit Fassung | no |  |
-| 9 | Pendel | 15633165877585 | E27 Pendelleuchtenfassung Schwarz Metall mit 1 m PVC-Kabel | yes |  |
-| 10 | Pendel | 15637152727377 | Gewebeflex Vintage Pendelleuchte Halter E27 Ersatz Lampenteil Schwarz 1M | yes |  |
-| 11 | Pendel | 15633303896401 | Hanfseil Hängelampe – Vintage 2m Seil Doppelkopf Pendelhalter E27 | yes |  |
-| 12 | Pendel | 15633185538385 | Hängelampe mit langem kabel 2m | yes |  |
-| 13 | Pendel | 15637134344529 | Maritim 1m Hanfseil Pendelleuchte Vintage E27 Lampenfassung | yes |  |
-| 14 | Pendel | 15633164632401 | Matt schwarz Decken Lampenfassung industrielles hängendes Design | yes |  |
-| 15 | Pendel | 15637128544593 | Metall Goldene Decke Pendelleuchte Halter Kabel | yes |  |
-| 16 | Pendel | 15633230987601 | Moderne Pendelleuchte Lampenfassung Hängelampe gebürstetem Kupfer | yes |  |
-| 17 | Pendel | 15633237606737 | Pendelleuchte Doppelfassung / Chrom / Verstellbares Kabel | yes |  |
-| 18 | Pendel | 15637142896977 | Pendelleuchte kurzer Lampenhalter E27 gelbes Messing 1m PVC Kabel Pendelleuchte | yes |  |
-| 19 | Pendel | 15633145168209 | Retro Factory Glow Pendelleuchte E27 Fassung aus antikem Kupfer | yes |  |
-| 20 | Pendel | 15633131831633 | Retro Industrie Ketten Pendelleuchte E27 Fassung | yes |  |
-| 21 | Pendel | 15633131471185 | Schwarz Pendelleuchte & Hängelampe E27 Lampenfassung | yes |  |
-| 22 | Pendel | 15633303044433 | Vintage 1M Pendelleuchtenhalter für Heimdekoration | yes |  |
-| 23 | Pendel | 15633238065489 | Vintage E27 Lampenfassung mit Textilkabel & Deckenrose Fur Pendelleuchte | yes |  |
-| 24 | Pendel | 15633226203473 | Vintage Pendelleuchte E27 Sockel Lampenfassung-gebürstetes Silber | yes |  |
-| 25 | Pendel | 15637153087825 | Vintage schwarz pendelleuchte mit kabelschalter / DIY 3-adriges Kabel | no |  |
-| 26 | Pendel | 15637127889233 | Weißes Pendelkabel mit Fassung E27 | no |  |
+### Pendel-Kabelsets (`pendel-kabelset`): 33 products
 
-### (keine Unterkategorie): 97 products (90 in stock)
-
-| # | Type | Product ID | Title | In stock | Check |
-|---|---|---|---|---|---|
-| 1 | Decke | 15632962748753 | 2-flammige Hängelampe Kupfer Deckenlampe | yes |  |
-| 2 | Decke | 15632957243729 | 2-flammige Vintage Pendelleuchte Ø 22cm Roségold | yes |  |
-| 3 | Decke | 15632949379409 | 2-Wege-Kronleuchter, weiß,Metall Ø 22cm/E27 | yes |  |
-| 4 | Decke | 15632933978449 | Chrom Deckenleuchte Industrie-Stil Moderne Deckenlampe | yes |  |
-| 5 | Decke | 15632923558225 | Chrom Deckenleuchte – Retro Kegelschirm Lampe | yes |  |
-| 6 | Decke | 15632915595601 | Deckenlampe Retro Unterputz E27 Lampenhalter Deckenleuchte | yes |  |
-| 7 | Decke | 15632892985681 | Deckenleuchte 30cm Verstellbar Halbbündige | no |  |
-| 8 | Decke | 15632933257553 | Deckenleuchte Bauhausstil Bar Lampe Decke | yes |  |
-| 9 | Decke | 15632936141137 | Deckenleuchte für die küche , metall , Käfig lampenschirm | yes |  |
-| 10 | Decke | 15632920609105 | Deckenleuchte Gebürstetes Kupfer – Vintage Industrie Trichter / Ø22cm / E27 | yes |  |
-| 11 | Decke | 15632923132241 | Deckenleuchte Gebürstetes Silber – Vintage Industrie Trichter / Ø22cm / E27 | yes |  |
-| 12 | Decke | 15632894296401 | Deckenleuchte Gold Matt – Vintage Industrie Deckenlampe / E27 | yes |  |
-| 13 | Decke | 15632934404433 | Deckenleuchte Industrial Indoor Flurlampe für Schlaf & Wohn | yes |  |
-| 14 | Decke | 15632911565137 | Deckenleuchte Schwarz & Gold Flush Mount 18cm Schirm | yes |  |
-| 15 | Decke | 15632906879313 | Deckenleuchte Schwarz Ø 29cm – Vintage Industrie Deckenlampe | yes |  |
-| 16 | Decke | 15632919855441 | Deckenleuchte schwarz, Metall für Wohn- und Schlafzimmer | yes |  |
-| 17 | Decke | 15632927916369 | Deckenleuchte Wohnzimmer modern weiß E27 | yes |  |
-| 18 | Decke | 15632912679249 | Deckenleuchte Ø 36cm Einbauleuchte Industrie | yes |  |
-| 19 | Decke | 15632920248657 | Deckenleuchten für den flur / Deckenlampen /Ø 22cm/E27 | yes |  |
-| 20 | Decke | 15632951705937 | Deko Blaue industrielle Pendelleuchten 22cm/E27 | yes |  |
-| 21 | Decke | 15632914841937 | E27 Deckenlampe Käfig Metall Schwarz | yes |  |
-| 22 | Decke | 15632937714001 | Easy fit designer deckenleuchten wohnzimmer / Ø 21cm | yes |  |
-| 23 | Decke | 15632968745297 | Einzelkopf Deckenleuchte mit Spinnenmotiv | yes |  |
-| 24 | Decke | 15632925327697 | Exklusive Designer Deckenleuchten E27 Lampenschirm aus Metall | yes |  |
-| 25 | Decke | 15632901341521 | Farbige Retro Deckenleuchte Ø30cm Metall | no |  |
-| 26 | Decke | 15632955933009 | Französische kronleuchter antik 2 kopf ,höhe 17cm schirm | yes |  |
-| 27 | Decke | 15632905830737 | Gehämmerte Deckenlampe Küche – Vintage Barlampe Industrie Gastk / Ø 26cm / E27 | yes |  |
-| 28 | Decke | 15632924606801 | Grün Metall Deckenleuchte mit schirm 22cm Deckenlampe | yes |  |
-| 29 | Decke | 15632952590673 | Grüne Affenschaukel Pendelleuchte – Dezentrale Hängelampe / Ø 22cm / E27 | yes |  |
-| 30 | Decke | 15632924213585 | Grüne Messing LED Deckenleuchte Ø 22cm / E27 Fassung | yes |  |
-| 31 | Decke | 15632925983057 | Hängedekoration deckenlampen für Bar & Café D 22cm / E27 | yes |  |
-| 32 | Decke | 15632897737041 | Industrial Deckenleuchte aus schwarzem Metallgeflecht im Chic Design | yes |  |
-| 33 | Decke | 15632909074769 | Industrial Deckenleuchte Flush Mount Metall Vintage | yes |  |
-| 34 | Decke | 15632928112977 | Industrial Gelb Metall Deckenleuchten E27 Deckenlampe | yes |  |
-| 35 | Decke | 15632931815761 | Industrie Deckenleuchte 180 Grad Verstellbar | yes |  |
-| 36 | Decke | 15632895607121 | Industrie Deckenleuchte 3 flammen lampe / Ø 21 cm | yes |  |
-| 37 | Decke | 15632936993105 | Industrie Led deckenleuchten wohnzimmer | no |  |
-| 38 | Decke | 15632904683857 | Industrie-Deckenlampe Schwarz Ø 29cm | yes |  |
-| 39 | Decke | 15632936567121 | Industrielle Deckenleuchte Drahtkäfig–E27, mehrere Farben | yes |  |
-| 40 | Decke | 15632896065873 | Industrielle Deckenleuchte Gebürstetes Kupfer dreiflammig | yes |  |
-| 41 | Decke | 15632975888721 | Industrielle Pendelleuchte Kronleuchter | yes |  |
-| 42 | Decke | 15632930144593 | Industrielle Pendelleuchte Retro Kronleuchter Deckenleuchte | yes |  |
-| 43 | Decke | 15632942399825 | Industrielle Vintage-Deckenleuchte | no |  |
-| 44 | Decke | 15632921166161 | Konische Deckenleuchte Schwarz Gold – Vintage Kegellampe Flur / Ø22cm / E27 | yes |  |
-| 45 | Decke | 15632982278481 | Kristall Kronleuchter Hängeleuchte Esszimmer 40–60 cm | yes |  |
-| 46 | Decke | 15632983327057 | Kristall Kronleuchter Hängeleuchte Esszimmer 40–80 cm | yes |  |
-| 47 | Decke | 15632914252113 | Käfig-Deckenlampe Metall-Leuchte im Industrie | yes |  |
-| 48 | Decke | 15632927228241 | LED Satinnickel Deckenleuchte E27 Rund Schirm Ø 22cm Kegelform | yes |  |
-| 49 | Decke | 15632977920337 | LED Ultraflaches Deckenpanel Einbau Rund & Quadratisch Kaltweiß | yes |  |
-| 50 | Decke | 15632926507345 | LED-Deckenleuchte E27 Lampen für das Esszimmer | yes |  |
-| 51 | Decke | 15632908452177 | Metall Deckenleuchte E27 Fassung | yes |  |
-| 52 | Decke | 15632924967249 | Modern Grau Metall Deckenleuchten E27 Deckenlampen | yes |  |
-| 53 | Decke | 15632913563985 | Moderne Deckenleuchten – Dein lampen-Highlight | yes |  |
-| 54 | Decke | 15632900063569 | Moderne Kristall Deckenlampe Ø16 cm Eleganter Kronleuchter | yes |  |
-| 55 | Decke | 15632985358673 | Moderne Tropfen Pendelleuchte aus Metall E27 Verstellbar | yes |  |
-| 56 | Decke | 15632981131601 | Moderner Kristall Kronleuchter Deckenleuchte 30cm | yes |  |
-| 57 | Decke | 15632978936145 | Moderner Kristall Kronleuchter Pendelleuchte E14 30-60cm | yes |  |
-| 58 | Decke | 15632984506705 | Moderner Kronleuchter 6-flammig E14 mit Kristalltropfen | yes |  |
-| 59 | Decke | 15632941547857 | Moderner Kronleuchter aus Metall mit kurvigen Schirmen Deckenanhänger | yes |  |
-| 60 | Decke | 15632930636113 | moderner Loft-Kronleuchter-Vogelkäfig-Lampenschirm-schwarz | yes |  |
-| 61 | Decke | 15632958423377 | Nickel matt 2-Flammig Pendllampe,E27,Deckenleuchte | yes |  |
-| 62 | Decke | 15632950722897 | Orange Hängelampen für Schlafzimmer Ø 22cm Höhe 17cm | yes |  |
-| 63 | Decke | 15632907665745 | Retro Deckenlampe Leuchte Industrie Design | yes |  |
-| 64 | Decke | 15632900555089 | Retro Deckenleuchte Diamant Käfig Schwarz Industrie E27 | yes |  |
-| 65 | Decke | 15632922345809 | Retro Deckenleuchte E27 Vintage Industrie Design | yes |  |
-| 66 | Decke | 15632902324561 | Retro Deckenleuchte Gewellt Metall Blütendesign E27 | no |  |
-| 67 | Decke | 15632918708561 | Retro Deckenleuchte Käfig Schwarz Messing Industrie E27 | yes |  |
-| 68 | Decke | 15632891838801 | Retro Deckenleuchte Metall Harbour Lampenschirm E27 | no |  |
-| 69 | Decke | 15632928833873 | Retro Deckenleuchte Schwarz Gold E27 / Wohnzimmer & Küche Lampe Flach 1/2er Set | yes |  |
-| 70 | Decke | 15632929522001 | Retro Deckenleuchte Schwenkbar Bar Beleuchtung | yes |  |
-| 71 | Decke | 15632939549009 | Retro LED Deckenleuchte für Wohnzimmer – Moderne Beleuchtung im Vintage-Stil | yes |  |
-| 72 | Decke | 15632897311057 | Retro Tresenleuchte Unterputz – Vintage Industrie Deckenlampe / Ø 21cm / E27 | yes |  |
-| 73 | Decke | 15632913039697 | Retro Unterputz Deckenleuchte Schwarz / Industrie Diamant Käfiglampe Ø 19cm | yes |  |
-| 74 | Decke | 15632935485777 | Retro Vintage E27 Deckenleuchte, quadratischer Drahtkäfig-Lampenschirm | yes |  |
-| 75 | Decke | 15632934830417 | Rustikale rote Vintage Retro Unterputz-Deckenleuchte Rustikaler Lampenschirm aus | yes |  |
-| 76 | Decke | 15632922804561 | Schwarze LED Deckenlampen 22cm für Küche & Flur | yes |  |
-| 77 | Decke | 15632959373649 | Twin kopf Hängelampen – E27 Messing, Höhe bis 100 cm | yes |  |
-| 78 | Decke | 15632910385489 | Vintage Deckenlampe Grün Messing-Fassung Flush Mount | yes |  |
-| 79 | Decke | 15632921821521 | Vintage Deckenlampe Industrial Look Schwarz Gold E27 | yes |  |
-| 80 | Decke | 15632918053201 | Vintage Deckenleuchte 22cm Deckenlampe | yes |  |
-| 81 | Decke | 15632912154961 | Vintage Deckenleuchte im Industrial-Design E27 | yes |  |
-| 82 | Decke | 15632891248977 | Vintage Deckenleuchte Metall Altmessing E27 Fassung | yes |  |
-| 83 | Decke | 15632916578641 | Vintage Deckenleuchte Schwarz Industrial Käfig-Design | yes |  |
-| 84 | Decke | 15632938795345 | Vintage Deckenleuchte Verstellbar Deckenlampe | no |  |
-| 85 | Decke | 15632903078225 | Vintage Deckenleuchte / E27 Fassung Deckenlampe zur Direktmontage | yes |  |
-| 86 | Decke | 15632940990801 | Vintage Deckenleuchte / Metall E27 Deckenlampe / Ø 32cm | yes |  |
-| 87 | Decke | 15632917430609 | Vintage Deckenleuchte Ø 22cm / Industrial Metall Deckenlampe E27 | yes |  |
-| 88 | Decke | 15632919101777 | Vintage Deckenleuchten-Set, schwarzer Schirm-⌀22cm | yes |  |
-| 89 | Decke | 15632893608273 | Vintage Farmhouse Deckenleuchte – Industrie Bistrolampe Unterputz / Ø 21cm / E27 | yes |  |
-| 90 | Decke | 15632898752849 | Vintage Geometrische Deckenlampe Schwarz Metall / Retro Käfigleuchte E27 | yes |  |
-| 91 | Decke | 15632961569105 | Vintage Hängeleuchte 2-flammig Ø 22cm Pendelleuchte | yes |  |
-| 92 | Decke | 15632903897425 | Vintage Industrie Deckenleuchte mit E27-Fassung | yes |  |
-| 93 | Decke | 15632896688465 | Vintage Industrielle Deckenleuchte-Metall-Verschiedene Farben | yes |  |
-| 94 | Decke | 15632923820369 | Vintage Lampenschirm E27 deckenleuchten für wohnzimmer/Ø 22cm | yes |  |
-| 95 | Decke | 15632979951953 | Vintage Moderner K9 Kristall Kronleuchter Schwarz/Gold | yes |  |
-| 96 | Decke | 15632960422225 | Wohnzimmer Inspiration:2-flammig ,chrom ,E27 Pendelleuchten | yes |  |
-| 97 | Decke | 15632976544081 | Zwei draht Arm Retro Hängelampen-E27 Messing, 2x100 cm Kabel | yes |  |
+| # | Type | Product ID | Title | SKU (1st variant) | In stock | Set/Pack |
+|---|---|---|---|---|---|---|
+| 1 | Pendel | 15637128446289 | 20 mm Decken Pendelleuchte weißer Kunststoff Glühbirnen Anhängerhalter | `PHRB1PWRPW` | yes |  |
+| 2 | Pendel | 15633225810257 | 5 Stück Pendelleuchte E27 Vintage DIY Hängeleuchte | `CRSF100RR5PK+PHHT1PBRRR5PK+ICST64E275PK` | yes | Set |
+| 3 | Pendel | 15633227448657 | E27 Deckenrosette Leuchte Pendelleuchte Lampenfassung | `CRSF100CH+PHCHPCRCH` | yes |  |
+| 4 | Pendel | 15633237180753 | E27 Fassung Deckenrosette Höhenverstellbare Pendelleuchte Kable | `CRSF100WH+PHTT1PCRCH` | yes |  |
+| 5 | Pendel | 15637127430481 | E27 Lampenfassung mit 90 cm Pendelkabel – Schwarz mit | `PHHT1PBRBM` | yes |  |
+| 6 | Pendel | 15637149679953 | E27 Lampenfassung mit Kabel Hanfseil für Pendelleuchte | `PHUH1HETBM` | yes |  |
+| 7 | Pendel | 15633232920913 | E27 Pendelleuchte Kabelset mit Fassung | `CRSF100SN+PHCN1PCRSN` | no |  |
+| 8 | Pendel | 15633165877585 | E27 Pendelleuchtenfassung Schwarz Metall mit 1 m PVC-Kabel | `CRSF100BM+PHRYWP1RBM` | yes |  |
+| 9 | Pendel | 15633302159697 | E27 Vintage Pendellampe – 2m Kabel, schwarz, flexibel | `PHBL2PBRBM` | yes |  |
+| 10 | Pendel | 15637152727377 | Gewebeflex Vintage Pendelleuchte Halter E27 Ersatz Lampenteil Schwarz 1M | `PHUP1PBRBM` | yes |  |
+| 11 | Pendel | 15633303896401 | Hanfseil Hängelampe – Vintage 2m Seil Doppelkopf Pendelhalter E27 | `PHDH1HETHE+ICST64E272PK` | yes |  |
+| 12 | Pendel | 15633308189009 | Knoten Hanfseil Pendelleuchte Einfaches Design / 1m & 2m | `PHHR1HETHE` | yes |  |
+| 13 | Pendel | 15637134344529 | Maritim 1m Hanfseil Pendelleuchte Vintage E27 Lampenfassung | `PHSH1HETYB` | yes |  |
+| 14 | Pendel | 15633164632401 | Matt schwarz Decken Lampenfassung industrielles hängendes Design | `CRSF100BM+PHHS1PBRBM` | yes |  |
+| 15 | Pendel | 15633302651217 | Mehrfach Pendelleuchte Vintage Hängelampe verstellbarem | `PHBR1BMRBM+ICST64E272PK` | yes |  |
+| 16 | Pendel | 15637128544593 | Metall Goldene Decke Pendelleuchte Halter Kabel | `PHRH1PWRWH` | yes |  |
+| 17 | Pendel | 15633236984145 | Moderne dezentrale Hängelampe einzeln / 2m buntem Textilkabel Pendel E27 | `CRSF100WH+PHRY2PCRBM` | yes |  |
+| 18 | Pendel | 15633237606737 | Pendelleuchte Doppelfassung / Chrom / Verstellbares Kabel | `CRSF1202CH+PHTT1PCRCH2PK` | yes |  |
+| 19 | Pendel | 15637142896977 | Pendelleuchte kurzer Lampenhalter E27 gelbes Messing 1m PVC Kabel Pendelleuchte | `PHSH1PBRYB` | yes |  |
+| 20 | Pendel | 15633241801041 | Retro Flush 3 way Decken pendelleuchte für esszimmer | `CRSF2003BM+LHNSE27BY3PK+ICST64E273PK` | yes |  |
+| 21 | Pendel | 15633131831633 | Retro Industrie Ketten Pendelleuchte E27 Fassung | `CRFF100CH+PHUP1PCRCH+CNT900CH` | yes |  |
+| 22 | Pendel | 15633303044433 | Vintage 1M Pendelleuchtenhalter für Heimdekoration | `PHCHPCRCH` | yes |  |
+| 23 | Pendel | 15633238917457 | Vintage E27 Hängelampe | `CRSF120BC+PHCH1PBRBC` | yes |  |
+| 24 | Pendel | 15633238065489 | Vintage E27 Lampenfassung mit Textilkabel & Deckenrose Fur Pendelleuchte | `CRSF1203CH+PHTT1PCRCH3PK` | yes |  |
+| 25 | Pendel | 15637128282449 | Vintage E27 Lampenpendel Schwarz Matt mit 2m Kabel | `PHHT2PBRBM` | yes |  |
+| 26 | Pendel | 15637128773969 | Vintage E27 Pendelleuchte Set Gelbmessing | `PHSF1BMRYB` | yes |  |
+| 27 | Pendel | 15637133099345 | Vintage E27 Pendelleuchte Set – 2M Textilkabel | `PHSF2BMTYB` | yes |  |
+| 28 | Pendel | 15633307042129 | Vintage Hanfseil Pendelleuchte 2-Kopf Seillampe | `PHHR1DSTHE+LDSG125LOE2742PK` | yes |  |
+| 29 | Pendel | 15633165549905 | Vintage Hängelampen einzeln Set E27 | `CRSF100RR+PHHT1PBRRR` | yes |  |
+| 30 | Pendel | 15633226203473 | Vintage Pendelleuchte E27 Sockel Lampenfassung-gebürstetes Silber | `CRSF100BS+PHSH1PBRBS` | yes |  |
+| 31 | Pendel | 15633308778833 | Vintage Retro Hanfseil-Pendelleuchte – E27 Deckenlampe-Doppelseil,1 .5m Länge | `PHHR3DSTHE+LDSG125LOE2742PK` | yes |  |
+| 32 | Pendel | 15637153087825 | Vintage schwarz pendelleuchte mit kabelschalter / DIY 3-adriges Kabel | `PSHNDEOS2PBBM+LHSHE27BA` | no | Set |
+| 33 | Pendel | 15637127889233 | Weißes Pendelkabel mit Fassung E27 | `PHHT1PWRWH` | no |  |
