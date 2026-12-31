@@ -110,3 +110,5 @@
 | 52 | Homepage + collection page, desktop + mobile | PASS |
 | 53 | Mini-cart and mobile menu still full-screen with the effect on | PASS |
 | 54 | Commit before push (154723d) | PASS |
+| 55 | Editor drift snapshotted before the change (0fafdbf) | PASS |
+| 56 | Tabs → style grid gap reduced (~97 → 58 px), desktop + mobile | PASS |

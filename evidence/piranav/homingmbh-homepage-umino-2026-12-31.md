@@ -137,3 +137,10 @@
 - Tested with injected CSS first, then committed 154723d and pushed (successful).
 - Live checks: homepage scrolled (1366 and 390) and `/collections/pendelleuchten` scrolled show content blurred behind the header; at the top of the page the header is static and white with no ::before; with the effect active the mobile menu opens at 390×900 and the mini-cart at full height (desktop 450×900, mobile 360×900); dropdown submenus keep their own white background.
 - Screenshots: `glass-header-home-1366.png`, `glass-header-home-390.png`, `glass-header-collection-1366.png`, `glass-header-mobile-menu-390.png`.
+
+
+## Less space between product tabs and style grid (2026-12-31)
+- Piranav: "too much space" between "Alle ansehen" and "Entdecken Sie Ihren Stil". Cause: tabs padding-bottom 40 + style grid padding-top 40 (plus the button's own margin).
+- Before the change, the live index.json had editor changes not yet in git (Lampenschirme row switched off; column_gap 20 → 10 on tabs, style grid and Lampenschirme; banner defaults written). Snapshot committed first: 0fafdbf.
+- Change (d39df8b): `collection_tab_hm` padding_bottom 40 → 16, `collection_packery_WBVazc` padding_top 40 → 24. The style grid CSS gap was a fixed 20px/12px; it now follows the theme column-gap setting (`var(--bs-gutter-x)`), so the editor's column gap 10 also applies to the bento grid. Push successful.
+- Live measure (button bottom → heading top): about 97 px → 58 px at 1366 and 390. Screenshots `gap-tabs-stylegrid-1366.png`, `gap-tabs-stylegrid-390.png` (sticky header hidden for the screenshot only).
