@@ -434,7 +434,7 @@ header.header_scroll_down #sticky-header .middle-bottom{background:transparent!i
 @media (max-width:767px){.template-index [id$="__banner_trafo_hm"] .bls__banner-text--grid>:not(.bls__banner-text--media){padding:24px 20px!important}}
 
 /* === Homingmbh: frosted-glass footer (all pages) — 2026-12-31 === */
-footer.footer{position:relative;background:radial-gradient(640px 340px at 10% 15%,color-mix(in srgb,var(--hm-glow,#0d53bb) 30%,transparent),transparent 70%),radial-gradient(560px 320px at 90% 75%,rgba(255,170,70,.38),transparent 70%),#eef1f6!important}
+footer.footer{position:relative;background:radial-gradient(640px 300px at 10% 55%,color-mix(in srgb,var(--hm-glow,#0d53bb) 30%,transparent),transparent 70%),radial-gradient(560px 320px at 90% 75%,rgba(255,170,70,.38),transparent 70%),#eef1f6!important}
 footer.footer{margin-top:0!important;padding-top:60px}
 footer.footer .bls__footer-middle{border-top:0!important}
 footer.footer .bls__footer-middle>.container-fluid{width:auto!important;max-width:min(1410px,calc(100% - 60px))!important;margin:0 auto;padding:36px 30px 6px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);border-radius:28px;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 24px 60px -34px rgba(11,16,32,.4)}
