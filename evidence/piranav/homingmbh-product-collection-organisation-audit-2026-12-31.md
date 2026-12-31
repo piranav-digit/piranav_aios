@@ -316,3 +316,29 @@ Next: title fixes proposed to Piranav; they need approval because they overwrite
 **Side observation, not changed:**
 - At 1366 px the header nav wraps onto a second line: "Alle Kategorien" drops below and "Steampunk" is not visible.
 - In the Transformatoren dropdown, the "IP67-wasserdichte Transformatoren" label runs under its chevron.
+
+## Phase 2: Step 11, header layout fixes (2026-12-31, Piranav: "ok fix")
+
+**1. Top menu wrapped to 2 lines on laptops.**
+- At 1366 px the centre column was 743 px wide, but the 6 items needed 790 px: 15 px item padding from `--spacing-menu`, a 270 px (25%) "Alle Kategorien" column and a 248 px "Zuletzt angesehene Produkte" column. "Steampunk" dropped to row 2. At 1280 and 1100 px, 2–3 items wrapped.
+- Fix, in `assets/custom-inner-demo.css`:
+  - 1025–1439 px: `.navigation.horizontal { --spacing-menu: 9px }` and `.col-header-left` fixed at 240 px.
+  - 1025–1365 px: `.text-recently` hidden, so it shows the clock icon only. The link and its aria-label stay.
+
+**2. "IP67-wasserdichte Transformatoren" ran under its ">" arrow.**
+- Fix: dropdown level-1 links get `padding-right: 36px` (≥1025 px), so the dropdown widens to fit the label.
+
+**Process:**
+1. Pulled the live file first; there was no drift.
+2. Tested each change by injecting it in headless Chrome before writing it.
+3. Committed (theme commit 19de2ce) before the push (Rule 2).
+4. Ran `shopify theme push --only assets/custom-inner-demo.css --allow-live --nodelete`. Success.
+
+**Live check (no injection):**
+- All 6 items are on one line at **1100 / 1280 / 1366 / 1440 / 1920 px**. Before the fix, it wrapped at 1100, 1280 and 1366.
+- Flyouts still open at 1280 and 1440 (opacity 1, visible).
+- Screenshots are in `evidence/piranav/homingmbh-menu-flyout-2026-12-31/`.
+
+**Not covered:** 1025–1099 px may still wrap one item (seen in the injected test at 1025).
+
+**Rollback:** remove the 2 appended blocks and push the file again.

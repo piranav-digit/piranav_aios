@@ -6652,4 +6652,6 @@ The logs were checked for secrets before committing: none found.
 - Root cause: an unclosed `@media (max-width:576px)` block in custom-inner-demo.css swallowed the rule.
 - Fixed and set to the 1025 px breakpoint (theme 8e67c74). Verified by real-hover headless Chrome test on live at 3 widths.
 
-**Status:** OPEN — Phase 1 PASS; Steps 1–10 PASS; D7 drafts / wall-light + shade tagging awaiting approval
+**Step 11 (2026-12-31):** top menu kept on one line at laptop widths and dropdown arrow overlap fixed (theme 19de2ce). Verified live at 5 widths.
+
+**Status:** OPEN — Phase 1 PASS; Steps 1–11 PASS; D7 drafts / wall-light + shade tagging awaiting approval

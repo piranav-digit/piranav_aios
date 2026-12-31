@@ -49,4 +49,7 @@
 | 35 | D4–D6: SKU check, type already correct, titles misleading | PASS |
 | 36 | D4–D6: 3 titles + 2 SEO titles updated, userErrors empty, handles unchanged, live page titles show new SEO title | PASS |
 
-**Result:** 34 PASS / 2 PENDING / 1 PARTIAL. Phase 2 steps 1–10 done (incl. 7b).
+| 37 | Step 11: top nav one line on live at 1100/1280/1366/1440/1920 px | PASS |
+| 38 | Step 11: dropdown arrow no longer overlaps long labels; flyouts still open at 1280/1440 | PASS |
+
+**Result:** 36 PASS / 2 PENDING / 1 PARTIAL. Phase 2 steps 1–11 done.
