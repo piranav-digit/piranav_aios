@@ -64,3 +64,16 @@
 | 32 | No white gap between tabs and style grid; counts without brackets | PASS (after fix) |
 
 **Result:** 32 PASS.
+
+
+## Step 7: Transformatoren banner
+| # | Check | Result |
+|---|---|---|
+| 33 | Chip claims checked against the collection; false "Konstantstrom" replaced | PASS |
+| 34 | Commit before push (fb8de2a, 1b28ac0, bb1db77) | PASS |
+| 35 | Columns and button inside the box (desktop and mobile) | PASS (after fix) |
+| 36 | Product image visible inside its card | PASS (after fix) |
+| 37 | Button links to /collections/transformatoren | PASS |
+| 38 | Image reused from Files, no upload | PASS |
+
+**Result:** 38 PASS.

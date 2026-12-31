@@ -90,3 +90,14 @@
 - Commits: b806f69 (section + CSS), 5f8fdaa (brackets + gap). Both pushes successful.
 - Live check: measured tiles at 1366 px are 610×540 plus 4×(305×260), each with the intended photo; captions read Spinnenlampen 45, Hanfseil 49, Flaschenzug 10, Steampunk 16, Lampenschirme 161. All 5 links point to the right collection (HTTP 200). Screenshots `stylegrid-live-1366.jpg`, `stylegrid-live-390.jpg`.
 - Note: the counts use the theme's `all_products_count` (includes sold-out products).
+
+
+## Step 7: Transformatoren banner live (2026-12-31)
+- Fact check before writing the copy (storefront feed, `transformatoren`): 67 products, all in stock. 5V 12, 12V 35, 24V 22, IP67 16, Slim 6 — all true. **Konstantstrom: 0**; the products are constant voltage, so the sample's chip "Konstantstrom" was replaced with **"Konstantspannung"**.
+- New section `banner_trafo_hm` (banner-with-text, text beside image, image right, col-md-4) directly under the style grid. Blocks: subheading "LED-Transformatoren", heading "Die Kraft hinter jedem Licht.", text, HTML chips (5V, 12V, 24V, IP67, Slim, Konstantspannung), button "Transformatoren ansehen →" → `/collections/transformatoren`. Image: existing Files product photo `dc-5v-6a-led-transformator-ip20-fuer-led-lichtbaender.jpg` (no upload).
+- CSS (homepage only): dark blue gradient box with slow amber conic light (off with reduced motion), white image card, amber eyebrow, glass chips, amber pill button.
+- Problems found and fixed during the live check:
+  1. Both columns were pushed down 155 px and the button was cut off. Cause: the theme makes the columns `position: sticky; top: var(--height-header)`; my `position: relative` turned that top into an offset. Fix: `top:auto`, no wrap, no bottom margin (1b28ac0).
+  2. The image card was empty. Cause: the theme's ratio spacer (`.bls__responsive-image::before`) pushed the image 282 px below the card, where it was clipped. Fix: hide the spacer in this banner (bb1db77). Also removed the loading placeholder override.
+- Commits: fb8de2a (section + CSS; included Shopify's harmless `disabled:false` normalisation on the style grid, checked by a JSON comparison), 1b28ac0, bb1db77. All pushes successful.
+- Live check: box 1260×456 at 1366 px, columns and button inside the box, image 264×264 inside its 300 px card; mobile 345×738, text on top, image below. Screenshots taken after scrolling to the banner: `trafo-banner-live-1366.png`, `trafo-banner-live-390.png` (script `shot-el-cdp.mjs`).
