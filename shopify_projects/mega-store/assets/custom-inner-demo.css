@@ -320,6 +320,7 @@ body .bls__section .bls__grid .bls__product-item {
 }
 
 /* === Homingmbh homepage: trust bar (icon-box) — 2026-12-31 === */
+.template-index [id$="__a33b07e7-4bfe-49be-b75c-f5ca36b7975d"] .row>div::before{content:none!important;display:none!important}
 .template-index [id$="__a33b07e7-4bfe-49be-b75c-f5ca36b7975d"] .bls__section_shipping-inner{align-items:center;height:100%;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #e3e8f2;box-shadow:0 10px 30px -18px rgba(11,16,32,.35);transition:transform .3s,box-shadow .3s}
 .template-index [id$="__a33b07e7-4bfe-49be-b75c-f5ca36b7975d"] .bls__section_shipping-inner:hover{transform:translateY(-3px);box-shadow:0 20px 50px -22px rgba(255,160,60,.55),0 0 0 1px rgba(255,181,71,.35)}
 .template-index [id$="__a33b07e7-4bfe-49be-b75c-f5ca36b7975d"] .row>div{margin-bottom:16px}
