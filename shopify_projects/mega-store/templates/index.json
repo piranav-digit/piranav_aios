@@ -515,65 +515,70 @@
     "collection_packery_WBVazc": {
       "type": "collection-packery",
       "blocks": {
-        "collection_item_RHc4t3": {
+        "style_spinnen": {
           "type": "collection_item",
           "settings": {
-            "title_collection": "",
-            "collection": "leuchten"
+            "title_collection": "Spinnenlampen",
+            "collection": "spinnenlampen",
+            "image": "shopify://shop_images/skulpturale-pendelleuchte-dezentrale-vintage-haengelampe-loft-o-29cm-e27.jpg"
           }
         },
-        "collection_item_akMBQx": {
+        "style_hanf": {
           "type": "collection_item",
           "settings": {
-            "title_collection": "",
-            "collection": "lampenschirme"
+            "title_collection": "Hanfseil",
+            "collection": "hanfseil-pendelleuchten",
+            "image": "shopify://shop_images/hanfseil-kaefig-pendelleuchte-o30cm-dezentrale-industrie-esstischlampe-e27.jpg"
           }
         },
-        "collection_item_6rUUAg": {
+        "style_zug": {
           "type": "collection_item",
           "settings": {
-            "title_collection": "",
-            "collection": "textilkabel-und-kabelzubehoer"
+            "title_collection": "Flaschenzug",
+            "collection": "flaschenzug-pendelleuchten",
+            "image": "shopify://shop_images/hoehenverstellbare-pendelleuchte-vintage-seilzug-haengelampe-o32cm-e27-rot.jpg"
           }
         },
-        "collection_item_gwNzJn": {
+        "style_steam": {
           "type": "collection_item",
           "settings": {
-            "title_collection": "",
-            "collection": "leuchtmittel"
+            "title_collection": "Steampunk",
+            "collection": "rohr-und-steampunk-leuchten",
+            "image": "shopify://shop_images/vintage-wasserrohr-wandlampe-steampunk-industrial-3.jpg"
           }
         },
-        "collection_item_JyL8T4": {
+        "style_schirm": {
           "type": "collection_item",
           "settings": {
-            "title_collection": "",
-            "collection": "rohr-und-steampunk-leuchten"
+            "title_collection": "Lampenschirme",
+            "collection": "lampenschirme",
+            "image": "shopify://shop_images/lampenschirm-e27-ersatz-deckenlampe-13cm-metall-pendelleuchte-esszimmer-kueche-2.jpg"
           }
         }
       },
       "block_order": [
-        "collection_item_RHc4t3",
-        "collection_item_akMBQx",
-        "collection_item_6rUUAg",
-        "collection_item_gwNzJn",
-        "collection_item_JyL8T4"
+        "style_spinnen",
+        "style_hanf",
+        "style_zug",
+        "style_steam",
+        "style_schirm"
       ],
-      "disabled": true,
+      "disabled": false,
       "settings": {
         "heading_logo_svg": "",
-        "heading": "Unsere Kategorien",
+        "heading": "Entdecken Sie Ihren Stil",
         "description": "",
-        "text_alignment": "text-center",
-        "container": "container-fluid",
-        "color_scheme": "scheme-b808185a-cae7-47ba-9fe9-7d81ddf7e485",
-        "hover_effect": "box-shadow",
+        "text_alignment": "text-left",
+        "container": "container",
+        "color_scheme": "scheme-013ccfbf-beb5-42e6-bc8f-8a36ab634ca7",
+        "hover_effect": "zoom",
         "show_count_product": true,
-        "image_ratio": "4/3",
+        "image_ratio": "original",
         "custom_ratio": "21:9",
-        "column_gap": 10,
-        "padding_top": 20,
+        "column_gap": 20,
+        "padding_top": 40,
         "padding_bottom": 20,
-        "reset_spacing": true
+        "reset_spacing": false
       }
     },
     "5727c44b-73b9-41f4-8157-2e2f82c0f9f8": {
@@ -1012,9 +1017,9 @@
     "1cd2b5f2-fadd-4ff0-acc8-c70a1d64767f",
     "collection_list_D8AnCE",
     "collection_tab_hm",
+    "collection_packery_WBVazc",
     "c1fdb0ad-db54-433c-b92b-3c7ffe1b276b",
     "57df02ca-a514-4383-8303-8f4c626d889c",
-    "collection_packery_WBVazc",
     "5727c44b-73b9-41f4-8157-2e2f82c0f9f8",
     "b4ddb037-5a4b-4494-b1a1-1b0913944462",
     "5af0da23-e463-43ec-9fe5-4771956d6f34",
