@@ -55,3 +55,34 @@
 
 **Rollback:** run `menuUpdate` with the 3 original items (IDs above).
 **No theme files changed. No products changed.**
+
+---
+
+## Phase 2 — Step 2: Deckenleuchten separated from Spinnenlampen (approved by Piranav 2026-12-31)
+
+Piranav: "Deckenleuchten & Spinnenlampen — I need Deckenleuchten separate, not merged."
+
+| # | Mutation | Target | Result |
+|---|---|---|---|
+| 1 | `tagsAdd` ×31 (aliased, 1 call), tag `pendel-spinne` | 27 ceiling + 4 pendant spider/octopus products (IDs in `reports/homingmbh/homingmbh-pendant-subcategory-product-list-2026-12-31.md`, Spinnenlampen list) | 31 × `userErrors: []`. `productsCount(tag:pendel-spinne)` = 23 right after (search index lag), then **31** ✓ |
+| 2 | `collectionCreate` **Spinnenlampen** (`spinnenlampen`) | Rule: tag `pendel-spinne` AND variantInventory > 0 (matchType ALL) | Created `gid://shopify/Collection/704619184465` |
+| 3 | `publishablePublish` | Online Store publication 362678681937 | `userErrors: []` |
+| 4 | `collectionUpdate` on 692770177361 | title "Deckenleuchten & Spinnenlampen" → **"Deckenleuchten"**; handle → `deckenleuchten` with `redirectNewHandle: true`; exclusion added: tag `pendel-spinne` | `userErrors: []`; product type and inclusion rule unchanged |
+| 5 | `menuUpdate` `menu-leuchten` | Item 959504941393 renamed to "Deckenleuchten"; new item "Spinnenlampen" (959509102929) added third | `userErrors: []` |
+
+**Verification:**
+- **Admin counts:** Deckenleuchten = **100** (127 − 27 ceiling-typed spiders). Spinnenlampen = **29** (31 tagged − 2 out of stock). The Leuchten group still has 600, because product types were not changed.
+- **URL redirect:** `/collections/deckenleuchten-und-spinnenlampen` → `/collections/deckenleuchten` was created by Shopify. A live check returned **301** to the new URL.
+- **Live storefront:**
+  - `/collections/deckenleuchten` returns 200 with 100 products in the feed.
+  - `/collections/spinnenlampen` returns 200 with 29 products.
+  - The menu links pendelleuchten, deckenleuchten and spinnenlampen are all present. The old handle appears 0 times on the page and 0 times on the homepage.
+- **Local theme copy:** no file in `shopify_projects/mega-store` references the old handle.
+
+**Menu `menu-leuchten` now:** Pendelleuchten · Deckenleuchten · Spinnenlampen · Wandleuchten · Außenleuchten · Tisch- & Stehleuchten.
+
+**Rollback:**
+- Remove the exclusion condition and set the title and handle back (the redirect stays harmless).
+- Remove the Spinnenlampen menu item.
+- Unpublish or delete collection 704619184465. Unpublishing is done in Shopify admin.
+- Remove the tag with `tagsRemove`.

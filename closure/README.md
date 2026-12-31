@@ -6595,4 +6595,10 @@ The logs were checked for secrets before committing: none found.
 
 **Pendant sub-category list (2026-12-31):** Piranav asked for spider / hemp / pulley / single sub-categories. A read-only list was built (public feed, 296 pendants + 127 ceiling; keyword rules): Spinnenlampen 31, Hanfseil 46, Flaschenzug 10, Mehrflammig 56, Einzel 215, Pendel-Kabelsets 26. Report `reports/homingmbh/homingmbh-pendant-subcategory-product-list-2026-12-31.md`. It replaces N2/N3/N3b/N3c. Nothing tagged yet.
 
-**Status:** OPEN — Phase 1 PASS; Step 1 (L1) PASS; pendant list review / D1 / tagging / new collections / L2 awaiting approval
+**Step 2 update (2026-12-31):** Deckenleuchten separated from Spinnenlampen (Piranav request).
+- 31 products tagged `pendel-spinne`.
+- New smart collection Spinnenlampen (704619184465, tag AND stock > 0) published, with 29 products.
+- "Deckenleuchten & Spinnenlampen" renamed to Deckenleuchten: handle `deckenleuchten`, 301 redirect from the old handle, exclusion on the spider tag, 100 products.
+- `menu-leuchten` updated; verified on the live site.
+
+**Status:** OPEN — Phase 1 PASS; Steps 1–2 PASS; remaining pendant groups (Hanfseil, Flaschenzug, Einzel, Mehrflammig, Kabelsets) / D1 / L2 awaiting approval

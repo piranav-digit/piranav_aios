@@ -17,4 +17,10 @@
 | 11 | L1 menuUpdate userErrors empty; re-read shows 5 items, 3 original IDs kept | PASS |
 | 12 | Live storefront (cache-busted) shows the Pendel + Decken links 2× each (top + side menu) | PASS |
 
-**Result:** 9 PASS / 2 PENDING / 1 PARTIAL. Phase 1 complete; Phase 2 step 1 (L1) done; other rows await approval.
+| 13 | Step 2: 31 tagsAdd userErrors empty; tag count 31 | PASS |
+| 14 | Step 2: Spinnenlampen created + published; 29 products (in stock) | PASS |
+| 15 | Step 2: Deckenleuchten renamed, exclusion active, count 100 | PASS |
+| 16 | Step 2: old URL 301 → /collections/deckenleuchten; 0 old-handle refs on live pages | PASS |
+| 17 | Step 2: menu-leuchten shows Pendel / Decken / Spinnen links live | PASS |
+
+**Result:** 14 PASS / 2 PENDING / 1 PARTIAL. Phase 1 complete; Phase 2 step 1 (L1) done; other rows await approval.

@@ -1,6 +1,6 @@
 # Homingmbh: Pendant sub-category product list (for Piranav review)
 
-**Date:** 2026-12-31 · **Status:** READ-ONLY. Nothing has been tagged or created yet.
+**Date:** 2026-12-31 · **Status:** Spinnenlampen DONE 2026-12-31: 31 tagged `pendel-spinne`, collection `spinnenlampen` live, and Deckenleuchten separated (100). The other groups are not tagged yet.
 **Parent audit:** `reports/homingmbh/homingmbh-product-collection-organisation-audit-2026-12-31.md`. This list replaces proposals N2/N3/N3b/N3c there.
 **Source:** public storefront feed `/collections/<handle>/products.json`. It returned 296 Pendelleuchten and 127 Deckenleuchten & Spinnenlampen, the same as Shopify's ACTIVE counts.
 **Method:** title keyword rules (script `classify_pendants.py`; the rules are below). A product can be in more than one group. "In stock" means at least one variant is available. The collections will use the rule **tag AND stock > 0**, so out-of-stock products only appear once they're restocked.
@@ -9,7 +9,7 @@
 
 | Sub-category (German) | Your name | Tag (proposed) | Products | In stock (will show) | Applies to |
 |---|---|---|---|---|---|
-| Spinnenlampen | Spider lights | `pendel-spinne` | 31 | 29 | 24 ceiling + 7 pendants |
+| Spinnenlampen | Spider lights | `pendel-spinne` ✅ live | 31 | 29 | 27 ceiling + 4 pendants |
 | Hanfseil-Pendelleuchten | Hemp lights | `pendel-hanfseil` | 46 | 45 | 45 pendants + 1 ceiling |
 | Flaschenzug-Pendelleuchten | Pulley lights | `pendel-flaschenzug` | 10 | 10 | 7 pendants + 3 ceiling |
 | Mehrflammige Pendelleuchten | Multi lights | `pendel-mehrflammig` | 56 | 51 | pendants |
