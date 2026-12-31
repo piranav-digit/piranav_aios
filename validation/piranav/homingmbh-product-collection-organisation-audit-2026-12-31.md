@@ -34,4 +34,9 @@
 | 24 | Step 5: settings_data committed (13aab16) before push; only that file pushed to live | PASS |
 | 25 | Step 5: live page shows 14 Transformatoren links ×2, Blau-Weiß 0×, order Leuchten → Transformatoren | PASS |
 
-**Result:** 22 PASS / 2 PENDING / 1 PARTIAL. Phase 1 complete; Phase 2 steps 1–5 done; other rows await approval.
+| 26 | Step 6: 336 tagsAdd userErrors empty; 6 tag counts equal SKU plan (47/51/10/65/201/33) | PASS |
+| 27 | Step 6: 5 collections created + published, userErrors empty | PASS |
+| 28 | Step 6: live counts equal plan (45/49/10/58/185/30); Deckenleuchten 88 as expected | PASS |
+| 29 | Step 6: menu-leuchten Pendelleuchten has 5 sub-links, each live 2× | PASS |
+
+**Result:** 26 PASS / 2 PENDING / 1 PARTIAL. Phase 1 complete; Phase 2 steps 1–6 done; other rows await approval.

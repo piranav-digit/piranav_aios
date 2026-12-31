@@ -168,3 +168,48 @@ Piranav: "Deckenleuchten & Spinnenlampen — I need Deckenleuchten separate, not
 **Rollback:**
 - Remove the 2 blocks and their `block_order` entries, then push `settings_data.json` again (or revert `13aab16` and push).
 - Run `menuDelete` on Menu/358610993489.
+
+## Phase 2: Step 6, pendant sub-categories (SKU-based) live (2026-12-31, Piranav approved "ok": packs stay in Einzel, Flaschenzug own collection, +16 spider)
+
+**Plan:** `reports/homingmbh/homingmbh-pendant-subcategory-product-list-2026-12-31.md` v2 (commit 37807d8).
+- Scratchpad tag plan: `pendant_sku_tags.json`.
+- Classifier: `reports/homingmbh/classify_pendants_sku-2026-12-31.py`.
+
+**Writes:**
+- 336 × `tagsAdd` (407 tag adds) in 6 aliased batches (60/60/60/60/60/36), all with `userErrors: []`. `tagsAdd` only adds, so existing tags were kept.
+- 5 × `collectionCreate`, rule = tag AND stock > 0, all with `userErrors: []`:
+
+| Collection | Handle | ID |
+|---|---|---|
+| Hanfseil-Pendelleuchten | hanfseil-pendelleuchten | Collection/704619807057 |
+| Flaschenzug-Pendelleuchten | flaschenzug-pendelleuchten | Collection/704619839825 |
+| Mehrflammige Pendelleuchten | mehrflammige-pendelleuchten | Collection/704619872593 |
+| Einzel-Pendelleuchten | einzel-pendelleuchten | Collection/704619905361 |
+| Pendel-Kabelsets | pendel-kabelsets | Collection/704619938129 |
+
+- 5 × `publishablePublish` to the Online Store, all with `userErrors: []`.
+- `menuUpdate` menu-leuchten (Menu/357353849169):
+  - Pendelleuchten now has 5 children: Einzel, Mehrflammig, Hanfseil, Flaschenzug, Kabelsets.
+  - All 6 top-level items keep their IDs.
+  - Spinnenlampen stays top-level.
+
+**Admin tag counts:** pendel-spinne 47 · pendel-hanfseil 51 · pendel-flaschenzug 10 · pendel-mehrflammig 65 · pendel-einzel 201 · pendel-kabelset 33. All equal the plan.
+
+**Live storefront (in stock):**
+
+| Collection | Expected | Live |
+|---|---|---|
+| Spinnenlampen | 45 | 45 |
+| Hanfseil | 49 | 49 |
+| Flaschenzug | 10 | 10 |
+| Mehrflammig | 58 | 58 |
+| Einzel | 185 | 185 |
+| Kabelsets | 30 | 30 |
+
+- Deckenleuchten 100 → **88**: 12 ceiling-typed products were newly tagged `pendel-spinne` and are excluded by its rule.
+- The 5 new menu links each appear 2× on `/collections/leuchten` (top + side menu).
+
+**Rollback:**
+- Run `tagsRemove` per the plan JSON. The 31 step-2 `pendel-spinne` tags must be kept.
+- Run `collectionDelete` on the 5 IDs above.
+- Run `menuUpdate` with the Pendelleuchten item without children.

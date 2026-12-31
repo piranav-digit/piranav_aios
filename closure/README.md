@@ -6629,4 +6629,10 @@ The logs were checked for secrets before committing: none found.
 - Report `reports/homingmbh/homingmbh-pendant-subcategory-product-list-2026-12-31.md`, script `classify_pendants_sku-2026-12-31.py`.
 - Nothing tagged.
 
-**Status:** OPEN — Phase 1 PASS; Steps 1–5 PASS; remaining pendant groups (Hanfseil, Flaschenzug, Einzel, Mehrflammig, Kabelsets) / D3 CODCCR / L2 awaiting approval
+**Step 6 (2026-12-31):**
+- 336 pendant and ceiling products tagged by the SKU plan.
+- 5 new collections live: Hanfseil 49, Flaschenzug 10, Mehrflammig 58, Einzel 185, Kabelsets 30. Spinnenlampen went 29 → 45; Deckenleuchten 100 → 88.
+- 5 sub-links added under Pendelleuchten in the live menu.
+- Evidence §Step 6.
+
+**Status:** OPEN — Phase 1 PASS; Steps 1–6 PASS; D3 CODCCR / wall-light + shade tagging / D4–D7 awaiting approval
