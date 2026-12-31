@@ -86,3 +86,26 @@ Piranav: "Deckenleuchten & Spinnenlampen — I need Deckenleuchten separate, not
 - Remove the Spinnenlampen menu item.
 - Unpublish or delete collection 704619184465. Unpublishing is done in Shopify admin.
 - Remove the tag with `tagsRemove`.
+
+---
+
+## Phase 2 — Step 3 (D1): 4 orphan power supplies re-typed (approved by Piranav 2026-12-31)
+
+**Mutation:** `productUpdate` ×4 (aliased), field `productType` only. All `userErrors: []`.
+
+| Product ID | Title | Stock | Before | After |
+|---|---|---|---|---|
+| 11293233185105 | LED Netzteil IP20 Schaltnetzteil Trafo 5V / 12V / 24V ~1005 | 3,932 | Transformatoren & Netzteile | Netzteile & LED-Treiber |
+| 11293315432785 | LED Netzteil 5V IP20 Schaltnetzteil Trafo ~1006 | 973 | Transformatoren & Netzteile | Netzteile & LED-Treiber |
+| 11293596713297 | LED Netzteil 12V IP20 Schaltnetzteil Trafo ~1007 | 2,069 | Transformatoren & Netzteile | Netzteile & LED-Treiber |
+| 11293674176849 | LED Netzteil 24V IP20 Schaltnetzteil Trafo ~1008 | 890 | Transformatoren & Netzteile | Netzteile & LED-Treiber |
+
+**Before:** all 4 were in 0 collections. Tags were unchanged (`IP20`, `Trafo`, voltage).
+
+**After:**
+- `productsCount(product_type:'Netzteile & LED-Treiber')` = **92** (was 88).
+- `productsCount(product_type:'Transformatoren & Netzteile')` = 0, and that type has disappeared from `productTypes`.
+- Smart-collection membership was recalculated by Shopify in the background, about 1 minute later.
+- Live storefront feed: **Netzteile & LED-Treiber = 92** (was 88) and **Elektro = 113** (was 109). All 4 products (~1005 to ~1008) are present.
+
+**Rollback:** run `productUpdate` with `productType: "Transformatoren & Netzteile"` on the same 4 IDs.

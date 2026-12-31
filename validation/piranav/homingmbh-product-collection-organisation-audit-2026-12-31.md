@@ -23,4 +23,7 @@
 | 16 | Step 2: old URL 301 → /collections/deckenleuchten; 0 old-handle refs on live pages | PASS |
 | 17 | Step 2: menu-leuchten shows Pendel / Decken / Spinnen links live | PASS |
 
-**Result:** 14 PASS / 2 PENDING / 1 PARTIAL. Phase 1 complete; Phase 2 step 1 (L1) done; other rows await approval.
+| 18 | Step 3 (D1): 4 productUpdate userErrors empty; type count 92; old type gone | PASS |
+| 19 | Step 3 (D1): live Netzteile 92 + Elektro 113, all 4 present | PASS |
+
+**Result:** 16 PASS / 2 PENDING / 1 PARTIAL. Phase 1 complete; Phase 2 step 1 (L1) done; other rows await approval.

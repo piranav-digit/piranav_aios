@@ -6601,4 +6601,6 @@ The logs were checked for secrets before committing: none found.
 - "Deckenleuchten & Spinnenlampen" renamed to Deckenleuchten: handle `deckenleuchten`, 301 redirect from the old handle, exclusion on the spider tag, 100 products.
 - `menu-leuchten` updated; verified on the live site.
 
-**Status:** OPEN — Phase 1 PASS; Steps 1–2 PASS; remaining pendant groups (Hanfseil, Flaschenzug, Einzel, Mehrflammig, Kabelsets) / D1 / L2 awaiting approval
+**Step 3 update (2026-12-31):** D1 done. 4 power supplies (~1005 to ~1008, stock 7,864) re-typed from "Transformatoren & Netzteile" to "Netzteile & LED-Treiber". They are live in Netzteile (92) and Elektro (113).
+
+**Status:** OPEN — Phase 1 PASS; Steps 1–3 PASS; remaining pendant groups (Hanfseil, Flaschenzug, Einzel, Mehrflammig, Kabelsets) / Transformatoren tagging / L2 awaiting approval
