@@ -115,3 +115,5 @@
 | 57 | Transformatoren banner glass panel, desktop + mobile, text readable | PASS |
 | 58 | Glass footer on homepage + collection page, desktop + mobile; card inside the screen | PASS |
 | 59 | Commit before push (51550ae) | PASS |
+| 60 | Footer card centred and aligned with bottom row at 1920 / 1366 / 390 | PASS |
+| 61 | No white band between SEO section and footer | PASS |

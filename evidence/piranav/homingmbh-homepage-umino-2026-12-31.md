@@ -152,3 +152,10 @@
 - Footer (all pages, shared section): background #eef1f6 with blue (`--hm-glow`) and amber light spots; the footer columns sit on a frosted white glass card (55% white, blur 18px, radius 28px, soft shadow); bottom bar transparent; 90% white fallback without backdrop-filter support. No fixed elements inside the card, so no drawer is trapped.
 - Found in the injected-CSS test: the theme sets the footer container to width 100%, so the margins pushed the card 30px off screen (button cut off). Fixed with `width:auto!important`. Card edges now 30–1321 at 1366 and 12–363 at 390. The page's 1440px scroll width comes from the announcement bar and also exists without this CSS.
 - Commit 51550ae, push successful. Live: banner panel and footer card computed backdrop-filter present; screenshots `glass-trafo-banner-*.png` (homepage) and `glass-footer-collection-*.png` (`/collections/transformatoren-slim`).
+
+
+## Footer on large screens (2026-12-31)
+- Piranav (screenshot at ~1920 px): the glass footer card sat on the left, and there was a white band above the footer.
+- Causes: the theme caps the footer container at 1470px, and my fixed 30px margins kept the card left (30–1500). The white band was the footer's 60px margin-top over the white body background, plus the two 1px end divider sections on the homepage (the thin line).
+- Fix (41715ce, f7381a3): card `max-width:min(1410px,calc(100% - 60px)); margin:0 auto` (mobile: 100% - 24px), so it lines up with the bottom row. Footer margin-top 0 with padding-top 60 (mobile 32), so the space has the footer background. Homepage end dividers `30c7af88-…` and `14df2a8c-…` set to disabled (can be switched back in the editor). The blue light spot moved down (10% 55%) so it is not cut at the footer's top edge.
+- Live: card 248–1658 = bottom row 248–1658 at 1920; 30–1321 at 1366; 12–363 at 390; gap between SEO section and footer 0px. Screenshots `glass-footer-1920.png`, `-1366.png`, `-390.png`.
