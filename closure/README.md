@@ -6759,5 +6759,5 @@ The logs were checked for secrets before committing: none found.
 | Queryability | YES |
 | Capability / Docs / Handover / Reports / Duplicate-risk / Source-map | N/A — reuses Homingmbh homepage capability; playbook already covers it |
 | Blockers | None. Note: pre-existing unclosed @media in custom-inner-demo.css fixed (it had made all later rules phone-only) |
-| Next step | Further homepage steps on FR (trust bar, hover glow, banner glass) — Piranav picks; or 7 match-ANY collections; filters |
+| Next step | Boxed layout like Homingmbh — analysed + preview, waiting for yes: theme setting Layout full-width → container-fluid (header) + boxed homepage responsive-banner CSS (evidence Step 6). Then further homepage steps (trust bar, hover glow); 7 match-ANY collections; filters |
 | Status | OPEN — homepage redesign continues step by step (header + footer step PASS) |

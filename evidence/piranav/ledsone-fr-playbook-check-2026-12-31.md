@@ -163,3 +163,9 @@ Prompt: `prompts/shopify/homingmbh-homepage-umino-redesign.md` (new "Reuse on an
 | Mobile 390 menu panel | opens 390×900 |
 
 Screenshots: `evidence/piranav/ledsone-fr-glass-2026-12-31/` (header-top-1366/390, footer-1366/390 = injected test; live-header-top-1366, live-header-sticky-1366, live-footer-1920, live-footer-390 = live).
+
+## Step 6 — analysed, NOT applied (Piranav: "set layout with 1600px like homin header and everything" → clarified with screenshots → "not yet, done today")
+- Piranav meant the **boxed/centred layout**, not a bigger number. Live at 1920: both stores use `general_layout` Default (`--body-custom-width-container` 1260px, fluid 1410px); Homingmbh's saved `custom_width_bd` 1600 is inactive.
+- Real differences: (1) global theme setting `container` (Theme settings → General → Layout, used in `snippets/header.liquid` line 6) = `full-width` on FR vs `container-fluid` on Homingmbh → FR header row spans 0–1905 (logo at 30px) vs Homingmbh 218–1688 (logo at 248px). (2) FR hero is the custom `responsive-banner` section (`responsive_banner_DWqtVz`), whose `full_width` checkbox has no CSS effect → always edge to edge; Homingmbh uses a `slideshow` with container-fluid, padding-top 30, rounded.
+- Preview (injected CSS only, nothing written): `evidence/piranav/ledsone-fr-glass-2026-12-31/preview-boxed-1920.png`. Preview CSS: header `.full-width.d-flex.align-items-center` max-width fluid+gutter; `.template-index [id*="__responsive_banner_"]` padding 30px gutter 0, inner `[class^="banner-"]` max-width var(--bls-container-fluid-width), radius 22 (mobile 12px / 16).
+- **Proposed next session (needs yes):** pull fresh `config/settings_data.json`, set `container` → `container-fluid` only, push `--only config/settings_data.json`; append boxed-banner CSS block to `custom-inner-demo.css`; verify 1920/1366/390.
