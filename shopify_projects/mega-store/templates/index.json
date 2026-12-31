@@ -79,6 +79,203 @@
         "reset_spacing": true
       }
     },
+    "homin_seasonal_banners_6HNCbE": {
+      "type": "homin-seasonal-banners",
+      "blocks": {
+        "campaign_GaaNzm": {
+          "type": "campaign",
+          "settings": {
+            "title": "Neujahr",
+            "start": "12-31",
+            "end": "01-06",
+            "preview": false,
+            "main_link": "",
+            "main_alt": "",
+            "main_heading": "",
+            "main_text": "",
+            "main_button": "",
+            "text_position": "left",
+            "text_color": "#ffffff",
+            "sub1_link": "",
+            "sub1_alt": "",
+            "sub2_link": "",
+            "sub2_alt": "",
+            "sub3_link": "",
+            "sub3_alt": ""
+          }
+        },
+        "campaign_TbU3we": {
+          "type": "campaign",
+          "settings": {
+            "title": "Frühling",
+            "start": "03-20",
+            "end": "05-31",
+            "preview": false,
+            "main_link": "",
+            "main_alt": "",
+            "main_heading": "",
+            "main_text": "",
+            "main_button": "",
+            "text_position": "left",
+            "text_color": "#ffffff",
+            "sub1_link": "",
+            "sub1_alt": "",
+            "sub2_link": "",
+            "sub2_alt": "",
+            "sub3_link": "",
+            "sub3_alt": ""
+          }
+        },
+        "campaign_iC8GVq": {
+          "type": "campaign",
+          "settings": {
+            "title": "Sommer",
+            "start": "06-01",
+            "end": "08-31",
+            "preview": false,
+            "main_link": "",
+            "main_alt": "",
+            "main_heading": "",
+            "main_text": "",
+            "main_button": "",
+            "text_position": "left",
+            "text_color": "#ffffff",
+            "sub1_link": "",
+            "sub1_alt": "",
+            "sub2_link": "",
+            "sub2_alt": "",
+            "sub3_link": "",
+            "sub3_alt": ""
+          }
+        },
+        "campaign_xPXrT6": {
+          "type": "campaign",
+          "settings": {
+            "title": "Halloween",
+            "start": "10-24",
+            "end": "10-31",
+            "preview": false,
+            "main_link": "",
+            "main_alt": "",
+            "main_heading": "",
+            "main_text": "",
+            "main_button": "",
+            "text_position": "left",
+            "text_color": "#ffffff",
+            "sub1_link": "",
+            "sub1_alt": "",
+            "sub2_link": "",
+            "sub2_alt": "",
+            "sub3_link": "",
+            "sub3_alt": ""
+          }
+        },
+        "campaign_tx9fGm": {
+          "type": "campaign",
+          "settings": {
+            "title": "Herbst",
+            "start": "09-01",
+            "end": "11-20",
+            "preview": false,
+            "main_link": "",
+            "main_alt": "",
+            "main_heading": "",
+            "main_text": "",
+            "main_button": "",
+            "text_position": "left",
+            "text_color": "#ffffff",
+            "sub1_link": "",
+            "sub1_alt": "",
+            "sub2_link": "",
+            "sub2_alt": "",
+            "sub3_link": "",
+            "sub3_alt": ""
+          }
+        },
+        "campaign_ni8A76": {
+          "type": "campaign",
+          "settings": {
+            "title": "Black Friday 2026",
+            "start": "2026-11-23",
+            "end": "2026-11-30",
+            "preview": false,
+            "main_link": "",
+            "main_alt": "",
+            "main_heading": "",
+            "main_text": "",
+            "main_button": "",
+            "text_position": "left",
+            "text_color": "#ffffff",
+            "sub1_link": "",
+            "sub1_alt": "",
+            "sub2_link": "",
+            "sub2_alt": "",
+            "sub3_link": "",
+            "sub3_alt": ""
+          }
+        },
+        "campaign_fUb7gF": {
+          "type": "campaign",
+          "settings": {
+            "title": "Weihnachten",
+            "start": "12-01",
+            "end": "12-26",
+            "preview": false,
+            "main_link": "",
+            "main_alt": "",
+            "main_heading": "",
+            "main_text": "",
+            "main_button": "",
+            "text_position": "left",
+            "text_color": "#ffffff",
+            "sub1_link": "",
+            "sub1_alt": "",
+            "sub2_link": "",
+            "sub2_alt": "",
+            "sub3_link": "",
+            "sub3_alt": ""
+          }
+        },
+        "default_AeLNPj": {
+          "type": "default",
+          "settings": {
+            "main_link": "",
+            "main_alt": "",
+            "main_heading": "",
+            "main_text": "",
+            "main_button": "",
+            "text_position": "left",
+            "text_color": "#ffffff",
+            "sub1_link": "",
+            "sub1_alt": "",
+            "sub2_link": "",
+            "sub2_alt": "",
+            "sub3_link": "",
+            "sub3_alt": ""
+          }
+        }
+      },
+      "block_order": [
+        "campaign_GaaNzm",
+        "campaign_TbU3we",
+        "campaign_iC8GVq",
+        "campaign_xPXrT6",
+        "campaign_tx9fGm",
+        "campaign_ni8A76",
+        "campaign_fUb7gF",
+        "default_AeLNPj"
+      ],
+      "disabled": true,
+      "name": "Seasonal banners",
+      "settings": {
+        "layout": "side",
+        "container": "container-fluid",
+        "gap": 16,
+        "radius": 12,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
     "1cd2b5f2-fadd-4ff0-acc8-c70a1d64767f": {
       "type": "banner-image",
       "blocks": {
@@ -215,7 +412,7 @@
         "description": "",
         "text_alignment": "text-center",
         "container": "container",
-        "color_scheme": "",
+        "color_scheme": "scheme-b808185a-cae7-47ba-9fe9-7d81ddf7e485",
         "design_layout": "grid",
         "design_collection": "design-2",
         "hover_effect": "none",
@@ -239,7 +436,7 @@
         "reveal_on_scroll": false,
         "padding_top": 20,
         "padding_bottom": 0,
-        "reset_spacing": false
+        "reset_spacing": true
       }
     },
     "c1fdb0ad-db54-433c-b92b-3c7ffe1b276b": {
@@ -352,13 +549,14 @@
         "collection_item_gwNzJn",
         "collection_item_JyL8T4"
       ],
+      "disabled": true,
       "settings": {
         "heading_logo_svg": "",
         "heading": "Unsere Kategorien",
         "description": "",
         "text_alignment": "text-center",
         "container": "container-fluid",
-        "color_scheme": "",
+        "color_scheme": "scheme-b808185a-cae7-47ba-9fe9-7d81ddf7e485",
         "hover_effect": "box-shadow",
         "show_count_product": true,
         "image_ratio": "4/3",
@@ -371,6 +569,7 @@
     },
     "5727c44b-73b9-41f4-8157-2e2f82c0f9f8": {
       "type": "products-carousel",
+      "disabled": true,
       "settings": {
         "heading_logo_svg": "",
         "heading": "Lampenzubehör",
@@ -730,96 +929,12 @@
         "padding_bottom": 0,
         "reset_spacing": true
       }
-    },
-    "homin_seasonal_banners": {
-      "type": "homin-seasonal-banners",
-      "disabled": true,
-      "blocks": {
-        "season_neujahr": {
-          "type": "campaign",
-          "settings": {
-            "title": "Neujahr",
-            "start": "12-31",
-            "end": "01-06"
-          }
-        },
-        "season_fruehling": {
-          "type": "campaign",
-          "settings": {
-            "title": "Frühling",
-            "start": "03-20",
-            "end": "05-31"
-          }
-        },
-        "season_sommer": {
-          "type": "campaign",
-          "settings": {
-            "title": "Sommer",
-            "start": "06-01",
-            "end": "08-31"
-          }
-        },
-        "season_halloween": {
-          "type": "campaign",
-          "settings": {
-            "title": "Halloween",
-            "start": "10-24",
-            "end": "10-31"
-          }
-        },
-        "season_herbst": {
-          "type": "campaign",
-          "settings": {
-            "title": "Herbst",
-            "start": "09-01",
-            "end": "11-20"
-          }
-        },
-        "season_blackfriday": {
-          "type": "campaign",
-          "settings": {
-            "title": "Black Friday 2026",
-            "start": "2026-11-23",
-            "end": "2026-11-30"
-          }
-        },
-        "season_weihnachten": {
-          "type": "campaign",
-          "settings": {
-            "title": "Weihnachten",
-            "start": "12-01",
-            "end": "12-26"
-          }
-        },
-        "season_default": {
-          "type": "default",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "season_neujahr",
-        "season_fruehling",
-        "season_sommer",
-        "season_halloween",
-        "season_herbst",
-        "season_blackfriday",
-        "season_weihnachten",
-        "season_default"
-      ],
-      "settings": {
-        "layout": "side",
-        "container": "container-fluid",
-        "gap": 16,
-        "radius": 12,
-        "padding_top": 20,
-        "padding_bottom": 20
-      }
     }
   },
   "order": [
     "2e2f1ef1-d950-4daf-8521-a65f25d0e351",
-    "homin_seasonal_banners",
     "0c521c75-5d82-4dd6-aecc-f519d8907411",
+    "homin_seasonal_banners_6HNCbE",
     "1cd2b5f2-fadd-4ff0-acc8-c70a1d64767f",
     "collection_list_D8AnCE",
     "c1fdb0ad-db54-433c-b92b-3c7ffe1b276b",
