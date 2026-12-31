@@ -120,3 +120,14 @@
 | 62 | Glass header at top of page (1920/1366/390) and while stuck; switches back correctly | PASS |
 | 63 | Mobile menu and mini-cart full-screen with top-state glass | PASS |
 | 64 | Style grid mobile tiles square, whole photo visible (390/360); desktop unchanged | PASS |
+
+
+## Collections, filters, menu (HOMING-COLL-2026-12-31-002)
+| # | Check | Result |
+|---|---|---|
+| 65 | 3 product options renamed (Farbe → Ausführung ×2, Lichtfarbe ×1); variants unchanged on storefront (5/4/2) | PASS |
+| 66 | 12 cable products tagged; live sub-collection counts 12 / 5 / 18 / 11 as expected | PASS |
+| 67 | Plug-in pendant type → Pendelleuchten; collections pendelleuchten + leuchten; cable collection 60 → 59 | PASS |
+| 68 | Pendelleuchten excludes pendel-kabelset: live 306 → 273, 0 sets left; Pendel-Kabelsets still 30 | PASS |
+| 69 | Lampenzubehör top menu shows 4 cable sub-collections on real hover; other 5 items unchanged | PASS |
+| 70 | Audit of in-stock rule: 40/55 have it, 15 listed (3 ANY collections flagged) — no change made | PASS (report) |
