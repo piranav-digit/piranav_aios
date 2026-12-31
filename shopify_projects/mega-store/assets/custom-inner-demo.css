@@ -285,3 +285,16 @@ body .bls__section .bls__grid .bls__product-item {
   :root {
     --grey-color: #525252;
   }
+/* Homingmbh 2026-12-31: open 2nd-level flyouts in the top (horizontal) dropdown menu on desktop.
+   Theme JS (HoverIntent) only adds .visible to .bls__menu-parent (level 0), so level-1 children
+   (e.g. Transformatoren > Normale / IP67, Leuchten > Pendelleuchten) never opened. */
+@media (min-width: 1200px) {
+  .horizontal-list .default_dropdown li:hover > .subLinks,
+  .horizontal-list .default_dropdown li:focus-within > .subLinks {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: unset;
+    transform: none !important;
+    -webkit-transform: none !important;
+  }
+}
