@@ -300,3 +300,21 @@ body .bls__section .bls__grid .bls__product-item {
     -webkit-transform: none !important;
   }
 }
+
+/* Homingmbh 2026-12-31: keep the top menu on ONE line on laptop widths.
+   At 1025–1439px the 6 top items (790px) did not fit the centre column (e.g. 743px at 1366),
+   so "Steampunk" wrapped to a 2nd row. Tighter item spacing + fixed 240px "Alle Kategorien" column;
+   at <=1365px the "Zuletzt angesehene Produkte" label shows as icon only (link + aria-label stay). */
+@media (min-width: 1025px) and (max-width: 1439px) {
+  .navigation.horizontal { --spacing-menu: 9px; }
+  .col-menu-center > .col-header-left { flex: 0 0 240px; max-width: 240px; }
+}
+@media (min-width: 1025px) and (max-width: 1365px) {
+  .col-header-right .text-recently { display: none; }
+}
+
+/* Homingmbh 2026-12-31: room for the ">" arrow on dropdown items with a sub-menu
+   (long labels such as "IP67-wasserdichte Transformatoren" ran under the arrow). */
+@media (min-width: 1025px) {
+  .horizontal-list .default_dropdown .dropdown > li > a.level-1 { padding-right: 36px; }
+}
