@@ -407,3 +407,8 @@ body .bls__section .bls__grid .bls__product-item {
 .template-index [id$="__seo_text_hm"] .hm-seo .bls__section-des a{color:#0b57d0;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(11,87,208,.25);transition:border-color .2s,color .2s}
 .template-index [id$="__seo_text_hm"] .hm-seo .bls__section-des a:hover,.template-index [id$="__seo_text_hm"] .hm-seo .bls__section-des a:focus-visible{color:#083f99;border-bottom-color:#ffb547}
 @media (max-width:767px){.template-index [id$="__seo_text_hm"] .hm-seo{grid-template-columns:1fr;gap:14px;padding:24px;border-radius:22px}.template-index [id$="__seo_text_hm"] .hm-seo .bls__section-heading{font-size:24px!important}}
+
+/* === Homingmbh homepage: product cards edge-to-edge photo — 2026-12-31 === */
+.template-index :is([id$="__collection_tab_hm"],[id$="__c1fdb0ad-db54-433c-b92b-3c7ffe1b276b"]) .bls__product-item{border-radius:20px;overflow:hidden}
+.template-index :is([id$="__collection_tab_hm"],[id$="__c1fdb0ad-db54-433c-b92b-3c7ffe1b276b"]) .bls__product-img{padding:0!important;border-radius:0!important}
+.template-index :is([id$="__collection_tab_hm"],[id$="__c1fdb0ad-db54-433c-b92b-3c7ffe1b276b"]) .bls__product-img .bls__img-url,.template-index :is([id$="__collection_tab_hm"],[id$="__c1fdb0ad-db54-433c-b92b-3c7ffe1b276b"]) .bls__product-img .bls__responsive-image{border-radius:0!important}
