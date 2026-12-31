@@ -371,10 +371,10 @@
             }
           },
           "hm-lampenschirme": {
-            "type": "single_link",
+            "type": "dropdown",
             "settings": {
               "title": "Lampenschirme",
-              "url": "shopify://collections/lampenschirme",
+              "url": "shopify://collections/lampenschirme", "menu": "menu-lampenschirme",
               "open_link": false,
               "label": "",
               "icon_font": "",
@@ -571,10 +571,10 @@
             }
           },
           "vm-05": {
-            "type": "single_link",
+            "type": "dropdown",
             "settings": {
               "title": "Lampenschirme",
-              "url": "shopify://collections/lampenschirme",
+              "url": "shopify://collections/lampenschirme", "menu": "menu-lampenschirme",
               "open_link": false,
               "label": "",
               "icon_font": "",
