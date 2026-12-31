@@ -368,42 +368,48 @@
     "collection_list_D8AnCE": {
       "type": "collection-list",
       "blocks": {
-        "collection_item_BnnQm3": {
-          "type": "collection_item",
-          "settings": {
-            "title_collection": "",
-            "collection": "aussenleuchten"
-          }
-        },
-        "collection_item_rNid6j": {
-          "type": "collection_item",
-          "settings": {
-            "title_collection": "",
-            "collection": "lampenfassungen",
-            "image": "shopify://shop_images/e27-lampenfassung-mit-gebogenem-arm-vintage-lampensockel.jpg"
-          }
-        },
-        "collection_item_zk3gpz": {
+        "collection_item_wandleuchten": {
           "type": "collection_item",
           "settings": {
             "title_collection": "",
             "collection": "wandleuchten"
           }
         },
-        "collection_item_mctxzH": {
+        "collection_item_pendelleuchten": {
           "type": "collection_item",
           "settings": {
             "title_collection": "",
-            "collection": "rohr-und-steampunk-leuchten",
-            "image": "shopify://shop_images/wasserrohr-lampe-industrial-pendelleuchte-metallrohr-deckenlampe-3.webp"
+            "collection": "pendelleuchten"
+          }
+        },
+        "collection_item_deckenleuchten": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "",
+            "collection": "deckenleuchten"
+          }
+        },
+        "collection_item_spinnenlampen": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "",
+            "collection": "spinnenlampen"
+          }
+        },
+        "collection_item_kronleuchter": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "",
+            "collection": "kronleuchter"
           }
         }
       },
       "block_order": [
-        "collection_item_BnnQm3",
-        "collection_item_rNid6j",
-        "collection_item_zk3gpz",
-        "collection_item_mctxzH"
+        "collection_item_wandleuchten",
+        "collection_item_pendelleuchten",
+        "collection_item_deckenleuchten",
+        "collection_item_spinnenlampen",
+        "collection_item_kronleuchter"
       ],
       "name": "Collection list",
       "settings": {
@@ -422,7 +428,7 @@
         "images_style": false,
         "image_ratio": "1/1",
         "custom_ratio": "21:9",
-        "custom_column": 4,
+        "custom_column": 5,
         "column_gap": 10,
         "collection_font_size": 16,
         "collection_font_weight": 500,
