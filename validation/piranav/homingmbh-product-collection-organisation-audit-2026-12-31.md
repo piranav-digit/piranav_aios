@@ -39,7 +39,8 @@
 | 28 | Step 6: live counts equal plan (45/49/10/58/185/30); Deckenleuchten 88 as expected | PASS |
 | 29 | Step 6: menu-leuchten Pendelleuchten has 5 sub-links, each live 2× | PASS |
 
-| 30 | Step 7: live custom-inner-demo.css contains level-2 flyout rule (grep 1); hover check by Piranav | PASS (code) / PENDING (browser) |
+| 30 | Step 7: flyout rule in live CSS; first version ineffective (unclosed 576px media block), fixed in step 7b | PASS (after 7b) |
+| 30b | Step 7b: real-hover CDP test on live site, flyouts visible at 1440/1366/1100 px (both menus) | PASS |
 | 31 | Step 8: 6 Kronleuchter tags + 10 type changes + 10 tagsAdd, userErrors empty | PASS |
 | 32 | Step 8: Kronleuchter collection published; live 6; Deckenleuchten 72; Einzel 191; Mehrflammig 61 | PASS |
 | 33 | Step 8: Kronleuchter menu link live 2× | PASS |
@@ -48,4 +49,4 @@
 | 35 | D4–D6: SKU check, type already correct, titles misleading | PASS |
 | 36 | D4–D6: 3 titles + 2 SEO titles updated, userErrors empty, handles unchanged, live page titles show new SEO title | PASS |
 
-**Result:** 32 PASS / 3 PENDING / 1 PARTIAL. Phase 2 steps 1–10 done.
+**Result:** 34 PASS / 2 PENDING / 1 PARTIAL. Phase 2 steps 1–10 done (incl. 7b).

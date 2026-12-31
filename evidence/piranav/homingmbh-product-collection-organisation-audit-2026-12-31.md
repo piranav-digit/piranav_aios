@@ -295,3 +295,24 @@ Next: title fixes proposed to Piranav; they need approval because they overwrite
 - Product types were not changed: the SKU check in step 9 found them correct.
 - Rollback: set the old titles and SEO titles from this table.
 - Not changed: the D4/D5 descriptions may still describe a loose shade. Check them in a later content pass.
+
+## Phase 2: Step 7b, flyout fix corrected (2026-12-31, Piranav: "does not work yet")
+
+**Reproduced:** headless Chrome over CDP with real `Input.dispatchMouseEvent` hover, at 1440 and 1100 px. The `li` matched `:hover`, but the flyout stayed `opacity:0; visibility:hidden`.
+
+**Root cause:** a bug that was already in `assets/custom-inner-demo.css`. The `@media (max-width: 576px) {` block opened at line 254 was never closed. The step-7 rule was appended after it, so it sat inside a phone-only media query and never applied on desktop. The browser's matched-rules list showed only the base.min.css hide rule.
+
+**Fix (theme commit 8e67c74, committed before the push):**
+- Added the missing `}` right after the `:root { --grey-color }` block. The rules inside the 576 px block keep their behaviour.
+- Changed the flyout rule breakpoint from 1200 px to **1025 px**, the theme's own desktop-menu breakpoint in base.min.css.
+- Brace balance is now 0.
+- Pushed with `shopify theme push --only assets/custom-inner-demo.css --allow-live --nodelete`. Success.
+
+**Proof:**
+1. The rule was injected into the live page first: flyouts visible at 1440 and 1100 px.
+2. After the push, the live site with no injection: flyouts visible (`opacity 1, visibility visible`) at **1440 / 1366 / 1100 px**, for Transformatoren › Normale (5V/12V/24V) and Leuchten › Pendelleuchten (5 sub-links).
+3. Screenshots and the test script are in `evidence/piranav/homingmbh-menu-flyout-2026-12-31/`.
+
+**Side observation, not changed:**
+- At 1366 px the header nav wraps onto a second line: "Alle Kategorien" drops below and "Steampunk" is not visible.
+- In the Transformatoren dropdown, the "IP67-wasserdichte Transformatoren" label runs under its chevron.

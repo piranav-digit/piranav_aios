@@ -6647,4 +6647,9 @@ The logs were checked for secrets before committing: none found.
 
 **Step 10 (2026-12-31):** D4–D6 titles corrected (2 wall lights, 1 shade), plus 2 SEO titles. Handles unchanged.
 
-**Status:** OPEN — Phase 1 PASS; Steps 1–10 PASS (step 7 hover awaits browser check); D7 drafts / wall-light + shade tagging awaiting approval
+**Step 7b (2026-12-31):**
+- Flyout still failed (Piranav).
+- Root cause: an unclosed `@media (max-width:576px)` block in custom-inner-demo.css swallowed the rule.
+- Fixed and set to the 1025 px breakpoint (theme 8e67c74). Verified by real-hover headless Chrome test on live at 3 widths.
+
+**Status:** OPEN — Phase 1 PASS; Steps 1–10 PASS; D7 drafts / wall-light + shade tagging awaiting approval
