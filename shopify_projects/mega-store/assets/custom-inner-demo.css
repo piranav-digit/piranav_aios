@@ -420,12 +420,17 @@ body .bls__section .bls__grid .bls__product-item {
 .template-index :is([id$="__collection_tab_hm"],[id$="__c1fdb0ad-db54-433c-b92b-3c7ffe1b276b"]) .bls__product-img{padding:0!important;border-radius:0!important}
 .template-index :is([id$="__collection_tab_hm"],[id$="__c1fdb0ad-db54-433c-b92b-3c7ffe1b276b"]) .bls__product-img .bls__img-url,.template-index :is([id$="__collection_tab_hm"],[id$="__c1fdb0ad-db54-433c-b92b-3c7ffe1b276b"]) .bls__product-img .bls__responsive-image{border-radius:0!important}
 
-/* === Homingmbh: frosted-glass sticky header (all pages, only while stuck) — 2026-12-31 === */
+/* === Homingmbh: frosted-glass header (all pages: top of page + while stuck) — 2026-12-31 === */
 /* blur sits on ::before, not on #sticky-header: a backdrop-filter on the header would trap the fixed mini-cart and mobile menu inside it */
 header.header_scroll_down #sticky-header{background:transparent!important;box-shadow:0 1px 0 rgba(11,16,32,.08),0 10px 30px -20px rgba(11,16,32,.35)!important}
 header.header_scroll_down #sticky-header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
 header.header_scroll_down #sticky-header .middle-bottom{background:transparent!important}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header.header_scroll_down #sticky-header::before{background:rgba(255,255,255,.97)}}
+/* top of page: light spots behind the header, translucent glass layer on ::before */
+header.page-header .header-container{background:radial-gradient(560px 220px at 6% 0%,color-mix(in srgb,var(--hm-glow,#0d53bb) 30%,transparent),transparent 70%),radial-gradient(560px 240px at 94% 100%,rgba(255,170,70,.32),transparent 70%),#eef1f6}
+header.page-header:not(.header_scroll_down) #sticky-header{position:relative;isolation:isolate;background:transparent!important}
+header.page-header:not(.header_scroll_down) #sticky-header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 -1px 0 rgba(255,255,255,.9),0 1px 0 rgba(11,16,32,.06)}
+header.page-header:not(.header_scroll_down) #sticky-header .middle-bottom{background:transparent!important}
 
 /* === Homingmbh homepage: Transformatoren banner glass panel — 2026-12-31 === */
 .template-index [id$="__banner_trafo_hm"] .bls__banner-text--grid{background:radial-gradient(460px 320px at 12% 18%,color-mix(in srgb,var(--hm-glow,#0d53bb) 85%,transparent),transparent 70%),radial-gradient(420px 300px at 78% 92%,rgba(255,150,50,.55),transparent 70%),linear-gradient(120deg,#08122e,#0b2a6b)!important}
