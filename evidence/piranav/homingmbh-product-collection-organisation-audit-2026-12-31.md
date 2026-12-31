@@ -230,3 +230,40 @@ Piranav: "Deckenleuchten & Spinnenlampen — I need Deckenleuchten separate, not
 **Live check:** the live CSS URL (`/cdn/shop/t/18/assets/custom-inner-demo.css`) contains the rule (grep = 1). The hover behaviour itself needs Piranav's desktop browser check, because tools cannot hover.
 
 **Rollback:** remove the appended block and push the file again (or revert `42f696a` and push).
+
+## Phase 2: Step 8, Kronleuchter collection + cable products moved to Pendelleuchten (2026-12-31, Piranav approved "ok")
+
+**Plan:** `reports/homingmbh/homingmbh-deckenleuchten-kronleuchter-pendel-move-2026-12-31.md`.
+**Prompt:** `prompts/shopify/homingmbh-product-collection-organisation-audit.md`, section "Use 2026-12-31: Deckenleuchten clean-up". It was saved before the writes.
+
+**Writes (all with `userErrors: []`):**
+- 6 × `tagsAdd decke-kronleuchter` on the `LSCA…` products: 15632984506705, …83327057, …82278481, …81131601, …79951953, …78936145.
+- 10 × `productUpdate productType` "Deckenleuchten & Spinnenlampen" → "Pendelleuchten" (the `PH…` cable products), plus `tagsAdd`:
+  - einzel ×6;
+  - mehrflammig ×4;
+  - 15632977297745 also got flaschenzug, which it already had.
+- `collectionCreate` **Kronleuchter**, `gid://shopify/Collection/704620101969`, handle `kronleuchter`. Rule: tag `decke-kronleuchter` AND stock > 0. Published to the Online Store.
+- `collectionUpdate` Deckenleuchten (692770177361): exclusion condition 29891199313 now reads TAGGED_WITH ANY [`pendel-spinne`, `decke-kronleuchter`].
+- `menuUpdate` menu-leuchten: new item "Kronleuchter" after Deckenleuchten. All other item IDs and the 5 Pendelleuchten children were kept.
+
+**Admin counts:** tag decke-kronleuchter 6 · type Pendelleuchten 304 → 314 · pendel-einzel 201 → 207 · pendel-mehrflammig 65 → 69.
+
+**Live storefront:**
+
+| Collection | Live |
+|---|---|
+| Kronleuchter | 6 |
+| Deckenleuchten | 88 → 72 |
+| Einzel | 185 → 191 |
+| Mehrflammig | 58 → 61 |
+| Flaschenzug | 10 (unchanged) |
+
+- Deckenleuchten has no stock rule, so all 16 left it. The plan's "about 73" had counted only in-stock items.
+- The Kronleuchter link appears 2× on `/collections/leuchten`.
+
+**Rollback:**
+- Run `tagsRemove decke-kronleuchter` on the 6 products.
+- Set the type back to "Deckenleuchten & Spinnenlampen" on the 10 products, and run `tagsRemove` for their pendant tags. Keep `pendel-flaschenzug` on 15632977297745.
+- Delete collection 704620101969.
+- Set the exclusion back to [`pendel-spinne`].
+- Remove the Kronleuchter menu item.

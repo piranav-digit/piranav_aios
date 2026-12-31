@@ -39,4 +39,9 @@
 | 28 | Step 6: live counts equal plan (45/49/10/58/185/30); Deckenleuchten 88 as expected | PASS |
 | 29 | Step 6: menu-leuchten Pendelleuchten has 5 sub-links, each live 2× | PASS |
 
-**Result:** 26 PASS / 2 PENDING / 1 PARTIAL. Phase 1 complete; Phase 2 steps 1–6 done; other rows await approval.
+| 30 | Step 7: live custom-inner-demo.css contains level-2 flyout rule (grep 1); hover check by Piranav | PASS (code) / PENDING (browser) |
+| 31 | Step 8: 6 Kronleuchter tags + 10 type changes + 10 tagsAdd, userErrors empty | PASS |
+| 32 | Step 8: Kronleuchter collection published; live 6; Deckenleuchten 72; Einzel 191; Mehrflammig 61 | PASS |
+| 33 | Step 8: Kronleuchter menu link live 2× | PASS |
+
+**Result:** 29 PASS / 3 PENDING / 1 PARTIAL. Phase 1 complete; Phase 2 steps 1–8 done; flyout hover awaits browser check; other rows await approval.

@@ -50,3 +50,14 @@ Analyse every product in the store, decide which collection each one belongs in,
 
 - Phase 1: the report file, with a product→category table, a gap list and a numbered proposal table, plus an evidence file and a validation file.
 - Phase 2: an evidence file with the mutation results, before and after counts, and the menu diff, plus a closure row.
+
+## Use 2026-12-31: Deckenleuchten clean-up (Kronleuchter + cable products)
+
+Reusable sub-task prompt:
+> In the Homingmbh store, split chandeliers out of the ceiling-light collection and move pendant-cable products typed as ceiling lights to the pendant type.
+> 1. Read the products of type "Deckenleuchten & Spinnenlampen" and decode their SKUs. Use `enc_map` / `inventory.products.sku_original` for ENC codes, and `inventory.products.title` for part meaning.
+> 2. Treat as chandeliers the products whose shade part is `LSCA…` ("chandelier light"). Tag them `decke-kronleuchter`. Create the smart collection "Kronleuchter" (rule: tag AND variant stock > 0), publish it to the Online Store, and add the tag to the Deckenleuchten exclusion conditions.
+> 3. Treat as pendants the products whose SKU contains a `PH…` pendant holder (a holder with cable), as opposed to `LH…`/`WS…` fittings mounted on the rose. Set their productType to "Pendelleuchten" and add pendant sub-tags (einzel / mehrflammig) from the pendant SKU classifier.
+> 4. Add a "Kronleuchter" link to `menu-leuchten`, after Deckenleuchten. Keep all existing item IDs.
+> 5. Verify Admin counts and live storefront counts. Record evidence, validation and closure.
+> Constraints: plan first, write only after approval; `tagsAdd` only; no deletions.

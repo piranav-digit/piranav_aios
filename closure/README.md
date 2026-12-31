@@ -6635,4 +6635,12 @@ The logs were checked for secrets before committing: none found.
 - 5 sub-links added under Pendelleuchten in the live menu.
 - Evidence §Step 6.
 
-**Status:** OPEN — Phase 1 PASS; Steps 1–6 PASS; D3 CODCCR / wall-light + shade tagging / D4–D7 awaiting approval
+**Step 7 (2026-12-31):** top-menu level-2 flyouts fixed with desktop CSS hover rule (theme commit 42f696a), pushed live.
+
+**Step 8 (2026-12-31):**
+- Kronleuchter collection created (704620101969), live 6 products, menu link added.
+- 10 cable (`PH…`) products changed from type Deckenleuchten to Pendelleuchten (Einzel 191, Mehrflammig 61).
+- Deckenleuchten 88 → 72.
+- Evidence §Step 7–8.
+
+**Status:** OPEN — Phase 1 PASS; Steps 1–8 PASS (step 7 hover awaits browser check); D3 CODCCR / wall-light + shade tagging / D4–D7 awaiting approval

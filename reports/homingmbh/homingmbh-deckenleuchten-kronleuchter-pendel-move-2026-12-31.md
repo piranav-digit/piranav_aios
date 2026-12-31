@@ -1,6 +1,6 @@
 # Homingmbh: Deckenleuchten clean-up, Kronleuchter + cable products (for Piranav review)
 
-**Date:** 2026-12-31 · **Status:** READ-ONLY plan. Nothing has been changed yet.
+**Date:** 2026-12-31 · **Status:** DONE 2026-12-31 (step 8, approved "ok"). Live: Kronleuchter 6, Deckenleuchten 72 (all 10 cable products left, in stock or not), Einzel 191, Mehrflammig 61.
 **Request (Piranav):**
 - Separate the chandeliers from Deckenleuchten, the same way as Spinnenlampen.
 - Move the "wire" products in Deckenleuchten to their correct collection.
