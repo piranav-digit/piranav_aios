@@ -6672,11 +6672,11 @@ The logs were checked for secrets before committing: none found.
 | Field | Value |
 |---|---|
 | Requirement ID | HOMING-HOME-2026-12-31-001 |
-| Task | Rework the homepage section by section. Step 1: 5 category tiles (Wandleuchten, Pendelleuchten, Deckenleuchten, Spinnenlampen, Kronleuchter). Step 2: futuristic homepage HTML sample (`docs/homingmbh/homepage-futuristic-sample-2026-12-31.html`), every block mapped to an existing Umino section. Step 3: trust bar live (icon-box under the hero). Step 5: product tabs live (collection-tab under the tiles; Deckenleuchten collection now in-stock only). Step 6: style grid live (collection-packery, bento layout). Step 7: Transformatoren banner live (banner-with-text, chips linked). Step 9: SEO text live (custom-text, 10 internal links) |
+| Task | Rework the homepage section by section. Step 1: 5 category tiles (Wandleuchten, Pendelleuchten, Deckenleuchten, Spinnenlampen, Kronleuchter). Step 2: futuristic homepage HTML sample (`docs/homingmbh/homepage-futuristic-sample-2026-12-31.html`), every block mapped to an existing Umino section. Step 3: trust bar live (icon-box under the hero). Step 5: product tabs live (collection-tab under the tiles; Deckenleuchten collection now in-stock only). Step 6: style grid live (collection-packery, bento layout). Step 7: Transformatoren banner live (banner-with-text, chips linked). Step 9: SEO text live (custom-text, 10 internal links). Extras: card photos edge to edge, trust bar grey, hover glow = button colour, frosted-glass sticky header (all pages) |
 | Asset | `prompts/shopify/homingmbh-homepage-umino-redesign.md` |
 | Evidence | `evidence/piranav/homingmbh-homepage-umino-2026-12-31.md` (+ screenshots in `evidence/piranav/homingmbh-homepage-2026-12-31/`) |
 | Validation | `validation/piranav/homingmbh-homepage-umino-2026-12-31.md` |
-| GitHub commit | af8cb21 (baseline), 727f203 (tiles), 02f86ff (drift snapshot), c5a0d6f + e863e49 (trust bar), d666550 + 91de7dc + cdbad08 (tabs), b806f69 + 5f8fdaa (style grid), fb8de2a + 1b28ac0 + bb1db77 + 26a8ecb (Trafo banner), e904676 (SEO text), AIOS records commits. Not pushed. |
+| GitHub commit | af8cb21 (baseline), 727f203 (tiles), 02f86ff (drift snapshot), c5a0d6f + e863e49 (trust bar), d666550 + 91de7dc + cdbad08 (tabs), b806f69 + 5f8fdaa (style grid), fb8de2a + 1b28ac0 + bb1db77 + 26a8ecb (Trafo banner), e904676 (SEO text), 38b23d7, fb60b34, 3d93c42 + c4be1c4, 154723d (extras), AIOS records commits. Not pushed. |
 | Queryability | YES — collection images via Admin GraphQL; tiles in `templates/index.json` |
 | Capability | N/A — reuses the existing theme section and Admin API pattern |
 | Source-map | N/A — no new data source |

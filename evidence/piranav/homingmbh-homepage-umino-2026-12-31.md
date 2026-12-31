@@ -129,3 +129,11 @@
 - Final (c4be1c4): `:root{--hm-glow:var(--btn-primary-bg)}`. The theme writes the first scheme (Default, primary button #0d53bb) on `:root`, and a custom property referencing a var is resolved where it is declared, so every section inherits the Default scheme's button colour. All 8 glow uses switched to `var(--hm-glow,#0d53bb)`. The Lampenschirme cards got the same hover (lift + glow).
 - Real mouse-hover test (CDP `Input.dispatchMouseEvent`, script `hover-card-cdp.mjs`): tabs card, style grid tile, trust card and Lampenschirme card all show a box-shadow in rgb(13,83,187) = #0d53bb, `--hm-glow` = #0d53bb. Screenshots `hover-*-blue-1366.png`.
 - How to change: Theme settings → Colours → Default scheme → Primary button background. The glow follows automatically.
+
+
+## Frosted-glass sticky header (all pages) (2026-12-31)
+- Piranav showed the sample's sticky header (translucent with page content blurred behind it) and approved: "ok do it". Scope: header shared on all pages; only while stuck (`header.header_scroll_down #sticky-header`); the top of the page stays solid white.
+- Risk found before the change: `#sticky-header` contains fixed elements (mini-cart drawer on desktop and mobile, mobile menu and its submenus). A `backdrop-filter` on the header would make it the containing block and trap them inside the 140–155 px header. Solution: the blur and 78% white are on `#sticky-header::before` (absolute, z-index -1); the header and menu row (`.middle-bottom`) are transparent; fallback 97% white without backdrop-filter support.
+- Tested with injected CSS first, then committed 154723d and pushed (successful).
+- Live checks: homepage scrolled (1366 and 390) and `/collections/pendelleuchten` scrolled show content blurred behind the header; at the top of the page the header is static and white with no ::before; with the effect active the mobile menu opens at 390×900 and the mini-cart at full height (desktop 450×900, mobile 360×900); dropdown submenus keep their own white background.
+- Screenshots: `glass-header-home-1366.png`, `glass-header-home-390.png`, `glass-header-collection-1366.png`, `glass-header-mobile-menu-390.png`.
