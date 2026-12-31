@@ -99,3 +99,5 @@
 | 46 | Card corners still rounded (15 px, overflow hidden); text padding unchanged | PASS |
 | 47 | Mobile cards correct | PASS |
 | 48 | Trust bar on the grey scheme (no white band), no divider lines; desktop + mobile | PASS |
+| 49 | Hover glow = Default scheme primary button colour (#0d53bb) on 4 element types, real mouse hover | PASS |
+| 50 | No colour scheme changed (product.layout-2 unaffected) | PASS |

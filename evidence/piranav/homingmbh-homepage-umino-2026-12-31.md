@@ -121,3 +121,11 @@
 ## Trust bar background (2026-12-31)
 - Piranav: why the white band behind the trust bar? Cause: the icon-box section had no colour scheme (`color_scheme: ""`), so it fell back to white, while the hero and tiles sit on the grey scheme. Also visible: thin vertical lines between the cards from an older custom rule (`.bls__section.bls__shipping .row>div:not(:last-child)::before`).
 - Fix: colour scheme set to `scheme-013ccfbf-…` (same as tabs, style grid and product rows; computed background rgb(241,243,247)); divider pseudo-elements hidden for this section only. Commit fb60b34, push successful. Screenshots `trustbar-grey-1366.png`, `trustbar-grey-390.png`.
+
+
+## Hover glow follows the theme button colour (2026-12-31)
+- Piranav: the hover shadow should follow the selected button colour. Before: a fixed amber glow.
+- First attempt (3d93c42): `var(--btn-primary-bg)` directly. A real-hover test showed #111111 (near-black), because every new homepage section uses the grey scheme `scheme-013ccfbf-…`, whose primary button colour is #111111. Changing that scheme was rejected because `templates/product.layout-2.json` also uses it (4×).
+- Final (c4be1c4): `:root{--hm-glow:var(--btn-primary-bg)}`. The theme writes the first scheme (Default, primary button #0d53bb) on `:root`, and a custom property referencing a var is resolved where it is declared, so every section inherits the Default scheme's button colour. All 8 glow uses switched to `var(--hm-glow,#0d53bb)`. The Lampenschirme cards got the same hover (lift + glow).
+- Real mouse-hover test (CDP `Input.dispatchMouseEvent`, script `hover-card-cdp.mjs`): tabs card, style grid tile, trust card and Lampenschirme card all show a box-shadow in rgb(13,83,187) = #0d53bb, `--hm-glow` = #0d53bb. Screenshots `hover-*-blue-1366.png`.
+- How to change: Theme settings → Colours → Default scheme → Primary button background. The glow follows automatically.
