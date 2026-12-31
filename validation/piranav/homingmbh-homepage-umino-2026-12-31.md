@@ -78,3 +78,15 @@
 
 **Result:** 38 PASS.
 | 39 | Banner chips link to the 6 collections; all HTTP 200, counts 12/30/12/16/5/67 | PASS |
+
+
+## Step 9: SEO text
+| # | Check | Result |
+|---|---|---|
+| 40 | Heading is H2 (no second H1); title and meta description present | PASS |
+| 41 | All service claims match verified store facts | PASS |
+| 42 | 10 internal links render and point to live collections (HTTP 200) | PASS |
+| 43 | Desktop 2 columns in white card; mobile 1 column, text fits | PASS |
+| 44 | Commit before push (e904676) | PASS |
+
+**Result:** 44 PASS. Open (optional): no text H1 on the homepage (logo image is the H1).
