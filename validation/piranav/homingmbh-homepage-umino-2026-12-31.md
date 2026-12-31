@@ -50,3 +50,4 @@
 | 25 | Wandleuchten carousel switched off, not deleted | PASS |
 
 **Result:** 25 PASS.
+| 26 | Tabs header matches sample (heading left, pill tabs right, normal case); tab clicks still 8/8/8/6 | PASS |

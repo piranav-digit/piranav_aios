@@ -78,3 +78,5 @@
 - Commits: d666550 (section + CSS), 91de7dc (colour scheme). Both pushes had no errors.
 - Live check: a real click on each tab in headless Chrome showed visible products Pendel 8, Decke 8, Wand 8, Kronleuchter 6 (script `measure-async-cdp.mjs`). Screenshots `tabs-live-1366.jpg`, `tabs-live-390.jpg`.
 - Note: the first Deckenleuchten card is the LED Deckenpanel (best seller), which is not vintage style. It could be excluded later if wanted.
+
+- Follow-up (Piranav: "why does it not come like the sample?"): the header was centred, with the heading on its own line and small uppercase tabs. Changed to tab design 4 (heading and tabs in one row), text left, plus CSS: heading left, white pill tab bar right, normal case, dark active pill with amber ring, underline removed. Commit cdbad08, pushed without errors. Re-test of real clicks: 8 / 8 / 8 / 6. Screenshots `tabs-header-live-1366.jpg`, `tabs-header-live-390.jpg`.
