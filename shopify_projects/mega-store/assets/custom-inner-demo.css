@@ -285,10 +285,12 @@ body .bls__section .bls__grid .bls__product-item {
   :root {
     --grey-color: #525252;
   }
+} /* end @media (max-width: 576px) — closing brace was missing in the original file (Homingmbh fix 2026-12-31) */
+
 /* Homingmbh 2026-12-31: open 2nd-level flyouts in the top (horizontal) dropdown menu on desktop.
    Theme JS (HoverIntent) only adds .visible to .bls__menu-parent (level 0), so level-1 children
-   (e.g. Transformatoren > Normale / IP67, Leuchten > Pendelleuchten) never opened. */
-@media (min-width: 1200px) {
+   (e.g. Transformatoren > Normale / IP67, Leuchten > Pendelleuchten) never opened. 1025px = theme's own desktop-menu breakpoint (base.min.css). */
+@media (min-width: 1025px) {
   .horizontal-list .default_dropdown li:hover > .subLinks,
   .horizontal-list .default_dropdown li:focus-within > .subLinks {
     opacity: 1;
