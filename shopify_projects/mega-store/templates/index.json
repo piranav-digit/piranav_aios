@@ -79,6 +79,67 @@
         "reset_spacing": true
       }
     },
+    "a33b07e7-4bfe-49be-b75c-f5ca36b7975d": {
+      "type": "icon-box",
+      "blocks": {
+        "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-0": {
+          "type": "iconbox",
+          "settings": {
+            "heading": "Versand in 1 Werktag",
+            "description": "<p>direkt aus Trossingen</p>"
+          }
+        },
+        "9725192a-3b8b-4716-b494-2cdedb2128da": {
+          "type": "iconbox",
+          "settings": {
+            "heading": "Gratis-Versand ab 30 €",
+            "description": "<p>innerhalb Deutschlands</p>"
+          }
+        },
+        "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-1": {
+          "type": "iconbox",
+          "settings": {
+            "heading": "Sichere Zahlung",
+            "description": "<p>PayPal, Klarna, Kreditkarte</p>"
+          }
+        },
+        "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-2": {
+          "type": "iconbox",
+          "settings": {
+            "heading": "30 Tage Rückgabe",
+            "description": "<p>plus 14 Tage Widerrufsrecht</p>"
+          }
+        }
+      },
+      "block_order": [
+        "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-0",
+        "9725192a-3b8b-4716-b494-2cdedb2128da",
+        "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-1",
+        "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-2"
+      ],
+      "settings": {
+        "heading_logo_svg": "",
+        "heading": "",
+        "description": "",
+        "text_alignment": "text-center",
+        "container": "container",
+        "custom_column": 4,
+        "column_gap": 15,
+        "color_scheme": "scheme-013ccfbf-beb5-42e6-bc8f-8a36ab634ca7",
+        "icon_width": 42,
+        "icon_spacing": 14,
+        "ib_h_font_size": 15,
+        "ib_h_font_weight": "600",
+        "ib_spacing": 2,
+        "ib_desc_font_size": 13,
+        "ib_img_view": "default",
+        "img_position": "position-left",
+        "content_text_alignment": "text-left",
+        "padding_top": 24,
+        "padding_bottom": 8,
+        "reset_spacing": true
+      }
+    },
     "homin_seasonal_banners_6HNCbE": {
       "type": "homin-seasonal-banners",
       "blocks": {
@@ -447,68 +508,69 @@
         "reset_spacing": true
       }
     },
-    "c1fdb0ad-db54-433c-b92b-3c7ffe1b276b": {
-      "type": "products-carousel",
+    "collection_tab_hm": {
+      "type": "collection-tab",
+      "blocks": {
+        "tab_pendel": {
+          "type": "collection",
+          "settings": {
+            "title": "Pendelleuchten",
+            "collection": "einzel-pendelleuchten"
+          }
+        },
+        "tab_decke": {
+          "type": "collection",
+          "settings": {
+            "title": "Deckenleuchten",
+            "collection": "deckenleuchten"
+          }
+        },
+        "tab_wand": {
+          "type": "collection",
+          "settings": {
+            "title": "Wandleuchten",
+            "collection": "wandleuchten-verstellbar"
+          }
+        },
+        "tab_krone": {
+          "type": "collection",
+          "settings": {
+            "title": "Kronleuchter",
+            "collection": "kronleuchter"
+          }
+        }
+      },
+      "block_order": [
+        "tab_pendel",
+        "tab_decke",
+        "tab_wand",
+        "tab_krone"
+      ],
       "settings": {
         "heading_logo_svg": "",
-        "heading": "Beliebte Lampenschirme",
+        "heading": "Finden Sie Ihr Licht",
         "description": "",
         "text_alignment": "text-left",
-        "container": "container-fluid",
+        "container": "container",
         "color_scheme": "scheme-013ccfbf-beb5-42e6-bc8f-8a36ab634ca7",
-        "collection": "lampenschirme",
+        "tab_design": "horizontal",
+        "tab_style": "tab_desgin_4",
+        "tab_type": "grid",
         "limit_products": 8,
-        "item_desktop": 5,
-        "column_gap": 20,
-        "item_mobile": false,
+        "item_desktop": 4,
+        "column_gap": 10,
         "carousel_autoplay": false,
         "carousel_loop": false,
         "carousel_arrows": false,
-        "carousel_pagination": "carousel_none",
-        "reveal_on_scroll": false,
-        "view_all_enable": true,
-        "text_view_all": "Alle ansehen",
-        "enable_banner": false,
-        "banner_type": "image",
-        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-        "banner_position": "position-left",
-        "banner_link": "",
-        "banner_width": 30,
-        "padding_top": 20,
-        "padding_bottom": 20,
-        "reset_spacing": true
-      }
-    },
-    "57df02ca-a514-4383-8303-8f4c626d889c": {
-      "type": "products-carousel",
-      "disabled": true,
-      "settings": {
-        "heading_logo_svg": "",
-        "heading": "Wandleuchten",
-        "description": "",
-        "text_alignment": "text-left",
-        "container": "container-fluid",
-        "color_scheme": "scheme-013ccfbf-beb5-42e6-bc8f-8a36ab634ca7",
-        "collection": "wandleuchten",
-        "limit_products": 8,
-        "item_desktop": 5,
-        "column_gap": 10,
-        "item_mobile": false,
-        "carousel_autoplay": true,
-        "carousel_loop": true,
-        "carousel_arrows": false,
-        "carousel_pagination": "carousel_none",
-        "reveal_on_scroll": false,
-        "view_all_enable": true,
-        "text_view_all": "Alle ansehen",
-        "enable_banner": false,
-        "banner_type": "image",
-        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-        "banner_position": "position-left",
-        "banner_link": "shopify://collections/wandleuchten",
-        "banner_width": 40,
-        "padding_top": 0,
-        "padding_bottom": 60,
+        "carousel_bullets": false,
+        "show_bullet_mobile": false,
+        "number_of_rows": 2,
+        "load_more_button_enable": true,
+        "button_action": "redirect",
+        "button_label": "Alle ansehen",
+        "button_type": "secondary",
+        "padding_top": 40,
+        "padding_bottom": 40,
         "reset_spacing": true
       }
     },
@@ -574,9 +636,212 @@
         "show_count_product": true,
         "image_ratio": "original",
         "custom_ratio": "21:9",
-        "column_gap": 20,
+        "column_gap": 10,
         "padding_top": 40,
         "padding_bottom": 40,
+        "reset_spacing": true
+      }
+    },
+    "banner_trafo_hm": {
+      "type": "banner-with-text",
+      "blocks": {
+        "trafo_sub": {
+          "type": "subheading",
+          "settings": {
+            "sub_title": "LED-Transformatoren",
+            "subheading_fs": 13,
+            "subheading_fw": "600",
+            "subheading_tf": "uppercase",
+            "subheading_mt": 0,
+            "subheading_mb": 12
+          }
+        },
+        "trafo_head": {
+          "type": "heading",
+          "settings": {
+            "title": "Die Kraft hinter jedem Licht.",
+            "heading_fs": 44,
+            "heading_fw": "700",
+            "heading_tf": "unset",
+            "heading_mt": 0,
+            "heading_mb": 14
+          }
+        },
+        "trafo_text": {
+          "type": "text",
+          "settings": {
+            "txt_content": "<p>LED-Netzteile und Trafos für Streifen, Spots und Module – von kompakt und slim bis wasserdicht nach IP67.</p>",
+            "txt_fs": 16,
+            "txt_fw": "default",
+            "txt_tf": "unset",
+            "txt_mt": 0,
+            "txt_mb": 20
+          }
+        },
+        "trafo_chips": {
+          "type": "html",
+          "settings": {
+            "content_html": "<nav class=\"hm-volts\" aria-label=\"Transformatoren nach Typ\"><a href=\"/collections/transformatoren-5v\" title=\"5V Transformatoren\">5V</a><a href=\"/collections/transformatoren-12v\" title=\"12V Transformatoren\">12V</a><a href=\"/collections/transformatoren-24v\" title=\"24V Transformatoren\">24V</a><a href=\"/collections/ip67-wasserdichte-transformatoren\" title=\"IP67-wasserdichte Transformatoren\">IP67</a><a href=\"/collections/transformatoren-slim\" title=\"Slim-Transformatoren\">Slim</a><a href=\"/collections/transformatoren\" title=\"Alle Transformatoren (Konstantspannung)\">Konstantspannung</a></nav>",
+            "html_mt": 0,
+            "html_mb": 26
+          }
+        },
+        "trafo_btn": {
+          "type": "buttons",
+          "settings": {
+            "btn_content": "Transformatoren ansehen →",
+            "button_type": "primary",
+            "button_link": "shopify://collections/transformatoren",
+            "button_target": false,
+            "b_mt": 0,
+            "b_mb": 0
+          }
+        }
+      },
+      "block_order": [
+        "trafo_sub",
+        "trafo_head",
+        "trafo_text",
+        "trafo_chips",
+        "trafo_btn"
+      ],
+      "settings": {
+        "container": "container",
+        "color_scheme": "scheme-013ccfbf-beb5-42e6-bc8f-8a36ab634ca7",
+        "image_behavior": "none",
+        "banner_type": "image",
+        "image": "shopify://shop_images/dc-5v-6a-led-transformator-ip20-fuer-led-lichtbaender.jpg",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "link": "shopify://collections/transformatoren",
+        "open_link": "_self",
+        "bn_design": "text_column",
+        "text_align": "text-left",
+        "text_horizontal_position": "left",
+        "text_position": "center",
+        "content_bg_color": "",
+        "background_gradient": "",
+        "content_width": 100,
+        "banner_height": "depend-image",
+        "height_dk": 800,
+        "height_tb": 600,
+        "height_mb": 360,
+        "height_full": false,
+        "content_box": "content_in_container",
+        "bg_opacity": 100,
+        "text_bellow_mobile": false,
+        "img_position": "right",
+        "banner_width": "col-md-4",
+        "column_gap": 40,
+        "hover_effect": "none",
+        "padding_top": 20,
+        "padding_bottom": 40,
+        "reset_spacing": true
+      }
+    },
+    "c1fdb0ad-db54-433c-b92b-3c7ffe1b276b": {
+      "type": "products-carousel",
+      "disabled": true,
+      "settings": {
+        "heading_logo_svg": "",
+        "heading": "Beliebte Lampenschirme",
+        "description": "",
+        "text_alignment": "text-left",
+        "container": "container-fluid",
+        "color_scheme": "scheme-013ccfbf-beb5-42e6-bc8f-8a36ab634ca7",
+        "collection": "lampenschirme",
+        "limit_products": 8,
+        "item_desktop": 5,
+        "column_gap": 10,
+        "item_mobile": false,
+        "carousel_autoplay": false,
+        "carousel_loop": false,
+        "carousel_arrows": false,
+        "carousel_pagination": "carousel_none",
+        "reveal_on_scroll": false,
+        "view_all_enable": true,
+        "text_view_all": "Alle ansehen",
+        "enable_banner": false,
+        "banner_type": "image",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "banner_position": "position-left",
+        "banner_link": "",
+        "banner_width": 30,
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "reset_spacing": true
+      }
+    },
+    "seo_text_hm": {
+      "type": "custom-text",
+      "blocks": {
+        "seo_heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Lampen & Leuchten von Homin GmbH – Vintage, Industrie & Design",
+            "heading_fs": 30,
+            "heading_fw": "700",
+            "heading_tf": "unset",
+            "heading_mt": 0,
+            "heading_mb": 0
+          }
+        },
+        "seo_desc": {
+          "type": "desc",
+          "settings": {
+            "desc": "<p>Homin GmbH aus Trossingen ist Ihr Online-Shop für Lampen und Leuchten im Vintage-, Industrie- und modernen Stil. Bei uns finden Sie <a href=\"/collections/pendelleuchten\" title=\"Pendelleuchten\">Pendelleuchten</a>, <a href=\"/collections/deckenleuchten\" title=\"Deckenleuchten\">Deckenleuchten</a>, <a href=\"/collections/wandleuchten\" title=\"Wandleuchten\">Wandleuchten</a>, <a href=\"/collections/spinnenlampen\" title=\"Spinnenlampen\">Spinnenlampen</a> und <a href=\"/collections/kronleuchter\" title=\"Kronleuchter\">Kronleuchter</a> – viele mit klassischer E27-Fassung für Edison- und LED-Leuchtmittel.</p><p>Passend dazu bieten wir <a href=\"/collections/lampenschirme\" title=\"Lampenschirme\">Lampenschirme</a> aus Metall, Stoff und Drahtgeflecht, <a href=\"/collections/lampenzubehoer\" title=\"Lampenzubehör\">Lampenzubehör</a> wie Fassungen und <a href=\"/collections/textilkabel-und-kabelzubehoer\" title=\"Textilkabel\">Textilkabel</a>, <a href=\"/collections/leuchtmittel\" title=\"Leuchtmittel\">Leuchtmittel</a> sowie <a href=\"/collections/transformatoren\" title=\"LED-Transformatoren\">LED-Transformatoren</a> in 5V, 12V und 24V – auch wasserdicht nach IP67.</p><p>Artikel auf Lager versenden wir in der Regel innerhalb von 1 Werktag aus Trossingen. Innerhalb Deutschlands ist der Standardversand ab 30 € kostenlos, und Sie haben 30 Tage Rückgabe zusätzlich zum 14-tägigen Widerrufsrecht.</p>",
+            "desc_fs": 15,
+            "desc_fw": "default",
+            "content_width": 100,
+            "desc_tf": "unset",
+            "desc_mt": 0,
+            "desc_mb": 0
+          }
+        }
+      },
+      "block_order": [
+        "seo_heading",
+        "seo_desc"
+      ],
+      "settings": {
+        "container": "container",
+        "text_align": "text-left",
+        "color_scheme": "scheme-013ccfbf-beb5-42e6-bc8f-8a36ab634ca7",
+        "custom_class": "hm-seo",
+        "padding_top": 20,
+        "padding_bottom": 50,
+        "reset_spacing": true
+      }
+    },
+    "57df02ca-a514-4383-8303-8f4c626d889c": {
+      "type": "products-carousel",
+      "disabled": true,
+      "settings": {
+        "heading_logo_svg": "",
+        "heading": "Wandleuchten",
+        "description": "",
+        "text_alignment": "text-left",
+        "container": "container-fluid",
+        "color_scheme": "scheme-013ccfbf-beb5-42e6-bc8f-8a36ab634ca7",
+        "collection": "wandleuchten",
+        "limit_products": 8,
+        "item_desktop": 5,
+        "column_gap": 10,
+        "item_mobile": false,
+        "carousel_autoplay": true,
+        "carousel_loop": true,
+        "carousel_arrows": false,
+        "carousel_pagination": "carousel_none",
+        "reveal_on_scroll": false,
+        "view_all_enable": true,
+        "text_view_all": "Alle ansehen",
+        "enable_banner": false,
+        "banner_type": "image",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "banner_position": "position-left",
+        "banner_link": "shopify://collections/wandleuchten",
+        "banner_width": 40,
+        "padding_top": 0,
+        "padding_bottom": 60,
         "reset_spacing": true
       }
     },
@@ -870,67 +1135,6 @@
         "reset_spacing": true
       }
     },
-    "a33b07e7-4bfe-49be-b75c-f5ca36b7975d": {
-      "type": "icon-box",
-      "blocks": {
-        "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-0": {
-          "type": "iconbox",
-          "settings": {
-            "heading": "Versand in 1 Werktag",
-            "description": "<p>direkt aus Trossingen</p>"
-          }
-        },
-        "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-1": {
-          "type": "iconbox",
-          "settings": {
-            "heading": "Sichere Zahlung",
-            "description": "<p>PayPal, Klarna, Kreditkarte</p>"
-          }
-        },
-        "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-2": {
-          "type": "iconbox",
-          "settings": {
-            "heading": "30 Tage Rückgabe",
-            "description": "<p>plus 14 Tage Widerrufsrecht</p>"
-          }
-        },
-        "9725192a-3b8b-4716-b494-2cdedb2128da": {
-          "type": "iconbox",
-          "settings": {
-            "heading": "Gratis-Versand ab 30 €",
-            "description": "<p>innerhalb Deutschlands</p>"
-          }
-        }
-      },
-      "block_order": [
-        "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-0",
-        "9725192a-3b8b-4716-b494-2cdedb2128da",
-        "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-1",
-        "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-2"
-      ],
-      "settings": {
-        "heading_logo_svg": "",
-        "heading": "",
-        "description": "",
-        "text_alignment": "text-center",
-        "container": "container",
-        "custom_column": 4,
-        "column_gap": 15,
-        "color_scheme": "scheme-013ccfbf-beb5-42e6-bc8f-8a36ab634ca7",
-        "icon_width": 42,
-        "icon_spacing": 14,
-        "ib_h_font_size": 15,
-        "ib_h_font_weight": "600",
-        "ib_spacing": 2,
-        "ib_desc_font_size": 13,
-        "ib_img_view": "default",
-        "img_position": "position-left",
-        "content_text_alignment": "text-left",
-        "padding_top": 24,
-        "padding_bottom": 8,
-        "reset_spacing": true
-      }
-    },
     "14df2a8c-4b8f-4ab3-a367-f639b63f3564": {
       "type": "divider",
       "settings": {
@@ -939,197 +1143,6 @@
         "border_color": "#e5e8ec",
         "padding_top": 0,
         "padding_bottom": 0,
-        "reset_spacing": true
-      }
-    },
-    "collection_tab_hm": {
-      "type": "collection-tab",
-      "blocks": {
-        "tab_pendel": {
-          "type": "collection",
-          "settings": {
-            "title": "Pendelleuchten",
-            "collection": "einzel-pendelleuchten"
-          }
-        },
-        "tab_decke": {
-          "type": "collection",
-          "settings": {
-            "title": "Deckenleuchten",
-            "collection": "deckenleuchten"
-          }
-        },
-        "tab_wand": {
-          "type": "collection",
-          "settings": {
-            "title": "Wandleuchten",
-            "collection": "wandleuchten-verstellbar"
-          }
-        },
-        "tab_krone": {
-          "type": "collection",
-          "settings": {
-            "title": "Kronleuchter",
-            "collection": "kronleuchter"
-          }
-        }
-      },
-      "block_order": [
-        "tab_pendel",
-        "tab_decke",
-        "tab_wand",
-        "tab_krone"
-      ],
-      "settings": {
-        "heading": "Finden Sie Ihr Licht",
-        "description": "<p></p>",
-        "text_alignment": "text-left",
-        "container": "container",
-        "color_scheme": "scheme-013ccfbf-beb5-42e6-bc8f-8a36ab634ca7",
-        "tab_design": "horizontal",
-        "tab_style": "tab_desgin_4",
-        "tab_type": "grid",
-        "limit_products": 8,
-        "item_desktop": 4,
-        "column_gap": 20,
-        "carousel_autoplay": false,
-        "carousel_loop": false,
-        "carousel_arrows": false,
-        "carousel_bullets": false,
-        "show_bullet_mobile": false,
-        "number_of_rows": 2,
-        "load_more_button_enable": true,
-        "button_action": "redirect",
-        "button_label": "Alle ansehen",
-        "button_type": "secondary",
-        "padding_top": 40,
-        "padding_bottom": 40,
-        "reset_spacing": true
-      }
-    },
-    "banner_trafo_hm": {
-      "type": "banner-with-text",
-      "blocks": {
-        "trafo_sub": {
-          "type": "subheading",
-          "settings": {
-            "sub_title": "LED-Transformatoren",
-            "subheading_fs": 13,
-            "subheading_fw": "600",
-            "subheading_tf": "uppercase",
-            "subheading_mt": 0,
-            "subheading_mb": 12
-          }
-        },
-        "trafo_head": {
-          "type": "heading",
-          "settings": {
-            "title": "Die Kraft hinter jedem Licht.",
-            "heading_fs": 44,
-            "heading_fw": "700",
-            "heading_tf": "unset",
-            "heading_mt": 0,
-            "heading_mb": 14
-          }
-        },
-        "trafo_text": {
-          "type": "text",
-          "settings": {
-            "txt_content": "<p>LED-Netzteile und Trafos für Streifen, Spots und Module – von kompakt und slim bis wasserdicht nach IP67.</p>",
-            "txt_fs": 16,
-            "txt_fw": "default",
-            "txt_tf": "unset",
-            "txt_mt": 0,
-            "txt_mb": 20
-          }
-        },
-        "trafo_chips": {
-          "type": "html",
-          "settings": {
-            "content_html": "<nav class=\"hm-volts\" aria-label=\"Transformatoren nach Typ\"><a href=\"/collections/transformatoren-5v\" title=\"5V Transformatoren\">5V</a><a href=\"/collections/transformatoren-12v\" title=\"12V Transformatoren\">12V</a><a href=\"/collections/transformatoren-24v\" title=\"24V Transformatoren\">24V</a><a href=\"/collections/ip67-wasserdichte-transformatoren\" title=\"IP67-wasserdichte Transformatoren\">IP67</a><a href=\"/collections/transformatoren-slim\" title=\"Slim-Transformatoren\">Slim</a><a href=\"/collections/transformatoren\" title=\"Alle Transformatoren (Konstantspannung)\">Konstantspannung</a></nav>",
-            "html_mt": 0,
-            "html_mb": 26
-          }
-        },
-        "trafo_btn": {
-          "type": "buttons",
-          "settings": {
-            "btn_content": "Transformatoren ansehen →",
-            "button_type": "primary",
-            "button_link": "shopify://collections/transformatoren",
-            "button_target": false,
-            "b_mt": 0,
-            "b_mb": 0
-          }
-        }
-      },
-      "block_order": [
-        "trafo_sub",
-        "trafo_head",
-        "trafo_text",
-        "trafo_chips",
-        "trafo_btn"
-      ],
-      "settings": {
-        "container": "container",
-        "color_scheme": "scheme-013ccfbf-beb5-42e6-bc8f-8a36ab634ca7",
-        "image_behavior": "none",
-        "banner_type": "image",
-        "image": "shopify://shop_images/dc-5v-6a-led-transformator-ip20-fuer-led-lichtbaender.jpg",
-        "link": "shopify://collections/transformatoren",
-        "open_link": "_self",
-        "bn_design": "text_column",
-        "text_align": "text-left",
-        "text_horizontal_position": "left",
-        "text_position": "center",
-        "content_width": 100,
-        "img_position": "right",
-        "banner_width": "col-md-4",
-        "column_gap": 40,
-        "hover_effect": "none",
-        "padding_top": 20,
-        "padding_bottom": 40,
-        "reset_spacing": true
-      }
-    },
-    "seo_text_hm": {
-      "type": "custom-text",
-      "blocks": {
-        "seo_heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "Lampen & Leuchten von Homin GmbH – Vintage, Industrie & Design",
-            "heading_fs": 30,
-            "heading_fw": "700",
-            "heading_tf": "unset",
-            "heading_mt": 0,
-            "heading_mb": 0
-          }
-        },
-        "seo_desc": {
-          "type": "desc",
-          "settings": {
-            "desc": "<p>Homin GmbH aus Trossingen ist Ihr Online-Shop für Lampen und Leuchten im Vintage-, Industrie- und modernen Stil. Bei uns finden Sie <a href=\"/collections/pendelleuchten\" title=\"Pendelleuchten\">Pendelleuchten</a>, <a href=\"/collections/deckenleuchten\" title=\"Deckenleuchten\">Deckenleuchten</a>, <a href=\"/collections/wandleuchten\" title=\"Wandleuchten\">Wandleuchten</a>, <a href=\"/collections/spinnenlampen\" title=\"Spinnenlampen\">Spinnenlampen</a> und <a href=\"/collections/kronleuchter\" title=\"Kronleuchter\">Kronleuchter</a> – viele mit klassischer E27-Fassung für Edison- und LED-Leuchtmittel.</p><p>Passend dazu bieten wir <a href=\"/collections/lampenschirme\" title=\"Lampenschirme\">Lampenschirme</a> aus Metall, Stoff und Drahtgeflecht, <a href=\"/collections/lampenzubehoer\" title=\"Lampenzubehör\">Lampenzubehör</a> wie Fassungen und <a href=\"/collections/textilkabel-und-kabelzubehoer\" title=\"Textilkabel\">Textilkabel</a>, <a href=\"/collections/leuchtmittel\" title=\"Leuchtmittel\">Leuchtmittel</a> sowie <a href=\"/collections/transformatoren\" title=\"LED-Transformatoren\">LED-Transformatoren</a> in 5V, 12V und 24V – auch wasserdicht nach IP67.</p><p>Artikel auf Lager versenden wir in der Regel innerhalb von 1 Werktag aus Trossingen. Innerhalb Deutschlands ist der Standardversand ab 30 € kostenlos, und Sie haben 30 Tage Rückgabe zusätzlich zum 14-tägigen Widerrufsrecht.</p>",
-            "desc_fs": 15,
-            "desc_fw": "default",
-            "content_width": 100,
-            "desc_tf": "unset",
-            "desc_mt": 0,
-            "desc_mb": 0
-          }
-        }
-      },
-      "block_order": [
-        "seo_heading",
-        "seo_desc"
-      ],
-      "settings": {
-        "container": "container",
-        "text_align": "text-left",
-        "color_scheme": "scheme-013ccfbf-beb5-42e6-bc8f-8a36ab634ca7",
-        "custom_class": "hm-seo",
-        "padding_top": 20,
-        "padding_bottom": 50,
         "reset_spacing": true
       }
     }
