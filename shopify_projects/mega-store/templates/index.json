@@ -372,14 +372,16 @@
           "type": "collection_item",
           "settings": {
             "title_collection": "",
-            "collection": "wandleuchten"
+            "collection": "wandleuchten",
+            "image": "shopify://shop_images/3w-led-wandlampe-ip54-warmweiss-fuer-innen-aussen.webp"
           }
         },
         "collection_item_pendelleuchten": {
           "type": "collection_item",
           "settings": {
             "title_collection": "",
-            "collection": "pendelleuchten"
+            "collection": "pendelleuchten",
+            "image": "shopify://shop_images/boho-hanfseil-pendelleuchte-vintage-drahtkaefig-haengelampe-e27.webp"
           }
         },
         "collection_item_deckenleuchten": {
@@ -419,7 +421,7 @@
         "text_alignment": "text-center",
         "container": "container",
         "color_scheme": "scheme-b808185a-cae7-47ba-9fe9-7d81ddf7e485",
-        "design_layout": "grid",
+        "design_layout": "carousel",
         "design_collection": "design-2",
         "hover_effect": "none",
         "show_count_product": false,
@@ -438,7 +440,7 @@
         "autoplay": false,
         "loop": false,
         "show_arrow": false,
-        "carousel_pagination": "carousel_none",
+        "carousel_pagination": "show_bullet_mobile",
         "reveal_on_scroll": false,
         "padding_top": 20,
         "padding_bottom": 0,
