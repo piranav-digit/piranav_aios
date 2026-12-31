@@ -1046,7 +1046,7 @@
         "trafo_chips": {
           "type": "html",
           "settings": {
-            "content_html": "<div class=\"hm-volts\"><span>5V</span><span>12V</span><span>24V</span><span>IP67</span><span>Slim</span><span>Konstantspannung</span></div>",
+            "content_html": "<nav class=\"hm-volts\" aria-label=\"Transformatoren nach Typ\"><a href=\"/collections/transformatoren-5v\" title=\"5V Transformatoren\">5V</a><a href=\"/collections/transformatoren-12v\" title=\"12V Transformatoren\">12V</a><a href=\"/collections/transformatoren-24v\" title=\"24V Transformatoren\">24V</a><a href=\"/collections/ip67-wasserdichte-transformatoren\" title=\"IP67-wasserdichte Transformatoren\">IP67</a><a href=\"/collections/transformatoren-slim\" title=\"Slim-Transformatoren\">Slim</a><a href=\"/collections/transformatoren\" title=\"Alle Transformatoren (Konstantspannung)\">Konstantspannung</a></nav>",
             "html_mt": 0,
             "html_mb": 26
           }
