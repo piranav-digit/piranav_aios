@@ -6603,4 +6603,6 @@ The logs were checked for secrets before committing: none found.
 
 **Step 3 update (2026-12-31):** D1 done. 4 power supplies (~1005 to ~1008, stock 7,864) re-typed from "Transformatoren & Netzteile" to "Netzteile & LED-Treiber". They are live in Netzteile (92) and Elektro (113).
 
+**Transformatoren list (2026-12-31):** read-only exact list of 92 power supplies with the tags each will get. Report `reports/homingmbh/homingmbh-transformatoren-product-list-2026-12-31.md`. Nothing tagged yet.
+
 **Status:** OPEN — Phase 1 PASS; Steps 1–3 PASS; remaining pendant groups (Hanfseil, Flaschenzug, Einzel, Mehrflammig, Kabelsets) / Transformatoren tagging / L2 awaiting approval
