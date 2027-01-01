@@ -95,7 +95,7 @@
               {{ media.preview_image | image_url }} {{ media.preview_image.width }}w
             "
             src="{{ media | image_url: width: 1946 }}"
-            sizes="(min-width: {{ container_width }}px) {{ container_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+            sizes="{% if gallery %}(min-width: 1500px) 700px, (min-width: 990px) 50vw, 100vw{% else %}(min-width: {{ container_width }}px) {{ container_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2){% endif %}"
             loading="lazy"
             width="1000"
             height="{{ 1000 | divided_by: media.preview_image.aspect_ratio | ceil }}"
@@ -148,7 +148,7 @@
         "
         src="{{ media | image_url: width: 1946 }}"
         data-zoom="{{ media | image_url: width: 1946 }}"
-        sizes="(min-width: {{ container_width }}px) {{ container_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+        sizes="{% if gallery %}(min-width: 1500px) 700px, (min-width: 990px) 50vw, 100vw{% else %}(min-width: {{ container_width }}px) {{ container_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2){% endif %}"
         loading="lazy"
         width="1000"
         height="{{ 1000 | divided_by: media.preview_image.aspect_ratio | ceil }}"
