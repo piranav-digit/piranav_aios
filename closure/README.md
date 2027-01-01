@@ -6901,3 +6901,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Piranav yes/no: link IP67 → ip67-transformateur-led, IP45 → ip45transformateur-led; then testimonials, banner-with-text, blog |
 | Status | PASS |
+
+### LEDSFR-HOME-2027-01-01-012 — LED Sone FR homepage testimonials
+| Field | Value |
+|---|---|
+| Task | Testimonials as equal-height white review cards (desktop + mobile) |
+| Asset | `shopify_projects/ledsone-fr-theme/assets/custom-inner-demo.css` (testimonials block) |
+| Evidence | `evidence/piranav/ledsone-fr-testimonials-2027-01-01.md` + `evidence/piranav/ledsone-fr-testimonials-2027-01-01/` |
+| Validation | `validation/piranav/ledsone-fr-testimonials-2027-01-01.md` (5/5 PASS) |
+| GitHub commit | bebed3d + AIOS commit (not pushed) |
+| Queryability | YES |
+| Capability / Docs / Handover / Reports / Duplicate-risk / Source-map / Prompt | N/A — prompt steps reused |
+| Blockers | None |
+| Next step | Banner-with-text, blog; bento IP67/IP45 links still waiting for yes |
+| Status | PASS |
