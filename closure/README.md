@@ -6761,3 +6761,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None. Note: pre-existing unclosed @media in custom-inner-demo.css fixed (it had made all later rules phone-only) |
 | Next step | Boxed layout like Homingmbh — analysed + preview, waiting for yes: theme setting Layout full-width → container-fluid (header) + boxed homepage responsive-banner CSS (evidence Step 6). Then further homepage steps (trust bar, hover glow); 7 match-ANY collections; filters |
 | Status | OPEN — homepage redesign continues step by step (header + footer step PASS) |
+
+### LEDSFR-HOME-2027-01-01-002 — LED Sone FR boxed layout like Homingmbh
+| Field | Value |
+|---|---|
+| Task | Header Layout full-width → container-fluid (theme setting) + boxed rounded homepage responsive-banner |
+| Asset | `shopify_projects/ledsone-fr-theme/config/settings_data.json`, `assets/custom-inner-demo.css`; prompt `prompts/shopify/homingmbh-homepage-umino-redesign.md` (reuse step 5) |
+| Evidence | `evidence/piranav/ledsone-fr-playbook-check-2026-12-31.md` (Step 6 done) + screenshots `evidence/piranav/ledsone-fr-glass-2026-12-31/live-boxed-*` |
+| Validation | `validation/piranav/ledsone-fr-boxed-layout-2027-01-01.md` (11/11 PASS) |
+| GitHub commit | f4e462a (live snapshot), d426e89 (change) + AIOS commit (not pushed) |
+| Queryability | YES |
+| Capability / Docs / Handover / Reports / Duplicate-risk / Source-map | N/A — reuses homepage capability |
+| Blockers | None |
+| Next step | Piranav choice: more homepage steps (trust bar, hover glow); 7 match-ANY collections; filters |
+| Status | PASS |

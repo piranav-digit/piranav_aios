@@ -169,3 +169,22 @@ Screenshots: `evidence/piranav/ledsone-fr-glass-2026-12-31/` (header-top-1366/39
 - Real differences: (1) global theme setting `container` (Theme settings → General → Layout, used in `snippets/header.liquid` line 6) = `full-width` on FR vs `container-fluid` on Homingmbh → FR header row spans 0–1905 (logo at 30px) vs Homingmbh 218–1688 (logo at 248px). (2) FR hero is the custom `responsive-banner` section (`responsive_banner_DWqtVz`), whose `full_width` checkbox has no CSS effect → always edge to edge; Homingmbh uses a `slideshow` with container-fluid, padding-top 30, rounded.
 - Preview (injected CSS only, nothing written): `evidence/piranav/ledsone-fr-glass-2026-12-31/preview-boxed-1920.png`. Preview CSS: header `.full-width.d-flex.align-items-center` max-width fluid+gutter; `.template-index [id*="__responsive_banner_"]` padding 30px gutter 0, inner `[class^="banner-"]` max-width var(--bls-container-fluid-width), radius 22 (mobile 12px / 16).
 - **Proposed next session (needs yes):** pull fresh `config/settings_data.json`, set `container` → `container-fluid` only, push `--only config/settings_data.json`; append boxed-banner CSS block to `custom-inner-demo.css`; verify 1920/1366/390.
+
+## Step 6 done — boxed layout like Homingmbh (2027-01-01; Piranav: "ok do it" after plain explanation of risks)
+- Fresh pull of `config/settings_data.json` showed 2 live editor changes since 2026-12-31 (desktop logo → `Gemini_Generated_Image_0702659c341c99a5.png`, `custom_width_bd` 1400 → 1600, inactive) → kept, committed as snapshot f4e462a.
+- Change (commit d426e89, pushed `--only config/settings_data.json --only assets/custom-inner-demo.css --allow-live --nodelete`, success):
+  - `settings_data.json` top-level `"container": "full-width"` → `"container-fluid"` (exactly 1 line; JSON compared: everything else identical; the 2nd occurrence inside `sections` untouched).
+  - `custom-inner-demo.css` block "LEDSone FR homepage: boxed hero banner" — `.template-index [id*="__responsive_banner_"]` padding 30px/gutter (mobile 12px), inner `[class^="banner-"]` max-width `var(--bls-container-fluid-width)` radius 22px (mobile 16px). Brace depth 0.
+
+**Verified live:**
+| Check | Result |
+|---|---|
+| 1920 homepage | logo 248–393, cart →1658, banner 248–1658, radius 22px — identical to Homingmbh (logo 248, cart 1658) |
+| 1366 homepage | logo 30, banner 30–1321 (unchanged look on laptop) |
+| 390 homepage | banner 12–378, radius 16px |
+| 1920 scrolled | sticky glass header fixed, logo 248 |
+| /collections/plafonniers 1920 | logo 248, no horizontal scroll |
+| Mega menu hover (real mouse) 1920 | Lumières panel opens, content aligned at 248; Transformateurs LED panel opens correctly |
+| Mobile 390 menu | opens 390×900 |
+Screenshots: `evidence/piranav/ledsone-fr-glass-2026-12-31/live-boxed-1920.png`, `live-boxed-1366.png`, `live-boxed-390.png`, `live-boxed-megamenu-lumieres-1920.png`, `live-boxed-megamenu-trafo-1920.png`.
+Undo: set Theme settings → General → Layout back to Full width; delete the boxed-banner CSS block.
