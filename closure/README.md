@@ -6803,3 +6803,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Piranav: heading "Tendances pour 2026" → 2027 and link text without colon (content, suggested); more homepage sections; 7 match-ANY collections; filters |
 | Status | PASS |
+
+### LEDSFR-HOME-2027-01-01-005 — LED Sone FR product cards: visible shadow + collection page grid
+| Field | Value |
+|---|---|
+| Task | Stronger visible card shadow; same card UI/UX on collection page product grid; equal-height collection cards |
+| Asset | `shopify_projects/ledsone-fr-theme/assets/custom-inner-demo.css` (shared product card block) |
+| Evidence | `evidence/piranav/ledsone-fr-deal-carousel-2027-01-01.md` (Follow-up) |
+| Validation | `validation/piranav/ledsone-fr-deal-carousel-2027-01-01.md` (12/12 PASS) |
+| GitHub commit | 1cc06a4 + AIOS commit (not pushed) |
+| Queryability | YES |
+| Capability / Docs / Handover / Reports / Duplicate-risk / Source-map / Prompt | N/A — same prompt step 6 |
+| Blockers | None |
+| Next step | Piranav: other homepage product carousel (products-carousel) same card? search page cards?; 7 match-ANY collections; filters |
+| Status | PASS |

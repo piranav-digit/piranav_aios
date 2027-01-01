@@ -29,3 +29,19 @@ Screenshots: `test-1366.png`, `test-390.png`, `live-1366.png`, `live-390.png`.
 ## Open suggestions (not done, need Piranav)
 - Heading still says "Tendances pour 2026" → suggest "Tendances 2027".
 - Right link text "Découvrez nos derniers produits :" ends with a colon → suggest "Voir toutes les nouveautés →".
+
+## Follow-up — visible shadow + same card on collection pages (Piranav: "no, I need shadow, and collection product card also I need this")
+- Text suggestions declined ("no") → heading and link text unchanged.
+- Shadow: `0 12px 30px -24px rgba(11,16,32,.45)` (barely visible) → `0 8px 24px -6px rgba(11,16,32,.14), 0 2px 6px rgba(11,16,32,.06)`.
+- Same card design extended to the collection page grid: every card rule duplicated for `.template-collection [id*="__product-grid"]` (header/bullets/swiper rules stay deal-only). Block renamed "LEDSone FR: product card UI/UX — homepage deal carousel + collection page grid". The previous deal-only block was replaced in place (no duplicate rules).
+- Collection grid extra: `.bls__grid__item` flex column, card `flex:1` → equal heights per row (the card with review stars had made rows uneven); row gap 40px → 24px (16px phones).
+- Commit 1cc06a4, pushed `--only assets/custom-inner-demo.css` (success). Fresh pull before edit: no live changes.
+
+| Live check | Result |
+|---|---|
+| /collections/plafonniers 1366 | radius 18px, new shadow, 5 cards per row all 373px |
+| /collections/plafonniers 390 | radius 16px, equal heights per row (333/333, 283/283) |
+| /collections/lampes-suspendues 1366 | same design, row 375px all |
+| Homepage deal 1366 / 390 | new shadow, 18 / 16px |
+| Homepage other carousel (products-carousel 5727c44b) | not targeted — unchanged (radius 15px) |
+Screenshots: `evidence/piranav/ledsone-fr-deal-2027-01-01/coll-test-1366.png`, `coll-test-390.png`, `coll-live-1366.png`, `coll-live-390.png`, `live-1366.png`, `live-390.png`.

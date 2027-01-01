@@ -11,3 +11,12 @@
 | 7 | No horizontal scroll on phone | PASS |
 
 Evidence: `evidence/piranav/ledsone-fr-deal-carousel-2027-01-01.md`.
+
+## Follow-up (shadow + collection cards)
+| # | Check | Result |
+|---|---|---|
+| 8 | Shadow visible (new value) on homepage + collection | PASS |
+| 9 | Collection grid cards equal height per row, prices aligned (test + live) | PASS |
+| 10 | Deal-only block replaced in place; brace depth 0; commit 1cc06a4 before push | PASS |
+| 11 | 2 collections checked live (plafonniers, lampes-suspendues) 1366 + 390 | PASS |
+| 12 | Untargeted homepage products-carousel unchanged | PASS |
