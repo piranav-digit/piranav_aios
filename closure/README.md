@@ -7148,3 +7148,19 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Optional: empty-state "Produits populaires" collection (Piranav decision) |
 | Status | PASS |
+
+### LEDSFR-SEO-2027-01-01-029 — LED Sone FR blog content conflict handed to SEO team
+| Field | Value |
+|---|---|
+| Task | Explain the 60–80 vs 75–90 cm conflict, confirm correct rule (75–90 cm), hand content fixes to SEO team |
+| Asset | `handover/piranav/ledsone-fr-blog-content-seo-handover-2027-01-01.md` |
+| Evidence | Live article text re-checked 2027-01-01 (quoted in handover); `reports/ledsone-fr/ledsone-fr-schema-ai-search-audit-2027-01-01.md` §5 |
+| Validation | N/A — no change made; content owned by SEO team |
+| GitHub commit | AIOS commit (not pushed) |
+| Queryability | YES |
+| Prompt | Skip — explanation/handover only, no reusable prompt |
+| Handover | YES — SEO team |
+| Capability / Docs / Duplicate-risk / Source-map / Reports | N/A |
+| Blockers | None |
+| Next step | SEO team edits article + meta description + excerpt |
+| Status | PASS |
