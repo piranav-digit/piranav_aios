@@ -773,3 +773,6 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 #predictive-search .predictive-search__item{padding:5px 12px;font-size:13px}
 #predictive-search .search-list-item>.d-flex ul>li{width:auto!important;flex:0 0 auto!important;margin:0!important}
 }
+
+/* === LEDSone FR homepage: ONE content width for all sections — "container" sections (collection list, deal carousel, testimonials, banner+text, trust icons, blog) widened to the hero banner / category grid width (1410 content at 1920, 1291 at 1366; phones unchanged) — 2027-01-01 === */
+.template-index main#MainContent>.shopify-section .container.section-full{max-width:1470px!important}
