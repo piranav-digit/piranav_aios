@@ -13,3 +13,6 @@
 | 9 | Live: 0 JSON errors, InStock 18/18 + 4/4 (2 products), no "farce" | PASS |
 | 10 | Theme Product + Judge.me Product same @id; page unchanged; buy flow OK | PASS |
 | 11 | Google Rich Results Test | OPEN — to be run in browser by Piranav |
+| 12 | Breadcrumb + CollectionPage: additions only, commit 70a1bef before push | PASS |
+| 13 | 6 live pages: 0 JSON errors, 1 breadcrumb per page, pagination positions correct, home unchanged | PASS |
+| 14 | Collection filter + buy flow unchanged | PASS |

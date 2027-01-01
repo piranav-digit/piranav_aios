@@ -28,3 +28,18 @@ Verified live:
 - Rendered DOM: 2 Product blocks (theme + Judge.me) share the same @id → one entity with offers + aggregateRating 4.73.
 - Page unchanged (`after-fix-1366.png`); buy test: Rouge/Oui €21,69, qty 2, cart 2x 43.38 EUR, cleared.
 - Google Rich Results Test not run from here (browser tool of Google) — Piranav to run: https://search.google.com/test/rich-results?url=https%3A%2F%2Fledsone.fr%2Fproducts%2Fplafonnier-semi-encastre-style-ancien
+
+## Fix — BreadcrumbList + CollectionPage/ItemList (Piranav: "ok")
+- `snippets/breadcrumbs.liquid` (+46 lines): BreadcrumbList JSON-LD for product + collection templates only, mirrors the visible breadcrumb (Maison > [collection] > product; direct product URL = Maison > product).
+- `sections/main-collection-product.liquid` (+31 lines, inside `paginate`): CollectionPage (@id #collection, name, url, description ≤300 chars, inLanguage, isPartOf WebSite) + ItemList of products on the current page (positions continue across pages).
+- Only additions (77 lines), nothing removed. Commit 70a1bef, pushed `--only` after fresh pull.
+Verified live (server HTML, 0 JSON errors on all):
+| Page | Schema |
+|---|---|
+| /collections/lampes-suspendues | Organization, Breadcrumb [Maison > Lampes suspendues], CollectionPage 15 items pos 1–15 (fr, desc), FAQPage |
+| …?page=2 | same, positions 16–30 |
+| /collections/ip67-transformateur-led | Organization, Breadcrumb, CollectionPage 15 items, FAQPage |
+| /products/plafonnier-semi-encastre-style-ancien | Organization, Breadcrumb [Maison > product], Product, FAQPage |
+| /collections/lampes-suspendues/products/… | Breadcrumb [Maison > Lampes suspendues > product] |
+| / (home) | Organization only (unchanged) |
+- Exactly 1 BreadcrumbList per page. Filtered URL `?filter.v.price.lte=20`: 83 products found, filter chip shown, schema 15 items (`collection-filter-1366.png`). Buy test 390: cart 2x 43.38 EUR, cleared.

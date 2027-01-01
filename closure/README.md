@@ -7061,3 +7061,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | Rich Results Test needs browser |
 | Next step | Piranav: run Rich Results Test; approve items 3–6 (needs social URLs + shipping cost) |
 | Status | PASS |
+
+### LEDSFR-SEO-2027-01-01-023 — LED Sone FR BreadcrumbList + CollectionPage/ItemList schema
+| Field | Value |
+|---|---|
+| Task | Add missing breadcrumb schema (product + collection) and collection schema |
+| Asset | `shopify_projects/ledsone-fr-theme/snippets/breadcrumbs.liquid`, `sections/main-collection-product.liquid` |
+| Evidence | `evidence/piranav/ledsone-fr-schema-2027-01-01.md` (Fix — Breadcrumb + CollectionPage) |
+| Validation | `validation/piranav/ledsone-fr-schema-2027-01-01.md` #12–14 PASS |
+| GitHub commit | 70a1bef + AIOS commit (not pushed) |
+| Queryability | YES |
+| Prompt / Capability / Docs / Handover / Duplicate-risk / Source-map | N/A — covered by audit prompt |
+| Blockers | None |
+| Next step | Organization/WebSite + product shipping/returns (need social URLs + shipping cost); Rich Results Test by Piranav |
+| Status | PASS |
