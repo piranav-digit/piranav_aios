@@ -6817,3 +6817,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Piranav: other homepage product carousel (products-carousel) same card? search page cards?; 7 match-ANY collections; filters |
 | Status | PASS |
+
+### LEDSFR-HOME-2027-01-01-006 — LED Sone FR product cards: Homingmbh shadow + smaller gaps
+| Field | Value |
+|---|---|
+| Task | Replace blue hover glow and strong shadow with Homingmbh collection card style; reduce collection grid gaps |
+| Asset | `shopify_projects/ledsone-fr-theme/assets/custom-inner-demo.css` (shared product card block) |
+| Evidence | `evidence/piranav/ledsone-fr-deal-carousel-2027-01-01.md` (Follow-up 2) |
+| Validation | `validation/piranav/ledsone-fr-deal-carousel-2027-01-01.md` (17/17 PASS) |
+| GitHub commit | b60c138 + AIOS commit (not pushed) |
+| Queryability | YES |
+| Capability / Docs / Handover / Reports / Duplicate-risk / Source-map / Prompt | N/A — same prompt step 6 |
+| Blockers | None |
+| Next step | Piranav review on live; push when instructed |
+| Status | PASS |

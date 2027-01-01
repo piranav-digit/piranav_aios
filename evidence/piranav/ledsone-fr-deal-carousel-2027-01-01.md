@@ -45,3 +45,17 @@ Screenshots: `test-1366.png`, `test-390.png`, `live-1366.png`, `live-390.png`.
 | Homepage deal 1366 / 390 | new shadow, 18 / 16px |
 | Homepage other carousel (products-carousel 5727c44b) | not targeted — unchanged (radius 15px) |
 Screenshots: `evidence/piranav/ledsone-fr-deal-2027-01-01/coll-test-1366.png`, `coll-test-390.png`, `coll-live-1366.png`, `coll-live-390.png`, `live-1366.png`, `live-390.png`.
+
+## Follow-up 2 — Homingmbh collection card shadow, no blue, smaller gaps (Piranav screenshot with red marks on gaps)
+Measured live homingmbh.de/collections/all (`#bls__product-grid.homin-card-fx`): shadow `0 1px 2px rgba(17,24,39,.04)`, border `1px solid rgba(17,24,39,.06)`, radius 14px, hover `translateY(-4px)` + `0 2px 4px rgba(17,24,39,.04), 0 16px 32px -12px rgba(17,24,39,.18)`, border `.1`; gaps 12px.
+Applied to the shared FR card block (homepage deal + collection grid): same shadow, border, radius 14 (phones too), grey hover (blue glow removed). Collection grid: column padding 15→6px with row margin −6px (edges still line up with the toolbar), row gap 12px; phones 10px.
+Commit b60c138, pushed `--only assets/custom-inner-demo.css` (fresh pull first, no live changes).
+
+| Live check | Result |
+|---|---|
+| /collections/lampes-suspendues 1366 | shadow .04, radius 14, gaps 12/12 |
+| /collections/plafonniers 390 | gaps 10/10, radius 14 |
+| Homepage deal 1366 | radius 14, shadow .04 |
+| Real hover homepage card | lift −4px, grey shadow, grey border (no blue) |
+Note: first hover test showed blue — caused by the test script still injecting the old test CSS; live stylesheet checked (only the grey rule present), retest without injection = grey.
+Screenshots: `coll2-test-1366.png`, `coll2-test-390.png`, `coll2-live-1366.png`, `coll2-live-390.png`, `live2-1366.png`, `hover-live-1366.png`.
