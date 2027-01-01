@@ -334,11 +334,11 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 /* room for card shadows inside the carousel */
 .template-index [id*="__product_super_deal_"] .swiper{padding:6px 4px 26px;margin:-6px -4px 0}
 /* card */
-.template-index [id*="__product_super_deal_"] .bls__product-item,.template-collection [id*="__product-grid"] .bls__product-item{display:flex;flex-direction:column;background:#fff!important;border:1px solid #e8ecf3;border-radius:18px!important;padding:10px 10px 14px;box-shadow:0 8px 24px -6px rgba(11,16,32,.14),0 2px 6px rgba(11,16,32,.06)!important;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.template-index [id*="__product_super_deal_"] .bls__product-item,.template-collection [id*="__product-grid"] .bls__product-item{display:flex;flex-direction:column;background:#fff!important;border:1px solid rgba(17,24,39,.06);border-radius:14px!important;padding:10px 10px 14px;box-shadow:0 1px 2px rgba(17,24,39,.04)!important;transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s cubic-bezier(.22,.61,.36,1),border-color .3s}
 .template-index [id*="__product_super_deal_"] .bls__product-img,.template-collection [id*="__product-grid"] .bls__product-img{border-radius:14px;background:#f4f6fa;overflow:hidden;padding:0!important}
 .template-index [id*="__product_super_deal_"] .bls__product-img img,.template-collection [id*="__product-grid"] .bls__product-img img{transition:transform .6s ease}
 @media (hover:hover){
-.template-index [id*="__product_super_deal_"] .bls__product-item:hover,.template-collection [id*="__product-grid"] .bls__product-item:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--hm-glow,#0d53bb) 35%,#e8ecf3);box-shadow:0 24px 60px -26px color-mix(in srgb,var(--hm-glow,#0d53bb) 60%,transparent),0 0 0 1px color-mix(in srgb,var(--hm-glow,#0d53bb) 25%,transparent)!important}
+.template-index [id*="__product_super_deal_"] .bls__product-item:hover,.template-collection [id*="__product-grid"] .bls__product-item:hover{transform:translateY(-4px);border-color:rgba(17,24,39,.1);box-shadow:0 2px 4px rgba(17,24,39,.04),0 16px 32px -12px rgba(17,24,39,.18)!important}
 .template-index [id*="__product_super_deal_"] .bls__product-item:hover .bls__product-main-img img,.template-collection [id*="__product-grid"] .bls__product-item:hover .bls__product-main-img img{transform:scale(1.04)}
 }
 /* text */
@@ -363,7 +363,7 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 @media (max-width:767px){
 .template-index [id*="__product_super_deal_"] .bls__super-deal-header{margin-bottom:12px}
 .template-index [id*="__product_super_deal_"] .bls__superdeal-countdown a{font-size:13px}
-.template-index [id*="__product_super_deal_"] .bls__product-item,.template-collection [id*="__product-grid"] .bls__product-item{padding:8px 8px 12px;border-radius:16px!important}
+.template-index [id*="__product_super_deal_"] .bls__product-item,.template-collection [id*="__product-grid"] .bls__product-item{padding:8px 8px 12px;border-radius:14px!important}
 .template-index [id*="__product_super_deal_"] .bls__product-img,.template-collection [id*="__product-grid"] .bls__product-img{border-radius:12px}
 .template-index [id*="__product_super_deal_"] .bls__product-details,.template-collection [id*="__product-grid"] .bls__product-details{padding:10px 2px 0!important}
 /* phones: quick view hidden (heart + cart stay) so the photo is not covered by 3 buttons */
@@ -379,5 +379,12 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 }
 /* collection grid: every card fills its grid slot (equal heights per row, price aligned at the bottom); tighter row gap */
 .template-collection [id*="__product-grid"] .bls__grid__item{display:flex;flex-direction:column}
-.template-collection [id*="__product-grid"] .bls__grid__item>.bls__product-item{flex:1 1 auto;margin-bottom:24px}
-@media (max-width:767px){.template-collection [id*="__product-grid"] .bls__grid__item>.bls__product-item{margin-bottom:16px}}
+.template-collection [id*="__product-grid"] .bls__grid__item>.bls__product-item{flex:1 1 auto;margin-bottom:12px}
+/* gaps like Homingmbh: 12px between cards (desktop), 10px (phones) */
+.template-collection [id*="__product-grid"] .bls__grid.row{margin-left:-6px;margin-right:-6px}
+.template-collection [id*="__product-grid"] .bls__grid.row>.bls__grid__item{padding-left:6px;padding-right:6px}
+@media (max-width:767px){
+.template-collection [id*="__product-grid"] .bls__grid__item>.bls__product-item{margin-bottom:10px}
+.template-collection [id*="__product-grid"] .bls__grid.row{margin-left:-5px;margin-right:-5px}
+.template-collection [id*="__product-grid"] .bls__grid.row>.bls__grid__item{padding-left:5px;padding-right:5px}
+}
