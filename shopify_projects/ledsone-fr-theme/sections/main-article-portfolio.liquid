@@ -470,18 +470,21 @@
 </section>
 
 <script type="application/ld+json">
+  {%- comment -%} BlogPosting schema — updated LED Sone FR 2027-01-01 (own URL, dateModified, description, publisher logo) {%- endcomment -%}
+  {%- assign ld_logo = settings.logo_image_desktop | default: shop.brand.logo -%}
+  {%- assign ld_desc = article.excerpt | strip_html | strip_newlines -%}
+  {%- if ld_desc == blank -%}{%- assign ld_desc = article.content | strip_html | strip_newlines | truncate: 160 -%}{%- endif -%}
   {
-    "@context": "http://schema.org",
-    "@type": "Article",
-    "articleBody": {{ article.content | strip_html | json }},
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": {{ request.origin | append: article.url | append: '#article' | json }},
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": {{ request.origin | append: page.url | json }}
+      "@id": {{ request.origin | append: article.url | json }}
     },
     "headline": {{ article.title | json }},
-    {% if article.excerpt != blank %}
-      "description": {{ article.excerpt | strip_html | json }},
-    {% endif %}
+    "description": {{ ld_desc | json }},
+    "inLanguage": {{ request.locale.iso_code | json }},
     {% if article.image %}
       "image": [
         {{ article | image_url: width: article.image.width | prepend: "https:" | json }}
@@ -489,21 +492,27 @@
     {% endif %}
     "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
     "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+    "dateModified": {{ article.updated_at | default: article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
     "author": {
       "@type": "Person",
       "name": {{ article.author | json }}
     },
+    "isPartOf": {
+      "@type": "Blog",
+      "name": {{ blog.title | json }},
+      "url": {{ request.origin | append: blog.url | json }}
+    },
+    "articleBody": {{ article.content | strip_html | json }},
     "publisher": {
       "@type": "Organization",
-      {% if settings.share_image %}
-        "logo": {
-          "@type": "ImageObject",
-          "height": {{ settings.share_image.height | json }},
-          "url": {{ settings.share_image | image_url: width: settings.share_image.width | prepend: "https:" | json }},
-          "width": {{ settings.share_image.width | json }}
-        },
-      {% endif %}
-      "name": {{ shop.name | json }}
+      "name": {{ shop.name | json }},
+      "url": {{ request.origin | append: '/' | json }}
+      {%- if ld_logo -%},
+      "logo": {
+        "@type": "ImageObject",
+        "url": {{ ld_logo | image_url: width: 600 | prepend: "https:" | json }}
+      }
+      {%- endif %}
     }
   }
 </script>

@@ -179,8 +179,8 @@
       </div>
     {%- endif -%}
   </nav>
-  {%- comment -%} BreadcrumbList schema (LED Sone FR 2027-01-01) — mirrors the visible breadcrumb, product + collection only {%- endcomment -%}
-  {%- if t == 'product' or t == 'collection' -%}
+  {%- comment -%} BreadcrumbList schema (LED Sone FR 2027-01-01) — mirrors the visible breadcrumb: product, collection, article, blog {%- endcomment -%}
+  {%- if t == 'product' or t == 'collection' or t == 'article' or t == 'blog' -%}
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -213,6 +213,25 @@
             "item": {{ request.origin | append: product.url | json }}
           }
             {%- endif -%}
+          {%- elsif t == 'article' -%}
+          ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ blog.title | json }},
+            "item": {{ request.origin | append: blog.url | json }}
+          },{
+            "@type": "ListItem",
+            "position": 3,
+            "name": {{ article.title | json }},
+            "item": {{ request.origin | append: article.url | json }}
+          }
+          {%- elsif t == 'blog' -%}
+          ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ blog.title | json }},
+            "item": {{ request.origin | append: blog.url | json }}
+          }
           {%- else -%}
           ,{
             "@type": "ListItem",
