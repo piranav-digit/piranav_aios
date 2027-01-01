@@ -467,3 +467,35 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 .template-index [id*="__icon_box_"] .bls__section_shipping-content h3{font-size:15px!important}
 .template-index [id*="__icon_box_"] .ib-description,.template-index [id*="__icon_box_"] .ib-description p{font-size:13px!important}
 }
+
+/* === LEDSone FR homepage: bento grid ("Notre convertisseur de puissance") — uniform cards like product cards, 3x2 desktop / 2 columns phones, container width — 2027-01-01 === */
+.template-index main#MainContent [id*="__bento_grid_"] .bento-grid-section{padding:0!important}
+.template-index main#MainContent [id*="__bento_grid_"] .bento-wrapper{max-width:calc(var(--bls-container-fluid-width,1410px) + 60px);padding:0 30px}
+.template-index .shopify-section[id*="__bento_grid_"]{padding-top:40px;padding-bottom:40px}
+.template-index [id*="__bento_grid_"] .bento-section-header{margin-bottom:28px}
+.template-index [id*="__bento_grid_"] .bento-heading{font-size:28px!important;line-height:1.25}
+/* one size for every card */
+.template-index [id*="__bento_grid_"] .bento-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:12px}
+.template-index [id*="__bento_grid_"] .bento-card{grid-column:span 1!important;grid-row:span 1!important;padding:10px 10px 14px;background:#fff;color:#111;border:1px solid rgba(17,24,39,.06);border-radius:14px;box-shadow:0 1px 2px rgba(17,24,39,.04);transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s}
+@media (hover:hover){.template-index [id*="__bento_grid_"] .bento-card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(17,24,39,.04),0 16px 32px -12px rgba(17,24,39,.18)}}
+.template-index [id*="__bento_grid_"] .bento-card .bento-card__image{position:relative!important;inset:auto!important;flex:none!important;min-height:0!important;max-height:none!important;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#fff}
+.template-index [id*="__bento_grid_"] .bento-card .bento-card__image img{object-fit:contain!important}
+.template-index [id*="__bento_grid_"] .bento-card__overlay{display:none!important}
+.template-index [id*="__bento_grid_"] .bento-card__content{position:static!important;inset:auto!important;padding:14px 54px 0 6px!important;color:#111!important;background:none!important;justify-content:center;min-height:46px}
+.template-index [id*="__bento_grid_"] .bento-card__title{font-size:16px!important;font-weight:700;line-height:1.3;color:#111!important;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.template-index [id*="__bento_grid_"] .bento-card__link{inset:0!important;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 12px 14px 0;border-radius:14px}
+.template-index [id*="__bento_grid_"] .bento-card .bento-card__arrow{width:34px;height:34px;background:#fff!important;border:1px solid rgba(17,24,39,.12)!important;color:#111!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.template-index [id*="__bento_grid_"] .bento-card:hover .bento-card__arrow,.template-index [id*="__bento_grid_"] .bento-card__link:hover .bento-card__arrow{background:#111!important;border-color:#111!important;color:#fff!important;transform:none}
+@media (max-width:767px){
+.template-index .shopify-section[id*="__bento_grid_"]{padding-top:28px;padding-bottom:28px}
+.template-index main#MainContent [id*="__bento_grid_"] .bento-wrapper{padding:0 15px}
+.template-index [id*="__bento_grid_"] .bento-section-header{margin-bottom:18px;padding:0}
+.template-index [id*="__bento_grid_"] .bento-heading{font-size:22px!important}
+.template-index [id*="__bento_grid_"] .bento-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.template-index [id*="__bento_grid_"] .bento-card{padding:8px 8px 10px}
+.template-index [id*="__bento_grid_"] .bento-card .bento-card__image{aspect-ratio:1/1}
+.template-index [id*="__bento_grid_"] .bento-card__content{padding:10px 2px 0!important;min-height:40px}
+.template-index [id*="__bento_grid_"] .bento-card__title{font-size:13.5px!important}
+.template-index [id*="__bento_grid_"] .bento-card__link{align-items:flex-start;padding:16px 16px 0 0}
+.template-index [id*="__bento_grid_"] .bento-card .bento-card__arrow{width:28px;height:28px}
+}
