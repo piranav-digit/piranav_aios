@@ -7187,7 +7187,7 @@ The logs were checked for secrets before committing: none found.
 | Asset | `evidence/piranav/ledsone-fr-404-2027-01-01/demo-404.html` |
 | Evidence | `evidence/piranav/ledsone-fr-404-2027-01-01.md` + screenshots |
 | Validation | `validation/piranav/ledsone-fr-404-2027-01-01.md` 11/11 PASS |
-| GitHub commit | 1fae3aa, e679ca2 + AIOS commits (not pushed) |
+| GitHub commit | 1fae3aa, e679ca2, 34b111a + AIOS commits (not pushed) |
 | Queryability | YES |
 | Prompt | `prompts/shopify/ledsone-404-broken-bulb-page.md` + PROMPT_REGISTER row `ledsone-404-light-premium-2026` updated (extended, not duplicated) |
 | Capability / Docs / Handover / Duplicate-risk / Source-map / Reports | N/A — capability already logged 2026-06-24 |
