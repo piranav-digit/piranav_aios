@@ -530,3 +530,47 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 .template-index [id*="__testimonial_"] .desc-quote-info{font-size:14px!important}
 .template-index [id*="__testimonial_"] .bls__tes-img .bls__responsive-image{padding-top:62.5%!important;aspect-ratio:16/10}
 }
+
+/* === LEDSone FR homepage: banner with text ("Trouvez l'éclairage parfait") as one white card + blog ("Nos conseils produits") as article cards — desktop + mobile — 2027-01-01 === */
+/* banner with text: image + text inside ONE white card, text left-aligned */
+.template-index .shopify-section[id*="__banner_with_text_"]{padding-top:40px;padding-bottom:40px}
+.template-index [id*="__banner_with_text_"] .bls__banner-text--grid{--bs-gutter-x:0px!important;margin:0!important;padding:10px;background:#fff;border:1px solid rgba(17,24,39,.06);border-radius:14px;box-shadow:0 1px 2px rgba(17,24,39,.04);align-items:stretch!important}
+.template-index [id*="__banner_with_text_"] .bls__banner-text--grid>*{padding:0!important;margin:0!important}
+.template-index [id*="__banner_with_text_"] .bls__banner-text--des{margin-bottom:0!important}
+.template-index [id*="__banner_with_text_"] .bls__banner-text--media a,.template-index [id*="__banner_with_text_"] .bls__banner-text--media .bls__responsive-image{border-radius:10px;overflow:hidden}
+.template-index [id*="__banner_with_text_"] .bls__banner-text--content{background:transparent!important;border-radius:0;box-shadow:none;text-align:left!important;align-items:center}
+.template-index [id*="__banner_with_text_"] .bls__banner-text--content-inner{background:transparent!important;padding:24px 40px!important;text-align:left!important}
+.template-index [id*="__banner_with_text_"] .bls__banner-text--heading{font-size:26px!important;line-height:1.25;margin-bottom:14px!important;text-align:left}
+.template-index [id*="__banner_with_text_"] .bls__banner-text--content-inner p{font-size:15px;line-height:1.7;color:#4b5563;text-align:left}
+.template-index [id*="__banner_with_text_"] .bls__banner-text--content-inner a{color:#111;text-decoration:none;border-bottom:1px solid rgba(17,24,39,.25);transition:border-color .3s}
+.template-index [id*="__banner_with_text_"] .bls__banner-text--content-inner a:hover{border-color:#111}
+/* blog: article cards */
+.template-index [id*="__blog_posts_"] .bls__section-header{margin-bottom:24px}
+.template-index [id*="__blog_posts_"] .swiper{padding:6px 4px 8px;margin:0 -4px}
+.template-index [id*="__blog_posts_"] .swiper-wrapper{align-items:stretch}
+.template-index [id*="__blog_posts_"] .swiper-slide{height:auto;display:flex}
+.template-index [id*="__blog_posts_"] .bls__blog-posts-item{flex:1;display:flex;flex-direction:column;padding:10px 10px 16px;background:#fff;border:1px solid rgba(17,24,39,.06);border-radius:14px;box-shadow:0 1px 2px rgba(17,24,39,.04);transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s}
+@media (hover:hover){.template-index [id*="__blog_posts_"] .bls__blog-posts-item:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(17,24,39,.04),0 16px 32px -12px rgba(17,24,39,.18)}}
+.template-index [id*="__blog_posts_"] .bls__blog-posts-image{border-radius:10px;overflow:hidden}
+.template-index [id*="__blog_posts_"] .blos__blog-posts-info{display:flex;flex-direction:column;flex:1;padding:14px 6px 0}
+.template-index [id*="__blog_posts_"] .bls__blog-posts-category a{display:inline-block;padding:3px 10px;border-radius:999px;background:#f4f6f9;border:1px solid rgba(17,24,39,.08);font-size:11px;letter-spacing:.06em;color:#374151}
+.template-index [id*="__blog_posts_"] .bls__blog-posts-title{font-size:18px!important;line-height:1.35;font-weight:700;margin:8px 0 8px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.template-index [id*="__blog_posts_"] .bls__blog-posts-title a{color:#111}
+.template-index [id*="__blog_posts_"] .bls__blog-posts-content{margin-bottom:14px!important}
+.template-index [id*="__blog_posts_"] .bls__blog-posts-content p{font-size:14px;line-height:1.6;color:#5b6475;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.template-index [id*="__blog_posts_"] .blos__blog-posts-info>.bls__blog-posts-bottom{margin-top:auto;padding-top:12px;border-top:1px solid rgba(17,24,39,.06)}
+.template-index [id*="__blog_posts_"] .bls__blog-posts-date,.template-index [id*="__blog_posts_"] .bls__blog-posts-author{color:#8a93a6;margin-top:0!important}
+.template-index [id*="__blog_posts_"] .blog-posts-readmore{margin-top:0!important;font-weight:700!important;color:#111;letter-spacing:.04em}
+.template-index [id*="__blog_posts_"] .blog-posts-readmore::after{content:" →";transition:margin .3s}
+.template-index [id*="__blog_posts_"] .blog-posts-readmore:hover::after{margin-left:3px}
+.template-index [id*="__blog_posts_"] .swiper-arrow{width:40px;height:40px;border-radius:50%;background:#fff!important;border:1px solid rgba(17,24,39,.12);color:#111}
+@media (max-width:767px){
+.template-index .shopify-section[id*="__banner_with_text_"]{padding-top:28px;padding-bottom:28px}
+.template-index [id*="__banner_with_text_"] .bls__banner-text--grid{padding:8px;row-gap:0}
+.template-index [id*="__banner_with_text_"] .bls__banner-text--content-inner{padding:18px 8px 8px!important}
+.template-index [id*="__banner_with_text_"] .bls__banner-text--heading{font-size:21px!important;margin-bottom:10px!important}
+.template-index [id*="__banner_with_text_"] .bls__banner-text--content-inner p{font-size:14px;line-height:1.65}
+.template-index [id*="__blog_posts_"] .swiper-arrow{display:none!important}
+.template-index [id*="__blog_posts_"] .bls__blog-posts-item{padding:8px 8px 14px}
+.template-index [id*="__blog_posts_"] .bls__blog-posts-title{font-size:17px!important}
+}
