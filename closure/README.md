@@ -7089,3 +7089,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Piranav decisions: article height conflict, blog French title, 2 empty blogs; social URLs + shipping cost |
 | Status | PASS |
+
+### LEDSFR-SEO-2027-01-01-025 — LED Sone FR duplicate BlogPosting (old microdata) removed
+| Field | Value |
+|---|---|
+| Task | Remove theme microdata that duplicated the article JSON-LD |
+| Asset | `shopify_projects/ledsone-fr-theme/sections/main-article.liquid`, `main-article-portfolio.liquid` |
+| Evidence | `evidence/piranav/ledsone-fr-schema-2027-01-01.md` (Fix — old article microdata) |
+| Validation | `validation/piranav/ledsone-fr-schema-2027-01-01.md` #18 PASS |
+| GitHub commit | c55a1d6 + AIOS commit (not pushed) |
+| Queryability | YES |
+| Prompt / Capability / Docs / Handover / Duplicate-risk / Source-map | N/A |
+| Blockers | None |
+| Next step | Piranav decisions (article height, blog name, empty blogs, social URLs, shipping cost) |
+| Status | PASS |

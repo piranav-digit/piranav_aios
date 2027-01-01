@@ -59,3 +59,8 @@ Verified live, 0 JSON errors:
 - Blog listing has no visible breadcrumb (heading section doesn't render it) → no BreadcrumbList there (schema mirrors visible content, correct).
 - Pages unchanged: article H1 + 8,089 chars body (`article-after-1366.png`), blog 12 cards (`blog-after-1366.png`).
 Open (admin/content, Piranav decision): 60–80 vs 75–90 cm conflict, blog title "News" → French + meta description, 2 empty blogs (/blogs/guide, /blogs/comment-choisir-…).
+
+## Fix — old article microdata removed (Piranav screenshot: Tiny SEO showed 2 × BlogPosting → "ok")
+- Cause: `sections/main-article.liquid` (10 attrs) + `main-article-portfolio.liquid` (5 attrs) had microdata `itemscope itemtype=BlogPosting`, `itemprop=headline/image/author/articleBody/datePublished` → a second, incomplete BlogPosting next to the JSON-LD one. No CSS/JS used these attributes.
+- Change: attributes removed only (no text/elements). Commit c55a1d6, pushed `--only` after fresh pull.
+- Verified live `/blogs/news/noel-2026-et-nouvel-an-2027-idees`: microdata attrs 0; JSON-LD = Organization, BreadcrumbList, FAQPage (7 Q, all visible, written in article content), BlogPosting; 0 errors; 1 H1; author still shown; page renders (`noel-after-1366.png`).

@@ -19,3 +19,4 @@
 | 15 | Blog/article schema: commit 7f77b55 before push; 0 JSON errors on 2 articles + blog p1/p2 + collection regression | PASS |
 | 16 | Article mainEntityOfPage = own URL; dateModified, description, logo present | PASS |
 | 17 | Article + blog pages render unchanged | PASS |
+| 18 | Article microdata removed (15 attrs), 1 BlogPosting left, 0 JSON errors, page renders; commit c55a1d6 before push | PASS |
