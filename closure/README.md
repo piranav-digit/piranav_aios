@@ -7118,3 +7118,18 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Optional Step 2 menu content in Shopify admin (repeated levels, naming, currency flags) — needs Piranav yes |
 | Status | PASS |
+
+### LEDSFR-PDP-2027-01-01-027 — LED Sone FR sold-out variant options visibly marked
+| Field | Value |
+|---|---|
+| Task | Sold-out variants looked in stock on product page; style the theme's existing `data-disabled` flag |
+| Asset | `shopify_projects/ledsone-fr-theme/assets/custom-inner-demo.css` |
+| Evidence | `evidence/piranav/ledsone-fr-soldout-2027-01-01.md` + folder |
+| Validation | `validation/piranav/ledsone-fr-soldout-2027-01-01.md` 8/8 PASS |
+| GitHub commit | 811a41c + AIOS commit (not pushed) |
+| Queryability | YES |
+| Prompt | `prompts/shopify/homingmbh-homepage-umino-redesign.md` step 11 + PROMPT_REGISTER updated |
+| Capability / Docs / Handover / Duplicate-risk / Source-map / Reports | N/A — CSS in existing file, no new source |
+| Blockers | None |
+| Next step | None required; optional menu content Step 2 still awaiting Piranav |
+| Status | PASS |
