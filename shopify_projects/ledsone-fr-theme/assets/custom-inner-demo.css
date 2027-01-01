@@ -685,3 +685,46 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 .template-product [id*="__product-recommendations"] :is(.swiper-button-next,.swiper-button-prev,.bls__swiper-navigation,[class*="swiper-nav"]),.template-product [id$="__b85c568e-3b8d-48c8-ac89-c45b5bb72dc6"] :is(.swiper-button-next{display:none!important}
 .template-product [id*="__product-recommendations"] :is(h2,.title),.template-product [id$="__b85c568e-3b8d-48c8-ac89-c45b5bb72dc6"] :is(h2{font-size:22px!important}
 }
+
+/* === LEDSone FR main menu dropdowns: one card style, content-width centred panels, hover states; phone menu in site colours — 2027-01-01 === */
+@media (min-width:1025px){
+.main-nav li.level0>.submenu{border:1px solid rgba(17,24,39,.08)!important;border-top:0!important;border-radius:0 0 16px 16px!important;box-shadow:0 18px 40px -14px rgba(17,24,39,.22)!important;background:#fff!important}
+/* mega panels: as wide as their content, centred, no empty space */
+.main-nav li.multicolumn_dropdown>.submenu{width:fit-content!important;max-width:min(1100px,calc(100vw - 80px))!important;left:0!important;right:0!important;margin-left:auto!important;margin-right:auto!important;padding:28px 32px 26px!important}
+.main-nav li.multicolumn_dropdown>.submenu>.row{flex-wrap:nowrap;gap:12px;margin:0}
+.main-nav li.multicolumn_dropdown>.submenu .bls-menu-item{flex:0 0 auto!important;width:auto!important;max-width:none!important;min-width:200px;padding:0 24px 0 0!important}
+.main-nav li.multicolumn_dropdown>.submenu .bls-menu-item.type_collection{width:250px!important;min-width:0;padding:0!important}
+/* column titles + links */
+.main-nav li.multicolumn_dropdown>.submenu .subchildmenu-title a{font-size:12px!important;letter-spacing:.08em;text-transform:uppercase!important;color:#111!important;font-weight:700!important;margin-bottom:12px!important}
+.main-nav li.level0>.submenu .subchildmenu .menu-item a{display:inline-block;padding:5px 0;color:#4b5563;font-size:14.5px;transition:color .2s,transform .2s}
+.main-nav li.level0>.submenu .subchildmenu .menu-item a:hover{color:#0d53bb;transform:translateX(3px)}
+/* photos: rounded like the site cards */
+.main-nav li.level0>.submenu img{border-radius:14px}
+.main-nav li.level0>.submenu .type_collection [class*="image"],.main-nav li.level0>.submenu .type_collection a{border-radius:14px;overflow:hidden}
+/* simple dropdown (Ampoule LED) */
+.main-nav li.default_dropdown>.submenu{padding:10px!important;min-width:250px}
+.main-nav li.default_dropdown>.submenu a{display:block;padding:9px 14px!important;border-radius:10px;color:#374151;font-size:14.5px;transition:background .2s,color .2s}
+.main-nav li.default_dropdown>.submenu a:hover{background:#f4f6f9;color:#0d53bb}
+}
+@media (max-width:1024px){
+/* phone menu: site colours instead of the orange bar, same look on every level */
+.bls__canvas-mb-menu .menu-mobile-title,.bls__canvas-mb-menu .submenu-mobile-title{background:#fff!important;border-bottom:1px solid rgba(17,24,39,.08)}
+.bls__canvas-mb-menu .menu-mobile-title a,.bls__canvas-mb-menu .submenu-mobile-title a,.bls__canvas-mb-menu .menu-mobile-title i,.bls__canvas-mb-menu .submenu-mobile-title i{color:#111!important}
+.bls__canvas-mb-menu .menu-mobile-title a{font-size:15px;letter-spacing:.04em}
+.bls__canvas-mb-menu .close-menu-mobile a,.bls__canvas-mb-menu .close-menu-mobile i{color:#111!important}
+/* smaller photo in sub levels */
+.bls__canvas-mb-menu .submenu img{max-height:150px;width:100%;object-fit:cover;border-radius:14px}
+}
+/* glass finish: frosted see-through panels + phone drawer (Piranav chose glass over solid white) */
+@media (min-width:1025px){
+.main-nav li.level0>.submenu{background:rgba(255,255,255,.62)!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.7)!important;border-top:1px solid rgba(255,255,255,.5)!important;box-shadow:0 20px 44px -16px rgba(17,24,39,.28),inset 0 1px 0 rgba(255,255,255,.8)!important}
+.main-nav li.level0>.submenu .subchildmenu .menu-item a{color:#1f2937}
+.main-nav li.default_dropdown>.submenu a{color:#1f2937}
+.main-nav li.default_dropdown>.submenu a:hover{background:rgba(255,255,255,.75);color:#0d53bb}
+.main-nav li.level0>.submenu .type_collection .collection-img{background:rgba(255,255,255,.35)}
+}
+@media (max-width:1024px){
+.bls__canvas-mb-menu{background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%)}
+.bls__canvas-mb-menu .submenu{background:rgba(255,255,255,.78)!important;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.bls__canvas-mb-menu .menu-mobile-title,.bls__canvas-mb-menu .submenu-mobile-title{background:rgba(255,255,255,.55)!important;border-bottom:1px solid rgba(255,255,255,.7)}
+}
