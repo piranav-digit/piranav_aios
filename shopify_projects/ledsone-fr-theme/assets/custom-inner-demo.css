@@ -568,6 +568,8 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 .template-index main#MainContent>.shopify-section{padding-top:28px!important;padding-bottom:28px!important;margin:0!important}
 .template-index main#MainContent>.shopify-section[id*="__responsive_banner_"]{padding-top:24px!important}
 .template-index main#MainContent>.shopify-section>:is(section,div).bls__section,.template-index main#MainContent>.shopify-section>section:is(.category-grid-section,.bento-grid-section){padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important}
+/* theme sections are "overflow:hidden auto" (a vertical scroll box) — content slightly taller than the box got scrolled and headings were cut; clip sideways only, never scroll */
+.template-index main#MainContent>.shopify-section>.bls__section{overflow-x:clip!important;overflow-y:visible!important}
 /* empty divider sections (thin grey lines + spacing) */
 .template-index main#MainContent>.shopify-section:has(>.bls__divider){display:none!important}
 /* carousels: only the room the card shadow needs */
@@ -581,6 +583,4 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 .template-index main#MainContent>.shopify-section[id*="__responsive_banner_"]{padding-top:12px!important}
 .template-index main#MainContent>.shopify-section :is(.bls__section-header,.section-header,.bento-section-header){margin-bottom:16px!important}
 .template-index main#MainContent .swiper-pagination{margin-top:14px}
-/* Catégories populaires on phones: theme offsets its block by 10px — compensate so gaps stay 40px */
-.template-index main#MainContent>.shopify-section[id*="__collection_list_"]{padding-top:30px!important;padding-bottom:10px!important}
 }
