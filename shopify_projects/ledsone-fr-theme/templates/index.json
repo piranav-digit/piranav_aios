@@ -792,7 +792,7 @@
           "type": "iconbox",
           "settings": {
             "icon": "shopify://shop_images/Livrairson_rapide.png",
-            "heading": "Livrairson rapide",
+            "heading": "Livraison rapide",
             "description": "<p>Quand ta commande arrive plus tôt que prévu — bonne humeur instantanée activée<br/><br/></p>"
           }
         },
@@ -800,8 +800,8 @@
           "type": "iconbox",
           "settings": {
             "icon": "shopify://shop_images/banner_icon_svg_4_1.svg",
-            "heading": "",
-            "description": "<p>Expédition le jour même pour toute commande passée avant 14h.</p>"
+            "heading": "Expédition le jour même",
+            "description": "<p>Pour toute commande passée avant 14h.</p>"
           }
         },
         "iconbox_DYXpnV": {

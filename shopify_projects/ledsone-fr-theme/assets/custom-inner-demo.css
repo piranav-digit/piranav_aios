@@ -444,3 +444,26 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 .template-index [id*="__category_grid_"] .grid-small{height:160px!important}
 .template-index [id*="__category_grid_"] .grid-title{left:8px;bottom:8px;max-width:calc(100% - 16px);padding:6px 10px;font-size:12px;white-space:nowrap}
 }
+
+/* === LEDSone FR homepage: trust icons (icon-box) as white cards — icon badge left, title + text right; compact on phones — 2027-01-01 === */
+.template-index [id*="__icon_box_"] .row{--bs-gutter-x:12px!important;row-gap:12px}
+.template-index [id*="__icon_box_"] .row>[class*="col"]{border:0!important;display:flex;margin-top:0!important;margin-bottom:0!important}
+.template-index [id*="__icon_box_"] .row>[class*="col"]::before,.template-index [id*="__icon_box_"] .row>[class*="col"]::after{display:none!important}
+.template-index [id*="__icon_box_"] .bls__section_shipping-inner{flex:1;flex-direction:row!important;align-items:center!important;text-align:left!important;gap:16px;padding:20px 22px;background:#fff;border:1px solid rgba(17,24,39,.06);border-radius:14px;box-shadow:0 1px 2px rgba(17,24,39,.04);transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s}
+@media (hover:hover){.template-index [id*="__icon_box_"] .bls__section_shipping-inner:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,24,39,.04),0 16px 32px -12px rgba(17,24,39,.18)}}
+/* icon: white round badge with hairline ring — the icons' own white squares melt into it */
+.template-index [id*="__icon_box_"] .bls__section_shipping-image{flex:0 0 56px;width:56px!important;height:56px;margin:0!important;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(17,24,39,.08),0 6px 14px -8px rgba(17,24,39,.3);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.template-index [id*="__icon_box_"] .bls__section_shipping-image .bls__responsive-image{width:34px;flex:0 0 34px}
+.template-index [id*="__icon_box_"] .bls__section_shipping-image img{mix-blend-mode:multiply}
+.template-index [id*="__icon_box_"] .bls__section_shipping-content{text-align:left!important}
+.template-index [id*="__icon_box_"] .bls__section_shipping-content h3{font-size:16px!important;font-weight:700;color:#111;margin:0 0 4px!important;line-height:1.3}
+.template-index [id*="__icon_box_"] .ib-description,.template-index [id*="__icon_box_"] .ib-description p{font-size:14px!important;line-height:1.5;color:#5b6475;margin:0}
+.template-index [id*="__icon_box_"] .ib-description br{display:none}
+@media (max-width:767px){
+.template-index [id*="__icon_box_"] .row{row-gap:10px}
+.template-index [id*="__icon_box_"] .bls__section_shipping-inner{padding:14px 16px;gap:14px}
+.template-index [id*="__icon_box_"] .bls__section_shipping-image{flex-basis:48px;width:48px!important;height:48px}
+.template-index [id*="__icon_box_"] .bls__section_shipping-image .bls__responsive-image{width:30px;flex-basis:30px}
+.template-index [id*="__icon_box_"] .bls__section_shipping-content h3{font-size:15px!important}
+.template-index [id*="__icon_box_"] .ib-description,.template-index [id*="__icon_box_"] .ib-description p{font-size:13px!important}
+}
