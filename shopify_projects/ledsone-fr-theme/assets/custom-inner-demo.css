@@ -584,3 +584,66 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 .template-index main#MainContent>.shopify-section :is(.bls__section-header,.section-header,.bento-section-header){margin-bottom:16px!important}
 .template-index main#MainContent .swiper-pagination{margin-top:14px}
 }
+
+/* === LEDSone FR product page: design only (no buy logic touched) — gallery, buy box, discount + offers boxes, payment link, tabs, description, spec table, FAQ, compare heading; desktop + mobile — 2027-01-01 === */
+/* gallery: rounded white photo card, tidy thumbnails */
+.template-product .bls__product-images .product__media-list{border:1px solid rgba(17,24,39,.06);border-radius:14px;overflow:hidden;background:#fff}
+.template-product .bls__product-images [class*="thumb"] .swiper-slide{border-radius:10px;overflow:hidden;border:1px solid rgba(17,24,39,.08);opacity:.75;transition:opacity .2s,border-color .2s}
+.template-product .bls__product-images [class*="thumb"] .swiper-slide-thumb-active,.template-product .bls__product-images [class*="thumb"] .swiper-slide:hover{opacity:1;border-color:#111}
+/* title + price */
+.template-product .product-title{font-size:28px!important;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.template-product .bls__template-main-product .bls__product-price{padding-top:12px!important;padding-bottom:12px!important}
+/* variant buttons: white pills, selected = black (one accent, no navy) */
+.template-product .product-form__input:not(.color) .bls__option-swatch{padding:8px 18px;border:1px solid rgba(17,24,39,.15);border-radius:999px;background:#fff;color:#111;margin-bottom:8px;transition:border-color .2s,background .2s,color .2s}
+.template-product .product-form__input:not(.color) .bls__option-swatch:hover{background:#fff;color:#111;border-color:#111}
+.template-product .product-form__input:not(.color) .bls__option-swatch.active{background:#111;color:#fff;border-color:#111}
+.template-product .product-form__input:not(.color) .bls__option-swatch .bls_swatche-item{font-size:14px;font-weight:500}
+/* "Achetez 3 … 10%" discount box: calm green card */
+.template-product .pl-banner-slide{background:#f0fdf4!important;border:1px solid #bbf7d0!important;border-left:1px solid #bbf7d0!important;border-radius:12px!important;padding:12px 16px!important}
+.template-product .pl-banner-slide p{font-size:14.5px!important;color:#14532d!important}
+.template-product .pl-banner-slide mark{background:#dcfce7!important;color:#14532d!important;border-radius:6px!important;padding:1px 6px!important}
+.template-product .pl-lock-msg{font-size:13px!important;color:#166534!important}
+/* "Meilleures Offres" box */
+.template-product .promo-widget{max-width:100%}
+.template-product .promo-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 16px!important;background:#fff!important;border:1px solid rgba(17,24,39,.12)!important;border-radius:12px!important;color:#111!important;font-weight:600}
+.template-product .promo-trigger[aria-expanded="true"]{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
+.template-product .promo-chevron{font-size:11px;color:#6b7280}
+.template-product .promo-panel{border:1px solid rgba(17,24,39,.12)!important;border-top:0!important;border-radius:0 0 12px 12px!important;background:#fff!important}
+.template-product .promo-copy-btn{border-radius:999px!important;background:#111!important;color:#fff!important;border:0!important;padding:5px 12px!important;font-size:12px!important}
+/* "Plus de moyens de paiement": plain link (Shopify express buttons area untouched) */
+.template-product .shopify-payment-button__more-options{background:transparent!important;color:#4b5563!important;font-size:13.5px!important;text-decoration:underline!important;text-underline-offset:3px;margin-top:6px!important}
+.template-product .shopify-payment-button__more-options:hover{color:#111!important}
+/* delivery + returns: light info card */
+.template-product .bls__delivery-return{background:#f8fafc;border:1px solid rgba(17,24,39,.06);border-radius:12px;padding:14px 16px 4px}
+.template-product .bls__delivery-return~*,.template-product .bls__delivery-return{border-bottom:0}
+/* tabs: pills, active = black */
+.template-product .bls__product-tabs .nav-tabs{margin-bottom:28px!important;gap:8px}
+.template-product .bls__product-tabs .is-nav-tabs{background:#f3f4f6!important;color:#111!important;border-radius:999px!important;padding:10px 22px!important;font-size:14.5px}
+.template-product .bls__product-tabs .data.item.active .is-nav-tabs{background:#111!important;color:#fff!important}
+/* description: readable line length, tidy headings, spec table as a rounded card */
+.template-product .bls__product-tabs .product.data.items>*:not(.nav-tabs){max-width:980px;margin-left:auto;margin-right:auto}
+.template-product .bls__product-tabs .rte,.template-product .bls__product-tabs [class*="tab-content"]{font-size:15px;line-height:1.75;color:#374151}
+.template-product .bls__product-tabs :is(h2,h3,h4,strong:only-child){color:#111}
+.template-product .bls__product-tabs table{display:table!important;width:100%!important;max-width:100%;border-collapse:separate!important;border-spacing:0;border:1px solid rgba(17,24,39,.08)!important;border-radius:12px;overflow:hidden;background:#fff}
+.template-product .bls__product-tabs table td,.template-product .bls__product-tabs table th{border:0!important;border-bottom:1px solid rgba(17,24,39,.06)!important;padding:11px 16px!important;font-size:14px}
+.template-product .bls__product-tabs table tr:last-child td{border-bottom:0!important}
+.template-product .bls__product-tabs table tr td:first-child{background:#f8fafc;font-weight:600;color:#111;width:40%}
+/* FAQ: card accordion with + / − */
+.template-product .product-faq-wrapper{max-width:980px;margin-left:auto;margin-right:auto}
+.template-product .product-faq-wrapper h2{font-size:28px!important;margin-bottom:20px!important}
+.template-product .product-faq-wrapper details{background:#fff;border:1px solid rgba(17,24,39,.08)!important;border-radius:12px!important;padding:0!important;margin-bottom:10px!important;box-shadow:0 1px 2px rgba(17,24,39,.04);overflow:hidden}
+.template-product .product-faq-wrapper summary{list-style:none!important;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;font-size:15.5px!important;font-weight:600!important;color:#111}
+.template-product .product-faq-wrapper summary::-webkit-details-marker{display:none}
+.template-product .product-faq-wrapper summary::after{content:"+";flex:0 0 28px;height:28px;border-radius:50%;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:500;transition:background .2s}
+.template-product .product-faq-wrapper details[open] summary::after{content:"−";background:#111;color:#fff}
+.template-product .product-faq-wrapper details>*:not(summary){padding:0 20px 16px;margin:0;color:#4b5563;line-height:1.65}
+/* compare section heading size like the rest of the site */
+.template-product [id*="__compare_products_"] h2{font-size:28px!important;line-height:1.25}
+@media (max-width:767px){
+.template-product .product-title{font-size:22px!important}
+.template-product .product-form__input:not(.color) .bls__option-swatch{padding:7px 14px}
+.template-product .bls__product-tabs .is-nav-tabs{padding:9px 16px!important;font-size:14px}
+.template-product .product-faq-wrapper h2,.template-product [id*="__compare_products_"] h2{font-size:22px!important}
+.template-product .product-faq-wrapper summary{padding:14px 16px;font-size:14.5px!important}
+.template-product .bls__product-tabs table td{padding:10px 12px!important;font-size:13.5px}
+}
