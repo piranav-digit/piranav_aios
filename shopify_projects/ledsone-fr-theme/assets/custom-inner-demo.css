@@ -725,6 +725,7 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 }
 @media (max-width:1024px){
 .bls__canvas-mb-menu{background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%)}
-.bls__canvas-mb-menu .submenu{background:rgba(255,255,255,.78)!important;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+/* sub levels solid: nested glass can't blur the main list under it, so it showed through */
+.bls__canvas-mb-menu .submenu{background:#fff!important}
 .bls__canvas-mb-menu .menu-mobile-title,.bls__canvas-mb-menu .submenu-mobile-title{background:rgba(255,255,255,.55)!important;border-bottom:1px solid rgba(255,255,255,.7)}
 }
