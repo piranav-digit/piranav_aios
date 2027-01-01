@@ -7001,3 +7001,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Step 2 text fixes — needs Piranav yes |
 | Status | PASS |
+
+### LEDSFR-PDP-2027-01-01-019 — LED Sone FR product tab names ("re" typo)
+| Field | Value |
+|---|---|
+| Task | Delete stray "re" after desktop tab titles |
+| Asset | `shopify_projects/ledsone-fr-theme/sections/product-information-tabs.liquid` line 77 |
+| Evidence | `evidence/piranav/ledsone-fr-pdp-2027-01-01.md` (Follow-up 3) |
+| Validation | `validation/piranav/ledsone-fr-pdp-2027-01-01.md` #14 PASS |
+| GitHub commit | 781295c + AIOS commit (not pushed) |
+| Queryability | YES |
+| Prompt / Capability / Docs / Handover / Reports / Duplicate-risk / Source-map | N/A — 2-letter typo fix |
+| Blockers | None |
+| Next step | English → French text list for Piranav approval |
+| Status | PASS |

@@ -49,3 +49,8 @@ Real cause: my own rule from commit 60dae30. Thumbnail fade `.bls__product-image
 Fix: selectors now `.swiper-thumbs .swiper-slide` (only the real thumbnail strips, desktop + mobile). Commit 307f75d, pushed `--only assets/custom-inner-demo.css` after fresh pull.
 Verified live 1366 + 390: main slide opacity 1; thumbnails 1 (active) / 0.75 (others). Screenshots `photofix-1366.png`, `photofix-390.png`.
 Lesson: never use `[class*="thumb"]` in Umino — `col_thumb` wraps the main gallery.
+
+## Follow-up 3 — tab names "Descriptionre / Shipping & Returnsre / Avis Des Clients Re" (Piranav OK after seeing where + exact change)
+- Where: `sections/product-information-tabs.liquid` = tabs section under the buy box on every product page (`tabs-where-1366.png`, `tabs-where-390.png`). Bug only on desktop tab buttons; phone rows were already correct.
+- Change: line 77 `{%- endif -%}re` → `{%- endif -%}` (only the 2 letters; diff 1 line). Commit 781295c, pushed `--only` after fresh pull.
+- Verified live desktop (2 products: ~1653 and malleable-cast-thread-iron-pipe-conduit…): "Description", "Shipping & Returns", "Avis des clients"; clicking tab 2 switches content. Phone unchanged and correct. Screenshot `tabs-fixed-1366.png`.

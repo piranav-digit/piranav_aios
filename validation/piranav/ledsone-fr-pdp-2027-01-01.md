@@ -15,3 +15,4 @@
 | 11 | Photo blur: sizes fixed on gallery only (2 lines); commit 307c2c8 before push; live slides load 713px@1x / original@2x-3x (was 493/600) | PASS |
 | 12 | Buy flow retest after photo fix (390): cart 2x 43.38 EUR, cleared | PASS |
 | 13 | Main photo opacity 1 at 1366 + 390 after selector fix 307f75d; thumbnails only fade | PASS |
+| 14 | Tab names fixed on desktop (2 products), tab switching works, phone unchanged; commit 781295c before push | PASS |
