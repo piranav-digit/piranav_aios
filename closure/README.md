@@ -7075,3 +7075,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Organization/WebSite + product shipping/returns (need social URLs + shipping cost); Rich Results Test by Piranav |
 | Status | PASS |
+
+### LEDSFR-SEO-2027-01-01-024 — LED Sone FR blog + article schema fixes
+| Field | Value |
+|---|---|
+| Task | BlogPosting fixes (own URL, dateModified, description, logo), Blog schema, breadcrumb schema on articles |
+| Asset | `shopify_projects/ledsone-fr-theme/sections/main-article.liquid`, `main-article-portfolio.liquid`, `main-blog.liquid`, `snippets/breadcrumbs.liquid` |
+| Evidence | `evidence/piranav/ledsone-fr-schema-2027-01-01.md` (Fix — blog + article) |
+| Validation | `validation/piranav/ledsone-fr-schema-2027-01-01.md` #15–17 PASS |
+| GitHub commit | 7f77b55 + AIOS commit (not pushed) |
+| Queryability | YES |
+| Prompt / Capability / Docs / Handover / Duplicate-risk / Source-map | N/A — covered by audit prompt |
+| Blockers | None |
+| Next step | Piranav decisions: article height conflict, blog French title, 2 empty blogs; social URLs + shipping cost |
+| Status | PASS |

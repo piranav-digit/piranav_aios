@@ -16,3 +16,6 @@
 | 12 | Breadcrumb + CollectionPage: additions only, commit 70a1bef before push | PASS |
 | 13 | 6 live pages: 0 JSON errors, 1 breadcrumb per page, pagination positions correct, home unchanged | PASS |
 | 14 | Collection filter + buy flow unchanged | PASS |
+| 15 | Blog/article schema: commit 7f77b55 before push; 0 JSON errors on 2 articles + blog p1/p2 + collection regression | PASS |
+| 16 | Article mainEntityOfPage = own URL; dateModified, description, logo present | PASS |
+| 17 | Article + blog pages render unchanged | PASS |

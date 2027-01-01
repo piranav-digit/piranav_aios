@@ -43,3 +43,19 @@ Verified live (server HTML, 0 JSON errors on all):
 | /collections/lampes-suspendues/products/… | Breadcrumb [Maison > Lampes suspendues > product] |
 | / (home) | Organization only (unchanged) |
 - Exactly 1 BreadcrumbList per page. Filtered URL `?filter.v.price.lte=20`: 83 products found, filter chip shown, schema 15 items (`collection-filter-1366.png`). Buy test 390: cart 2x 43.38 EUR, cleared.
+
+## Fix — blog + article schema (Piranav: "ok")
+Files (commit 7f77b55, pushed `--only` after fresh pull; diff 99+ / 34−, only inside JSON-LD blocks + breadcrumb condition):
+- `sections/main-article.liquid` + `sections/main-article-portfolio.liquid`: Article → BlogPosting with `@id` #article, `mainEntityOfPage` = article URL (was homepage via empty `page.url`), `description` (excerpt or first 160 chars), `inLanguage`, `dateModified` (article.updated_at), `isPartOf` Blog, publisher url + logo (`settings.logo_image_desktop`, fallback shop.brand.logo).
+- `sections/main-blog.liquid`: Blog schema (inside paginate) with BlogPosting list of current page.
+- `snippets/breadcrumbs.liquid`: BreadcrumbList extended to article (Maison > blog > article) and blog templates.
+Verified live, 0 JSON errors:
+| Page | Schema |
+|---|---|
+| article table-à-manger | Breadcrumb [Maison > News > article], BlogPosting page = own URL, modified 2026-07-31, desc 160, logo yes, fr |
+| article petite-cuisine-2026 | same, modified 2026-12-17 |
+| /blogs/news + ?page=2 | Blog [News, 12 posts] |
+| /collections/lampes-suspendues | unchanged (Breadcrumb, CollectionPage, FAQPage) |
+- Blog listing has no visible breadcrumb (heading section doesn't render it) → no BreadcrumbList there (schema mirrors visible content, correct).
+- Pages unchanged: article H1 + 8,089 chars body (`article-after-1366.png`), blog 12 cards (`blog-after-1366.png`).
+Open (admin/content, Piranav decision): 60–80 vs 75–90 cm conflict, blog title "News" → French + meta description, 2 empty blogs (/blogs/guide, /blogs/comment-choisir-…).
