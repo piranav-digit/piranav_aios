@@ -17,7 +17,7 @@
   <div class="{{ st.container }} section-full clearfix">
     <div class="row">
       <div class="col-blog-contents">
-        <article class="article-template" itemscope itemtype="http://schema.org/BlogPosting">
+        <article class="article-template">
           {%- if article.image -%}
             <div class="article-template__hero-container" {{ block.shopify_attributes }}>
               {% liquid
@@ -32,7 +32,6 @@
               %}
               <div
                 class="article-template__hero-{{ block.settings.image_height }} media bls__responsive-image"
-                itemprop="image"
                 {% if ratio != blank %}
                   style="--aspect-ratio: {{ ratio }};"
                 {% endif %}
@@ -77,11 +76,10 @@
                     {% endif %}
                   {% endfor %}
                 </div>
-                <h1 class="article-template__title mb-5" itemprop="headline">{{ article.title | escape }}</h1>
+                <h1 class="article-template__title mb-5">{{ article.title | escape }}</h1>
               </div>
               <div
                 class="article-template__content page-width page-width--narrow rte"
-                itemprop="articleBody"
                 {{ block.shopify_attributes }}
               >
                 {{ article.content }}

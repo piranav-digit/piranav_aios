@@ -17,14 +17,11 @@
       <div class="col-blog-contents">
         <article
           class="article-template {% if settings.image_style != blank and section.settings.container != "full-width" %} radius {% endif %}"
-          itemscope
-          itemtype="http://schema.org/BlogPosting"
         >
           {%- if article.image -%}
             <div class="article-template__hero-container" {{ block.shopify_attributes }}>
               <div
                 class="article-template__hero-{{ block.settings.image_height }} media"
-                itemprop="image"
                 {% if block.settings.image_height == 'adapt' and article.image %}
                   style="padding-bottom: {{ 1 | divided_by: article.image.aspect_ratio | times: 100 }}%;"
                 {% endif %}
@@ -57,22 +54,18 @@
                     {{ blog.title }}
                   </a>
                 </div>
-                <h1 class="article-template__title mb-5" itemprop="headline">{{ article.title | escape }}</h1>
+                <h1 class="article-template__title mb-5">{{ article.title | escape }}</h1>
                 <div class="article-metas">
                   {%- if show_author -%}
                     <span
                       class="caption-with-letter-spacing mt-5 mr-15 fw-500 fs-12 uppercase"
-                      itemprop="author"
-                      itemscope
-                      itemtype="http://schema.org/Person"
                     >
-                      <span itemprop="name">{{ article.author }}</span>
+                      <span>{{ article.author }}</span>
                     </span>
                   {%- endif -%}
                   {%- if show_date -%}
                     <span
                       class="circle-divider caption-with-letter-spacing mt-5 mr-15 fw-500 fs-12 uppercase"
-                      itemprop="dateCreated pubdate datePublished"
                     >
                       {{- article.published_at | date: '%b %d %Y' -}}
                     </span>
@@ -86,7 +79,6 @@
               </div>
               <div
                 class="article-template__content page-width page-width--narrow rte"
-                itemprop="articleBody"
                 {{ block.shopify_attributes }}
               >
                 {{ article.content }}
