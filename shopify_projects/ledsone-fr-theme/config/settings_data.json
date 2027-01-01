@@ -69,7 +69,7 @@
     "space_for_tablet": 60,
     "space_for_mobile": 10,
     "header_layout": "h_layout4",
-    "container": "full-width",
+    "container": "container-fluid",
     "sticky_header": true,
     "enable_transparent_header": false,
     "enable_transparent_header_topbar": false,

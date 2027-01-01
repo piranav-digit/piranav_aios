@@ -309,3 +309,8 @@ footer.footer .bls__footer-middle>.container{width:auto!important;max-width:min(
 footer.footer .bls__footer-bottom{background:transparent!important}
 @media (max-width:767px){footer.footer{padding-top:32px}footer.footer .bls__footer-middle>.container{max-width:calc(100% - 24px)!important;margin:0 auto;padding:24px 12px 4px;border-radius:22px}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){footer.footer .bls__footer-middle>.container{background:rgba(255,255,255,.9)}}
+
+/* === LEDSone FR homepage: boxed hero banner like Homingmbh (any responsive-banner section, so seasonal banners follow) — 2027-01-01 === */
+.template-index [id*="__responsive_banner_"]{padding:30px var(--bs-gutter-x,30px) 0}
+.template-index [id*="__responsive_banner_"]>[class^="banner-"]{max-width:var(--bls-container-fluid-width,1410px);border-radius:22px}
+@media (max-width:767px){.template-index [id*="__responsive_banner_"]{padding:12px 12px 0}.template-index [id*="__responsive_banner_"]>[class^="banner-"]{border-radius:16px}}
