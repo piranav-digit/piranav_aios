@@ -16,3 +16,6 @@
 | 12 | Buy flow retest after photo fix (390): cart 2x 43.38 EUR, cleared | PASS |
 | 13 | Main photo opacity 1 at 1366 + 390 after selector fix 307f75d; thumbnails only fade | PASS |
 | 14 | Tab names fixed on desktop (2 products), tab switching works, phone unchanged; commit 781295c before push | PASS |
+| 15 | Compare labels lined up (cell = row height), subtle card, no blue | PASS |
+| 16 | People Also Bought: 5 equal cards 391px, 14px radius; shared block reused (no copy); brace depth 0; commit cc2a768 before push | PASS |
+| 17 | Buy flow retest (390) + compare ATC adds correct product; test carts cleared | PASS |

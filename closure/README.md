@@ -7015,3 +7015,18 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | English → French text list for Piranav approval |
 | Status | PASS |
+
+### LEDSFR-PDP-2027-01-01-020 — LED Sone FR product page: compare table + People Also Bought + Recently Viewed design
+| Field | Value |
+|---|---|
+| Task | List product page sections; restyle compare, recommendations, recently viewed (design only) |
+| Asset | `shopify_projects/ledsone-fr-theme/assets/custom-inner-demo.css` (shared card block extended + new block) |
+| Evidence | `evidence/piranav/ledsone-fr-pdp-2027-01-01.md` (Follow-up 4) |
+| Validation | `validation/piranav/ledsone-fr-pdp-2027-01-01.md` #15–17 PASS |
+| GitHub commit | cc2a768 + AIOS commit (not pushed) |
+| Queryability | YES |
+| Prompt | Covered by prompt step 9 (product page design) |
+| Capability / Docs / Handover / Reports / Duplicate-risk / Source-map | N/A |
+| Blockers | None (headless test browser was rate-limited 429 for ~10 min; re-tested) |
+| Next step | Step 2 English → French list for Piranav approval |
+| Status | PASS |

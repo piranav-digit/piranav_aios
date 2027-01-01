@@ -54,3 +54,17 @@ Lesson: never use `[class*="thumb"]` in Umino — `col_thumb` wraps the main gal
 - Where: `sections/product-information-tabs.liquid` = tabs section under the buy box on every product page (`tabs-where-1366.png`, `tabs-where-390.png`). Bug only on desktop tab buttons; phone rows were already correct.
 - Change: line 77 `{%- endif -%}re` → `{%- endif -%}` (only the 2 letters; diff 1 line). Commit 781295c, pushed `--only` after fresh pull.
 - Verified live desktop (2 products: ~1653 and malleable-cast-thread-iron-pipe-conduit…): "Description", "Shipping & Returns", "Avis des clients"; clicking tab 2 switches content. Phone unchanged and correct. Screenshot `tabs-fixed-1366.png`.
+
+## Follow-up 4 — product page sections list + "Comparer les produits" / "People Also Bought" / "Recently Viewed" design (Piranav: "next the product page have some section right ..?" → list → "ok")
+Sections live (top → bottom): breadcrumb · main · product-sidebar (empty) · information-tabs · FAQ (custom_liquid_YED8Vh) · compare_products_dDdX9K · apps (empty) · products-recently-viewed (only with browsing history) · product-recommendations ("People Also Bought") · loox reviews (empty).
+Change (commit cc2a768, `assets/custom-inner-demo.css`):
+- Shared product card block: selectors extended (33 rules × 2) to `.template-product [id*="__product-recommendations"]` and the Recently Viewed section `[id$="__b85c568e-3b8d-48c8-ac89-c45b5bb72dc6"]` — no copied card CSS.
+- New block "product page: Comparer les produits + People Also Bought + Recently Viewed": compare uses site font, subtle 14px card (no big shadow), grey current column (no blue), row labels `display:table-cell` (were `display:flex` → sat in small boxes off the rows), pill buttons, phone swipe cards subtle; compare padding 48/56 (32/40 phones); recommendations swiper room, equal heights, heading 28/22px, arrows hidden on phones.
+Verified live:
+- Compare label cell height = row height on all rows (56/56, 49/49, 49/49, 73/73).
+- People Also Bought: 5 cards, all 391px, radius 14px.
+- Buy test 390: Rouge/Oui €21,69, qty 2, express area 74px, cart "2x Rouge / Oui = 43.38 EUR", cleared.
+- Compare "Ajouter au panier" (2nd product): adds "1x LEDSone Plafonnier Semi-Encastré Vintage en M… = 21.5 EUR", goes to /cart (existing behaviour of that form); test cart cleared.
+- Note: after ~40 automated runs Shopify bot protection returned 429 "Verifying your connection…" to the headless test browser only (curl got 200). Tests re-run after a 7-min pause. Not a customer issue.
+Screenshots: `test2-*`, `test3-*`, `live2-1366.png`, `live2-390.png`, `bottom-*` (before).
+Still English (Step 2 list): "In Stock", "Ceiling lights", "Compare this product…", "CURRENT/Brand/Category/Add to Cart" (phone), "People Also Bought" + subtitle, "Recently Viewed". Brand spelled "LED Sone FR" vs "LEDSone FR" = product vendor data.
