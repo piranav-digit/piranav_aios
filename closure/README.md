@@ -6775,3 +6775,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Piranav choice: more homepage steps (trust bar, hover glow); 7 match-ANY collections; filters |
 | Status | PASS |
+
+### LEDSFR-HOME-2027-01-01-003 — LED Sone FR glass sticky add-to-cart bar
+| Field | Value |
+|---|---|
+| Task | Frosted-glass sticky add-to-cart bar on product pages; fix pre-existing overlap by the comparison table's sticky column |
+| Asset | `shopify_projects/ledsone-fr-theme/assets/custom-inner-demo.css` (block "frosted-glass sticky add-to-cart bar") |
+| Evidence | `evidence/piranav/ledsone-fr-playbook-check-2026-12-31.md` (Step 7) + screenshots `evidence/piranav/ledsone-fr-glass-2026-12-31/*atc*` |
+| Validation | `validation/piranav/ledsone-fr-sticky-atc-glass-2027-01-01.md` (8/8 PASS) |
+| GitHub commit | 73b23de, 98e98b5 + AIOS commit (not pushed) |
+| Queryability | YES |
+| Capability / Docs / Handover / Reports / Duplicate-risk / Source-map / Prompt | N/A — reuses glass pattern + homepage prompt (reuse section) |
+| Blockers | None. Noted: mobile chat bubble overlaps the right end of "Ajouter au panier" (pre-existing) |
+| Next step | Piranav choice: chat bubble position; more homepage steps; 7 match-ANY collections; filters |
+| Status | PASS |

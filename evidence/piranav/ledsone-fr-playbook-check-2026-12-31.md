@@ -188,3 +188,19 @@ Screenshots: `evidence/piranav/ledsone-fr-glass-2026-12-31/` (header-top-1366/39
 | Mobile 390 menu | opens 390×900 |
 Screenshots: `evidence/piranav/ledsone-fr-glass-2026-12-31/live-boxed-1920.png`, `live-boxed-1366.png`, `live-boxed-390.png`, `live-boxed-megamenu-lumieres-1920.png`, `live-boxed-megamenu-trafo-1920.png`.
 Undo: set Theme settings → General → Layout back to Full width; delete the boxed-banner CSS block.
+
+## Step 7 done — glass sticky add-to-cart bar (2027-01-01; Piranav: "now the sticky add to cart also want to glass")
+- Element: `.bls__sticky-addcart` (`snippets/product-sticky.liquid`), fixed bottom, white from colour scheme, z-index 4. Desktop shows it after real scrolling (tested with mouse-wheel events; `window.scrollTo` does not trigger it).
+- CSS block "LEDSone FR: frosted-glass sticky add-to-cart bar" in `custom-inner-demo.css`: bar transparent + `::before` rgba(255,255,255,.72) `blur(16px) saturate(1.4)`, top highlight border + soft upward shadow, fallback .97.
+- **Found (pre-existing):** the product-comparison table's sticky column `th.pcp-sticky.pcp-feat-col` (z 4, later in the DOM) covered the left of the bar (product picture + start of title).
+  - 1st fix (commit 73b23de): bar z-index 8 → the bar then covered the bottom of the **mini-cart drawer**, because the drawer sits inside `.header-container` (stacking context z 5). Caught in verification.
+  - Final fix (commit 98e98b5): bar stays z 4; `.pcp-sticky{z-index:3}` (all sticky cells are in the same left column, stacked vertically → no overlap between them).
+
+**Verified live** (`/products/plafonnier-semi-encastre-style-ancien`):
+| Check | Result |
+|---|---|
+| 1366 bar glass | `::before` .72, blur 16px; picture, title, price visible over the comparison table |
+| 1366 mini-cart open | drawer covers the bar (correct) |
+| 390 bar glass | blur applied, page text visible blurred behind |
+Screenshots: `evidence/piranav/ledsone-fr-glass-2026-12-31/atc-before-1366.png`, `atc-glass-test-1366.png`, `live-atc-1366.png`, `live-atc-minicart-1366.png`, `live-atc-390.png` (cookie notice hidden in test browser only).
+Noted, not changed: on mobile the chat bubble overlaps the right end of the "Ajouter au panier" button (pre-existing).
