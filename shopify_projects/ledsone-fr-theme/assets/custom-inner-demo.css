@@ -314,3 +314,11 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 .template-index [id*="__responsive_banner_"]{padding:30px var(--bs-gutter-x,30px) 0}
 .template-index [id*="__responsive_banner_"]>[class^="banner-"]{max-width:var(--bls-container-fluid-width,1410px);border-radius:22px}
 @media (max-width:767px){.template-index [id*="__responsive_banner_"]{padding:12px 12px 0}.template-index [id*="__responsive_banner_"]>[class^="banner-"]{border-radius:16px}}
+
+/* === LEDSone FR: frosted-glass sticky add-to-cart bar (product pages) — 2027-01-01 === */
+/* blur on ::before (same as the header) so nothing inside the bar gets trapped by a backdrop-filter */
+.bls__sticky-addcart{background:transparent!important;isolation:isolate;border-top:1px solid rgba(255,255,255,.85);box-shadow:0 -1px 0 rgba(11,16,32,.06),0 -12px 34px -20px rgba(11,16,32,.35)!important}
+.bls__sticky-addcart::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bls__sticky-addcart::before{background:rgba(255,255,255,.97)}}
+/* bar above the product-comparison table's sticky column (both were z-index 4; table won) — still below header (9) and mini-cart (10) */
+.bls__sticky-addcart{z-index:8!important}
