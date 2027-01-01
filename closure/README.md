@@ -6915,3 +6915,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Banner-with-text, blog; bento IP67/IP45 links still waiting for yes |
 | Status | PASS |
+
+### LEDSFR-HOME-2027-01-01-013 — LED Sone FR homepage banner-with-text + blog
+| Field | Value |
+|---|---|
+| Task | Banner-with-text as one white card; blog posts as equal-height article cards (desktop + mobile) |
+| Asset | `shopify_projects/ledsone-fr-theme/assets/custom-inner-demo.css` (banner + blog block) |
+| Evidence | `evidence/piranav/ledsone-fr-banner-blog-2027-01-01.md` + `evidence/piranav/ledsone-fr-banner-blog-2027-01-01/` |
+| Validation | `validation/piranav/ledsone-fr-banner-blog-2027-01-01.md` (5/5 PASS) |
+| GitHub commit | 1d2ea3c + AIOS commit (not pushed) |
+| Queryability | YES |
+| Capability / Docs / Handover / Reports / Duplicate-risk / Source-map / Prompt | N/A — prompt steps reused |
+| Blockers | None |
+| Next step | Homepage sections all done; open: bento IP67/IP45 links (yes/no), banner text "lumiere-araignée"; push when instructed |
+| Status | PASS |
