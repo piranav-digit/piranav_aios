@@ -6887,3 +6887,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Bento grid, testimonials, banner-with-text, blog |
 | Status | PASS |
+
+### LEDSFR-HOME-2027-01-01-011 — LED Sone FR homepage bento grid (desktop + mobile)
+| Field | Value |
+|---|---|
+| Task | Bento grid uniform product-style cards, container width, 2-column phones, whole-card link |
+| Asset | `shopify_projects/ledsone-fr-theme/assets/custom-inner-demo.css` (bento block) |
+| Evidence | `evidence/piranav/ledsone-fr-bento-2027-01-01.md` + `evidence/piranav/ledsone-fr-bento-2027-01-01/` |
+| Validation | `validation/piranav/ledsone-fr-bento-2027-01-01.md` (7/7 PASS) |
+| GitHub commit | 4a5209e + AIOS commit (not pushed) |
+| Queryability | YES |
+| Capability / Docs / Handover / Reports / Duplicate-risk / Source-map / Prompt | N/A — prompt steps reused |
+| Blockers | None |
+| Next step | Piranav yes/no: link IP67 → ip67-transformateur-led, IP45 → ip45transformateur-led; then testimonials, banner-with-text, blog |
+| Status | PASS |
