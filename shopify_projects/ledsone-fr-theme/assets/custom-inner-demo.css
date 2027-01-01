@@ -729,3 +729,14 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 .bls__canvas-mb-menu .submenu{background:#fff!important}
 .bls__canvas-mb-menu .menu-mobile-title,.bls__canvas-mb-menu .submenu-mobile-title{background:rgba(255,255,255,.55)!important;border-bottom:1px solid rgba(255,255,255,.7)}
 }
+
+/* === LEDSone FR product page: sold-out variant options visibly marked (theme sets data-disabled but had no style) — 2027-01-01 === */
+.template-product .product-form__input:not(.color) .bls__option-swatch[data-disabled]{background:#f9fafb linear-gradient(to top right,transparent calc(50% - .6px),rgba(17,24,39,.22) 50%,transparent calc(50% + .6px))!important;border:1px dashed rgba(17,24,39,.22)!important;color:#9ca3af!important}
+.template-product .product-form__input:not(.color) .bls__option-swatch[data-disabled]:hover{border-color:rgba(17,24,39,.45)!important;color:#6b7280!important}
+.template-product .product-form__input:not(.color) .bls__option-swatch[data-disabled] .bls_swatche-item{text-decoration:line-through;text-decoration-color:rgba(17,24,39,.35)}
+/* chosen but sold out: dark grey instead of black, still struck through */
+.template-product .product-form__input:not(.color) .bls__option-swatch.active[data-disabled]{background:#6b7280 linear-gradient(to top right,transparent calc(50% - .6px),rgba(255,255,255,.45) 50%,transparent calc(50% + .6px))!important;border:1px solid #6b7280!important;color:#fff!important}
+.template-product .product-form__input:not(.color) .bls__option-swatch.active[data-disabled] .bls_swatche-item{text-decoration-color:rgba(255,255,255,.6)}
+/* colour-circle swatches on other products */
+.template-product .product-form__input.color .bls__option-swatch[data-disabled]{opacity:.45;position:relative}
+.template-product .product-form__input.color .bls__option-swatch[data-disabled]::after{content:"";position:absolute;left:8%;right:8%;top:50%;height:1.5px;background:rgba(17,24,39,.6);transform:rotate(-45deg);pointer-events:none}
