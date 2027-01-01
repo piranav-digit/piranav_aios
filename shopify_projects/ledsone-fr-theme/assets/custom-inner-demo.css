@@ -679,11 +679,11 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 .template-product [id*="__product-recommendations"] .swiper,.template-product [id$="__b85c568e-3b8d-48c8-ac89-c45b5bb72dc6"] .swiper{padding:6px 4px 14px;margin:-6px -4px 0}
 .template-product [id*="__product-recommendations"] .swiper-slide,.template-product [id$="__b85c568e-3b8d-48c8-ac89-c45b5bb72dc6"] .swiper-slide{height:auto}
 .template-product [id*="__product-recommendations"] .swiper-slide>.bls__product-item,.template-product [id*="__product-recommendations"] .bls__product-item,.template-product [id$="__b85c568e-3b8d-48c8-ac89-c45b5bb72dc6"] .swiper-slide>.bls__product-item,.template-product [id$="__b85c568e-3b8d-48c8-ac89-c45b5bb72dc6"] .bls__product-item{height:100%}
-.template-product [id*="__product-recommendations"] :is(h2,.title),.template-product [id$="__b85c568e-3b8d-48c8-ac89-c45b5bb72dc6"] :is(h2{font-size:28px!important;line-height:1.25}
+.template-product [id*="__product-recommendations"] :is(h2,.title),.template-product [id$="__b85c568e-3b8d-48c8-ac89-c45b5bb72dc6"] :is(h2,.title){font-size:28px!important;line-height:1.25}
 @media (max-width:767px){
 .template-product .pcp-section{padding:32px 15px 40px!important}
-.template-product [id*="__product-recommendations"] :is(.swiper-button-next,.swiper-button-prev,.bls__swiper-navigation,[class*="swiper-nav"]),.template-product [id$="__b85c568e-3b8d-48c8-ac89-c45b5bb72dc6"] :is(.swiper-button-next{display:none!important}
-.template-product [id*="__product-recommendations"] :is(h2,.title),.template-product [id$="__b85c568e-3b8d-48c8-ac89-c45b5bb72dc6"] :is(h2{font-size:22px!important}
+.template-product [id*="__product-recommendations"] :is(.swiper-button-next,.swiper-button-prev,.bls__swiper-navigation,[class*="swiper-nav"]),.template-product [id$="__b85c568e-3b8d-48c8-ac89-c45b5bb72dc6"] :is(.swiper-button-next,.swiper-button-prev,.bls__swiper-navigation,[class*="swiper-nav"]){display:none!important}
+.template-product [id*="__product-recommendations"] :is(h2,.title),.template-product [id$="__b85c568e-3b8d-48c8-ac89-c45b5bb72dc6"] :is(h2,.title){font-size:22px!important}
 }
 
 /* === LEDSone FR main menu dropdowns: one card style, content-width centred panels, hover states; phone menu in site colours — 2027-01-01 === */
