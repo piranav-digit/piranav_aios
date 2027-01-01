@@ -85,3 +85,30 @@ Test after each fix: Google Rich Results Test + Schema Markup Validator on the 3
 | Intro / SEO text | ~3,780 words | — | ✅ strong for AI |
 | Product links in grid | `/collections/<c>/products/<p>` (Shopify "within collection" URLs; product canonical = `/products/<p>`) | same | 🟡 low — cleaner to link `/products/<p>` |
 | Organization (site-wide) | weak (no logo, empty sameAs) | same | 🟠 (plan item 5) |
+
+## 5. Blog (follow-up) — blog `/blogs/news` (86 articles in sitemap) + article `/blogs/news/comment-choisir-la-suspension-parfaite-pour-votre-table-a-manger`
+### Article page — `Article` JSON-LD from `sections/main-article.liquid`
+| # | Finding | Severity |
+|---|---|---|
+| B1 | `mainEntityOfPage.@id` = `https://ledsone.fr` (homepage) on every article — uses `page.url`, which is empty on articles. Should be the article URL. | 🔴 High |
+| B2 | No `dateModified` (only datePublished 2025-02-19). Freshness signal for Google + AI engines. No visible date on page either. | 🟠 Medium |
+| B3 | No `description` (article excerpt empty → field skipped). | 🟡 Low–Med |
+| B4 | `publisher` has no `logo` (`settings.share_image` not set). | 🟠 Medium |
+| B5 | `author` Person "Dan Chen" (shown on page 10×), no `url` / author page → weak E-E-A-T for 2027 AI answers. | 🟡 Low–Med |
+| B6 | No BreadcrumbList on article / blog (visible breadcrumb exists; my snippet covers product + collection only). | 🟠 Medium |
+| B7 | **Content conflict**: meta description says "entre 60 et 80 cm", article text says "75 et 90 cm". AI/Google may quote either. | 🟠 Medium (content) |
+| B8 | `articleBody` = full 7,985-char text in schema (fine, duplicates content). Title, canonical, og:article, 1 H1 ✅. HTML 540 KB (lighter than shop pages). | ✅ |
+### Blog listing `/blogs/news`
+| # | Finding | Severity |
+|---|---|---|
+| L1 | Title "News" (English), meta description = generic homepage text, **no H1**, no `Blog` schema. | 🟠 Medium |
+| L2 | 2 extra empty blogs return 200 and are in `sitemap_blogs_1.xml`: `/blogs/guide`, `/blogs/comment-choisir-la-suspension-parfaite-pour-votre-table-a-manger` (0 articles) → thin pages. | 🟡 Low–Med (admin) |
+### Fix plan (blog)
+| Prio | Fix | Type |
+|---|---|---|
+| 1 | Article: `mainEntityOfPage` = article URL, add `dateModified`, `description` fallback (first 160 chars), publisher logo (theme logo), `BlogPosting` type, author `url` optional | theme code `sections/main-article.liquid` (+ `main-article-portfolio.liquid`) |
+| 2 | BreadcrumbList for article + blog (extend `snippets/breadcrumbs.liquid`) | theme code |
+| 3 | Blog listing: `Blog` schema + visually-hidden/visible H1 | theme code |
+| 4 | Blog "News" → French title + own meta description | admin content |
+| 5 | Fix 60–80 vs 75–90 cm conflict in the article | content |
+| 6 | Hide/delete the 2 empty blogs | admin (owner decision) |
