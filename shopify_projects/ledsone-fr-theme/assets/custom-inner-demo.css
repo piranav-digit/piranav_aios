@@ -740,3 +740,36 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 /* colour-circle swatches on other products */
 .template-product .product-form__input.color .bls__option-swatch[data-disabled]{opacity:.45;position:relative}
 .template-product .product-form__input.color .bls__option-swatch[data-disabled]::after{content:"";position:absolute;left:8%;right:8%;top:50%;height:1.5px;background:rgba(17,24,39,.6);transform:rotate(-45deg);pointer-events:none}
+
+/* === LEDSone FR predictive search dropdown: glass card like the main menu, left-aligned heading + suggestion pills (no yellow), product cards in the site card style, 6 columns desktop / 2 phones, full-height on phones — 2027-01-01 === */
+.search-layout-form .popup-search.popup-search-form{background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.75);border-radius:18px;box-shadow:0 22px 48px -18px rgba(17,24,39,.3),inset 0 1px 0 rgba(255,255,255,.85);margin-top:10px!important;overflow:hidden}
+.search-layout-form .popup-search .content-search-form{padding:6px 24px 24px}
+#predictive-search .predictive-search .search-list-item:not(.search-suggest) .h5,#predictive-search .search-suggest>.h5{text-align:left;font-size:15px;font-weight:600;color:#6b7280;margin-top:18px!important}
+#predictive-search .search-list-item .h5 span{color:#111}
+#predictive-search .search-list-item>.d-flex,#predictive-search .search-list-item>.d-flex ul{justify-content:flex-start!important;text-align:left!important;margin-top:12px!important;gap:8px}
+#predictive-search .text-suggestions{color:#6b7280;font-size:13px;align-items:center}
+#predictive-search .predictive-search__item{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid rgba(17,24,39,.1);text-decoration:none!important;font-size:13.5px;color:#374151;transition:border-color .2s,color .2s}
+#predictive-search .predictive-search__item p{margin:0}
+#predictive-search .predictive-search__item:hover{border-color:#111;color:#111}
+#predictive-search mark{background:none!important;color:#111!important;font-weight:700;padding:0}
+/* products: 6 across on desktop, site card style */
+#predictive-search #search-results-list{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:0!important}
+#predictive-search #search-results-list>.bls__product-item{width:auto!important;max-width:none!important;margin:0!important;padding:8px 8px 12px!important;background:#fff;border:1px solid rgba(17,24,39,.08);border-radius:14px;box-shadow:0 1px 2px rgba(17,24,39,.04);transition:box-shadow .25s,transform .25s}
+#predictive-search #search-results-list>.bls__product-item:hover{box-shadow:0 10px 24px -12px rgba(17,24,39,.25);transform:translateY(-2px)}
+#predictive-search .bls__product-img,#predictive-search .bls__product-img img{border-radius:10px}
+#predictive-search .bls__product-details{padding:10px 4px 0!important}
+#predictive-search .bls__product-name{font-size:13.5px;line-height:1.35}
+#predictive-search .viewAll{text-align:center;margin-top:20px}
+#predictive-search .viewAll .btn{border-radius:999px;padding:10px 26px}
+@media (max-width:1024px){
+#predictive-search #search-results-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:767px){
+.search-layout-form .popup-search.popup-search-form{border-radius:16px}
+.search-layout-form .popup-search .content-search-form{padding:4px 14px 18px;max-height:calc(100dvh - 130px)!important}
+#predictive-search #search-results-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#predictive-search .search-list-item>.d-flex{flex-direction:row!important;flex-wrap:wrap!important;align-items:center;row-gap:8px}
+#predictive-search .search-list-item>.d-flex ul{display:flex!important;flex-direction:row!important;gap:8px!important;flex-wrap:wrap!important;margin-top:0!important;width:100%}
+#predictive-search .predictive-search__item{padding:5px 12px;font-size:13px}
+#predictive-search .search-list-item>.d-flex ul>li{width:auto!important;flex:0 0 auto!important;margin:0!important}
+}

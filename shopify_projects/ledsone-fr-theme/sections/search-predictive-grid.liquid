@@ -44,7 +44,7 @@
             aria-labelledby="predictive-search-queries"
             class="p-0 list-none my-0 d-flex column-gap-20 flex-wrap text-center justify-content-center"
           >
-            {%- for query in predictive_search.resources.queries -%}
+            {%- for query in predictive_search.resources.queries limit: 3 -%}
               <li role="option" aria-selected="false">
                 <a
                   href="{{ query.url }}"
@@ -117,7 +117,7 @@
           {%- endif -%}
         </div>
       {% endif %}
-      {% if results_count > 8 %}
+      {% if results_count > 0 %}
       <div class="viewAll">
         <a
           class="btn btn-primary"
