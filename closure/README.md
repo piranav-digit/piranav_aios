@@ -7133,3 +7133,18 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | None required; optional menu content Step 2 still awaiting Piranav |
 | Status | PASS |
+
+### LEDSFR-SEARCH-2027-01-01-028 — LED Sone FR predictive search: 6 products, view-all button, dropdown design (+ glass cards sample declined)
+| Field | Value |
+|---|---|
+| Task | Search dropdown showed 2 products and never the view-all button; redesign panel. Glass product cards sampled only — kept current |
+| Asset | `shopify_projects/ledsone-fr-theme/assets/theme.min.js`, `sections/search-predictive-grid.liquid`, `assets/custom-inner-demo.css` |
+| Evidence | `evidence/piranav/ledsone-fr-search-2027-01-01.md` + folder; `evidence/piranav/ledsone-fr-glass-cards-sample-2027-01-01/` |
+| Validation | `validation/piranav/ledsone-fr-search-2027-01-01.md` 11/11 PASS |
+| GitHub commit | 167d93c + AIOS commit (not pushed) |
+| Queryability | YES |
+| Prompt | `prompts/shopify/homingmbh-homepage-umino-redesign.md` step 12 + PROMPT_REGISTER updated |
+| Capability / Docs / Handover / Duplicate-risk / Source-map / Reports | N/A — edits to existing theme files, no new source |
+| Blockers | None |
+| Next step | Optional: empty-state "Produits populaires" collection (Piranav decision) |
+| Status | PASS |
