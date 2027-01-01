@@ -395,17 +395,17 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 .template-index [id$="__5727c44b-73b9-41f4-8157-2e2f82c0f9f8"] .links-view-all a i{font-size:14px!important;margin-left:2px!important}
 @media (max-width:767px){.template-index [id$="__5727c44b-73b9-41f4-8157-2e2f82c0f9f8"] .bls__section-header{align-items:center;flex-wrap:nowrap;gap:10px}.template-index [id$="__5727c44b-73b9-41f4-8157-2e2f82c0f9f8"] .links-view-all{flex-shrink:0}.template-index [id$="__5727c44b-73b9-41f4-8157-2e2f82c0f9f8"] .links-view-all a{padding:6px 12px;font-size:12px}}
 
-/* === LEDSone FR homepage: section backgrounds alternate white / light grey + category sections UI/UX — 2027-01-01 === */
+/* === LEDSone FR homepage: one light-grey background for all sections + category sections UI/UX — 2027-01-01 === */
 :root{--fr-band:#f4f6f9}
-/* grey bands: Tendances, Produits les mieux notés, testimonials, trust icons; white: the rest */
-.template-index .shopify-section:is([id*="__product_super_deal_"],[id$="__5727c44b-73b9-41f4-8157-2e2f82c0f9f8"],[id*="__testimonial_"],[id*="__icon_box_"]){background:var(--fr-band);padding-top:44px;padding-bottom:44px}
-.template-index .shopify-section:is([id*="__collection_list_"],[id*="__category_grid_"],[id*="__bento_grid_"],[id*="__banner_with_text_"],[id*="__blog_posts_"]){background:#fff}
-.template-index .shopify-section:is([id*="__product_super_deal_"],[id$="__5727c44b-73b9-41f4-8157-2e2f82c0f9f8"],[id*="__testimonial_"],[id*="__icon_box_"],[id*="__collection_list_"],[id*="__category_grid_"],[id*="__bento_grid_"],[id*="__banner_with_text_"],[id*="__blog_posts_"]) :is(.bls__section,.category-grid-section,.bento-grid-section,.color-default-color-scheme){background:transparent!important}
-/* white sections: even spacing */
-.template-index .shopify-section:is([id*="__collection_list_"],[id*="__category_grid_"]){padding-top:44px;padding-bottom:44px}
-.template-index .shopify-section[id*="__blog_posts_"]{padding-top:44px}
+/* whole homepage on one light grey (Piranav: grey for all backgrounds, no white/grey alternating); white cards stand out on it */
+.template-index main#MainContent,.template-index main#MainContent>.shopify-section{background:var(--fr-band)!important}
+.template-index main#MainContent>.shopify-section :is(.bls__section,.category-grid-section,.bento-grid-section,.color-default-color-scheme,.gradient):not(.bls__product-item):not([class*="card"]){background:transparent!important}
+/* even spacing between sections */
+.template-index .shopify-section:is([id*="__collection_list_"],[id*="__product_super_deal_"],[id*="__category_grid_"],[id$="__5727c44b-73b9-41f4-8157-2e2f82c0f9f8"],[id*="__testimonial_"],[id*="__icon_box_"]){padding-top:40px;padding-bottom:40px}
+.template-index .shopify-section[id*="__blog_posts_"]{padding-top:40px}
 @media (max-width:767px){
-.template-index .shopify-section:is([id*="__product_super_deal_"],[id$="__5727c44b-73b9-41f4-8157-2e2f82c0f9f8"],[id*="__testimonial_"],[id*="__icon_box_"],[id*="__collection_list_"],[id*="__category_grid_"]){padding-top:30px;padding-bottom:30px}
+.template-index .shopify-section:is([id*="__collection_list_"],[id*="__product_super_deal_"],[id*="__category_grid_"],[id$="__5727c44b-73b9-41f4-8157-2e2f82c0f9f8"],[id*="__testimonial_"],[id*="__icon_box_"]){padding-top:28px;padding-bottom:28px}
+.template-index .shopify-section[id*="__blog_posts_"]{padding-top:28px}
 }
 
 /* "Catégories populaires": round photos with white ring + soft shadow, hover lift + zoom, bolder names */

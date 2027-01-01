@@ -290,7 +290,7 @@
           "type": "category",
           "settings": {
             "image": "shopify://shop_images/applique-murale.webp",
-            "title": "Applique-murale",
+            "title": "Applique murale",
             "link": "https://ledsone.fr/collections/applique-murale",
             "is_large": true
           }
@@ -299,7 +299,7 @@
           "type": "category",
           "settings": {
             "image": "shopify://shop_images/lampes-suspendues.webp",
-            "title": "Lampes-suspendues",
+            "title": "Lampes suspendues",
             "link": "https://ledsone.fr/collections/lampes-suspendues",
             "is_large": false
           }
@@ -308,7 +308,7 @@
           "type": "category",
           "settings": {
             "image": "shopify://shop_images/lampe-corbeau-noir-resine.webp",
-            "title": "Eclairage-de-table",
+            "title": "Éclairage de table",
             "link": "https://ledsone.fr/collections/eclairage-de-table",
             "is_large": false
           }
@@ -326,7 +326,7 @@
           "type": "category",
           "settings": {
             "image": "shopify://shop_images/What_are_Power_Drivers.webp",
-            "title": "Transformateur-led",
+            "title": "Transformateurs LED",
             "link": "https://ledsone.fr/collections/ip20-transformateurs-led",
             "is_large": false
           }
