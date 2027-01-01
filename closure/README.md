@@ -7030,3 +7030,20 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None (headless test browser was rate-limited 429 for ~10 min; re-tested) |
 | Next step | Step 2 English → French list for Piranav approval |
 | Status | PASS |
+
+### LEDSFR-SEO-2027-01-01-021 — LED Sone FR schema + AI-search readiness audit (home / collection / product)
+| Field | Value |
+|---|---|
+| Task | Read-only audit of structured data + AI-search readiness, fix plan |
+| Asset | `reports/ledsone-fr/ledsone-fr-schema-ai-search-audit-2027-01-01.md`; prompt `prompts/seo/shopify-schema-ai-search-readiness-audit.md` |
+| Evidence | `evidence/piranav/ledsone-fr-schema-2027-01-01.md` + folder (JSON-LD dump, robots.txt) |
+| Validation | `validation/piranav/ledsone-fr-schema-2027-01-01.md` (7/7 PASS) |
+| GitHub commit | e4684f0 (prompt) + AIOS commit (not pushed) |
+| Queryability | YES |
+| PROMPT_REGISTER | New row added |
+| Reports | Created (above) |
+| Source-map | N/A — live site + existing theme copy, no new data source |
+| Capability / Docs / Handover / Duplicate-risk | N/A — audit only; new prompt is deeper than UK tech-audit prompt (cross-referenced, not a duplicate) |
+| Blockers | None |
+| Next step | Piranav to approve fix plan items (1–2 critical: availability "farce", Product @id) |
+| Status | PASS |
