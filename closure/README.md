@@ -6957,3 +6957,18 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Piranav: image says CONSTANT VOLTAGE vs card "Constant current" — keep or change title/link?; IP67/IP45 links; "lumiere-araignée" text |
 | Status | PASS |
+
+### LEDSFR-PDP-2027-01-01-016 — LED Sone FR product page design (Step 1, design only)
+| Field | Value |
+|---|---|
+| Task | Product page UI/UX to match homepage style, no buy-logic change |
+| Asset | `shopify_projects/ledsone-fr-theme/assets/custom-inner-demo.css`; prompt `prompts/shopify/homingmbh-homepage-umino-redesign.md` step 9 |
+| Evidence | `evidence/piranav/ledsone-fr-pdp-2027-01-01.md` + folder |
+| Validation | `validation/piranav/ledsone-fr-pdp-2027-01-01.md` (10/10 PASS) |
+| GitHub commit | 60dae30 + AIOS commit (not pushed) |
+| Queryability | YES |
+| PROMPT_REGISTER | Existing row covers the extended prompt (step 9) |
+| Capability / Docs / Handover / Reports / Duplicate-risk / Source-map | N/A |
+| Blockers | None |
+| Next step | Step 2 text fixes (tab names, English → French) — needs Piranav yes |
+| Status | PASS |

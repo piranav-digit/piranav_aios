@@ -1,0 +1,37 @@
+# LED Sone FR — product page design (Step 1, design only) — 2027-01-01
+
+Piranav: "ok now let's move to product page" → asked "it will impact customer buy process..?" → answered no (style only, product pages only, express-pay area kept, buy flow tested) → "ok".
+Test product: /products/plafonnier-semi-encastre-style-ancien (~1653).
+
+## Before (screenshots `ledsone-fr-pdp-2027-01-01/before-*.png`)
+Navy variant buttons vs bright-blue cart button; navy bar "Plus de moyens de paiement"; "Meilleures Offres" box with cyan square border running under chat bubble; heavy green discount box; description 1,300px lines; spec table half width (theme `display:block`); FAQ plain ▶ boxes; oversized compare heading.
+
+## Change — `assets/custom-inner-demo.css`, block "LEDSone FR product page: design only …", all rules scoped `.template-product`
+- Gallery main photo: 14px white card; thumbnails rounded, active = dark border.
+- Title 28px (22px phones); price padding tightened.
+- Variant pills white, selected black (replaces navy).
+- Discount banner `.pl-banner-slide` (app snippet `pk-discount-banner`): light green card, 12px radius. Restyled only.
+- Offers widget `.promo-trigger/.promo-panel`: white 12px card, black COPY pills. Restyled only.
+- `.shopify-payment-button__more-options`: plain grey underlined link. Express checkout area (`shopify-accelerated-checkout`, 74px) NOT touched.
+- Delivery/returns: light info card.
+- Tabs: grey pills, active black.
+- Description max-width 980px centred, 15px / 1.75.
+- Spec table: `display:table`, full width, rounded card, grey label column.
+- FAQ: white card accordions with +/− circle.
+- Compare heading 28px (22px phones).
+Commit 60dae30 (includes prompt step 9), pushed `--only assets/custom-inner-demo.css` after fresh pull.
+
+## Buy-flow test on live (real mouse clicks, no injected CSS) — 1366 and 390
+| Step | Result |
+|---|---|
+| Colour Rouge | selected, URL variant 41287671906379 |
+| Bulb Oui | price €18,19 → €21,69 |
+| Quantity + | 2 |
+| Express payment area | present (74px, block); PayPal button visible on phone |
+| Ajouter au panier | cart 0 → 2: "2x Rouge / Oui = 43.38 EUR"; cart drawer opened (`buytest-390.png`) |
+| Test cart emptied | 0 |
+| Sticky add-to-cart (390) | `.bls__sticky-addcart` display block |
+| Horizontal scroll 390 | none (scrollWidth 390) |
+
+## Not in this step (needs Piranav yes)
+Tab names "Descriptionre / Shipping & Returnsre / Avis Des Clients Re"; English strings (viewing counter, FAQ/spec headings, compare texts, "People Also Bought").
