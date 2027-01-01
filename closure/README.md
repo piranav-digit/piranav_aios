@@ -7103,3 +7103,18 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Piranav decisions (article height, blog name, empty blogs, social URLs, shipping cost) |
 | Status | PASS |
+
+### LEDSFR-MENU-2027-01-01-026 — LED Sone FR main menu dropdowns + phone menu, glass style
+| Field | Value |
+|---|---|
+| Task | Audit main menu UI, preview solid + glass via test-browser screenshots, publish glass; repair broken CSS selectors found on the way |
+| Asset | `shopify_projects/ledsone-fr-theme/assets/custom-inner-demo.css` |
+| Evidence | `evidence/piranav/ledsone-fr-menu-2027-01-01.md` + folder (before / preview / glass / live) |
+| Validation | `validation/piranav/ledsone-fr-menu-2027-01-01.md` 13/13 PASS |
+| GitHub commit | 562b0c7, 89c186b, 18ed2ae + AIOS commit (not pushed) |
+| Queryability | YES |
+| Prompt | `prompts/shopify/homingmbh-homepage-umino-redesign.md` step 10 + PROMPT_REGISTER updated |
+| Capability / Docs / Handover / Duplicate-risk / Source-map / Reports | N/A — CSS extends existing file and prompt, no new source or handover |
+| Blockers | None |
+| Next step | Optional Step 2 menu content in Shopify admin (repeated levels, naming, currency flags) — needs Piranav yes |
+| Status | PASS |
