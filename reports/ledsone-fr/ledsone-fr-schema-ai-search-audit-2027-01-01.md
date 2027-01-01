@@ -69,3 +69,19 @@ Method: server HTML (curl) + rendered DOM (headless Chrome) for app-injected JSO
 | 11 | English → French strings | text | Step 2 list | — |
 
 Test after each fix: Google Rich Results Test + Schema Markup Validator on the 3 URLs; buy test on product page.
+
+## 4. Collection page deep check (follow-up, 2 collections: lampes-suspendues, ip67-transformateur-led)
+| Check | lampes-suspendues | ip67-transformateur-led | Status |
+|---|---|---|---|
+| Schema blocks | Organization, FAQPage (6 Q) | Organization, FAQPage (3 Q) | — |
+| FAQ schema matches visible FAQ | 6/6 | 3/3 | ✅ |
+| BreadcrumbList (visible "Maison / …" exists) | missing | missing | ❌ |
+| CollectionPage + ItemList (15 products on page 1) | missing | missing | ❌ (recommended) |
+| H1 unique, French | "Lampes suspendues" | "IP67 Transformateur LED" | ✅ |
+| Title | "… \| Ledsone – LED Sone FR" (brand twice) | OK | 🟡 |
+| robots meta | index, follow | index, follow | ✅ |
+| Canonical page 2 | self (`?page=2`) | — | ✅ correct |
+| Canonical filtered URL | → base collection | — | ✅ |
+| Intro / SEO text | ~3,780 words | — | ✅ strong for AI |
+| Product links in grid | `/collections/<c>/products/<p>` (Shopify "within collection" URLs; product canonical = `/products/<p>`) | same | 🟡 low — cleaner to link `/products/<p>` |
+| Organization (site-wide) | weak (no logo, empty sameAs) | same | 🟠 (plan item 5) |
