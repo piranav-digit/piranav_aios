@@ -190,6 +190,37 @@
                 {%- endif -%}
               </div>
             {%- endif -%}
+            {%- comment -%} CollectionPage + ItemList schema (LED Sone FR 2027-01-01) — products on the current page {%- endcomment -%}
+            {%- if collection.products.size > 0 -%}
+              <script type="application/ld+json">
+                {
+                  "@context": "https://schema.org",
+                  "@type": "CollectionPage",
+                  "@id": {{ request.origin | append: collection.url | append: '#collection' | json }},
+                  "name": {{ collection.title | json }},
+                  "url": {{ request.origin | append: collection.url | json }},
+                  {%- if collection.description != blank -%}
+                  "description": {{ collection.description | strip_html | strip_newlines | truncate: 300 | json }},
+                  {%- endif -%}
+                  "inLanguage": {{ request.locale.iso_code | json }},
+                  "isPartOf": { "@type": "WebSite", "name": {{ shop.name | json }}, "url": {{ request.origin | append: '/' | json }} },
+                  "mainEntity": {
+                    "@type": "ItemList",
+                    "numberOfItems": {{ collection.products.size }},
+                    "itemListElement": [
+                      {%- for product in collection.products -%}
+                      {
+                        "@type": "ListItem",
+                        "position": {{ paginate.current_offset | plus: forloop.index }},
+                        "url": {{ request.origin | append: product.url | json }},
+                        "name": {{ product.title | json }}
+                      }{% unless forloop.last %},{% endunless %}
+                      {%- endfor -%}
+                    ]
+                  }
+                }
+              </script>
+            {%- endif -%}
           {%- endpaginate -%}
         </div>
       </div>
