@@ -9,3 +9,7 @@
 | 5 | robots / llms.txt / sitemap checked | PASS |
 | 6 | Barcode data checked in Admin (read-only) | PASS |
 | 7 | No changes made (read-only) | PASS |
+| 8 | Fix 1+2: diff only schema lines; commit 1c349e7 before push | PASS |
+| 9 | Live: 0 JSON errors, InStock 18/18 + 4/4 (2 products), no "farce" | PASS |
+| 10 | Theme Product + Judge.me Product same @id; page unchanged; buy flow OK | PASS |
+| 11 | Google Rich Results Test | OPEN — to be run in browser by Piranav |

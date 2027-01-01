@@ -15,3 +15,16 @@ Key proofs:
 - HTML sizes: home 1,638,267 B, collection 1,658,080 B, product 1,616,085 B.
 - /llms.txt 200 (76 lines, Shopify agent guide/UCP); /llms-full.txt 200; sitemap includes sitemap_agentic_discovery.xml → /agents.md.
 Read-only: no theme, admin or data change.
+
+## Fix 1 + 2 applied (Piranav: "ok but before it not break my current theme right ..!" → safety explained → done)
+- `sections/main-product.liquid` + `sections/main-product-layout-2.liquid`, inside the JSON-LD block only:
+  - availability `http://schema.org/{{ 'products.product.instock' | t }}…` → `https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}` (no translation dependency).
+  - added `"@id": {{ request.origin | append: product.url | append: '#product' | json }}` (same @id Judge.me uses).
+  - diff = exactly these lines (2 × 2). `locales/fr.json` NOT touched (visible label fix = plan item 6).
+- Commit 1c349e7, pushed `--only` both files after fresh pull.
+Verified live:
+- Product ~1653 (server HTML): 0 JSON errors; @id `…/plafonnier-semi-encastre-style-ancien#product`; availability `{'https://schema.org/InStock': 18}`; "farce" left = 0.
+- Product 2 (`malleable-cast-thread-iron-pipe-conduit-lighting-pipe-fitting`): @id set, `{'https://schema.org/InStock': 4}`.
+- Rendered DOM: 2 Product blocks (theme + Judge.me) share the same @id → one entity with offers + aggregateRating 4.73.
+- Page unchanged (`after-fix-1366.png`); buy test: Rouge/Oui €21,69, qty 2, cart 2x 43.38 EUR, cleared.
+- Google Rich Results Test not run from here (browser tool of Google) — Piranav to run: https://search.google.com/test/rich-results?url=https%3A%2F%2Fledsone.fr%2Fproducts%2Fplafonnier-semi-encastre-style-ancien

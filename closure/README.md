@@ -7047,3 +7047,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Piranav to approve fix plan items (1–2 critical: availability "farce", Product @id) |
 | Status | PASS |
+
+### LEDSFR-SEO-2027-01-01-022 — LED Sone FR product schema critical fixes (availability "farce", Product @id)
+| Field | Value |
+|---|---|
+| Task | Fix plan items 1–2 from schema audit |
+| Asset | `shopify_projects/ledsone-fr-theme/sections/main-product.liquid`, `sections/main-product-layout-2.liquid` (JSON-LD only) |
+| Evidence | `evidence/piranav/ledsone-fr-schema-2027-01-01.md` (Fix 1 + 2) |
+| Validation | `validation/piranav/ledsone-fr-schema-2027-01-01.md` #8–10 PASS, #11 OPEN |
+| GitHub commit | 1c349e7 + AIOS commit (not pushed) |
+| Queryability | YES |
+| Prompt / Capability / Docs / Handover / Duplicate-risk / Source-map | N/A — covered by audit prompt |
+| Blockers | Rich Results Test needs browser |
+| Next step | Piranav: run Rich Results Test; approve items 3–6 (needs social URLs + shipping cost) |
+| Status | PASS |
