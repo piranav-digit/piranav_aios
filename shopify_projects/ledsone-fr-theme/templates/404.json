@@ -27,11 +27,103 @@
       "settings": {
         "container": "container",
         "custom_width": "440",
-        "heading": "Oops...That link is broken.",
-        "sub_heading": "Sorry for the inconvenience. Go to our homepage or check out our latest collections.",
-        "label": "Back to homepage",
-        "link": ""
-      }
+        "heading": "Oups ! Cette ampoule a grillé.",
+        "sub_heading": "La page que vous cherchez n'existe plus ou a été déplacée. Pas d'inquiétude : retrouvez votre luminaire en un clic.",
+        "label": "Retour à l'accueil",
+        "link": "",
+        "hint": "Touchez l'ampoule pour la rallumer",
+        "eyebrow": "Erreur 404",
+        "show_search": true,
+        "search_placeholder": "Rechercher une suspension, une ampoule, un câble…",
+        "search_button": "Rechercher",
+        "label_2": "Voir les nouveautés",
+        "link_2": "shopify://collections/nouveautes-derniers-produits-arrives",
+        "cat_heading": "Parcourir nos catégories",
+        "cat_link_label": "Tout voir",
+        "cat_link": "shopify://collections/all",
+        "count_label": "produits",
+        "products_collection": "lampes-suspendues",
+        "products_heading": "Les plus vendus",
+        "products_link_label": "Voir plus",
+        "products_limit": 4,
+        "show_help": true,
+        "help_title": "Besoin d'aide ?",
+        "help_phone": "02477220687",
+        "help_email": "info@ledsone.fr",
+        "delivery_title": "Livraison rapide",
+        "delivery_text": "Suivi de commande inclus",
+        "returns_title": "Retours faciles",
+        "returns_text": "Consultez nos conditions",
+        "returns_link": "shopify://policies/refund-policy"
+      },
+      "blocks": {
+        "cat_1": {
+          "type": "category",
+          "settings": {
+            "collection": "lampes-suspendues",
+            "label": ""
+          }
+        },
+        "cat_2": {
+          "type": "category",
+          "settings": {
+            "collection": "applique-murale",
+            "label": "Appliques murales"
+          }
+        },
+        "cat_3": {
+          "type": "category",
+          "settings": {
+            "collection": "plafonniers",
+            "label": ""
+          }
+        },
+        "cat_4": {
+          "type": "category",
+          "settings": {
+            "collection": "lumiere-daraignee",
+            "label": ""
+          }
+        },
+        "cat_5": {
+          "type": "category",
+          "settings": {
+            "collection": "abat-jour",
+            "label": ""
+          }
+        },
+        "cat_6": {
+          "type": "category",
+          "settings": {
+            "collection": "ampoule-led",
+            "label": "Ampoules LED"
+          }
+        },
+        "cat_7": {
+          "type": "category",
+          "settings": {
+            "collection": "transformateurs-led",
+            "label": ""
+          }
+        },
+        "cat_8": {
+          "type": "category",
+          "settings": {
+            "collection": "cable-torsade-a-2-conducteurs",
+            "label": "Câbles textiles"
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "cat_3",
+        "cat_4",
+        "cat_5",
+        "cat_6",
+        "cat_7",
+        "cat_8"
+      ]
     }
   },
   "order": [
