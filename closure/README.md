@@ -6972,3 +6972,18 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Step 2 text fixes (tab names, English → French) — needs Piranav yes |
 | Status | PASS |
+
+### LEDSFR-PDP-2027-01-01-017 — LED Sone FR blurry product photos
+| Field | Value |
+|---|---|
+| Task | Find why product gallery photos blur; fix theme cause |
+| Asset | `shopify_projects/ledsone-fr-theme/snippets/product-thumbnail.liquid` (gallery `sizes`) |
+| Evidence | `evidence/piranav/ledsone-fr-pdp-2027-01-01.md` (Follow-up) |
+| Validation | `validation/piranav/ledsone-fr-pdp-2027-01-01.md` #11–12 PASS |
+| GitHub commit | 307c2c8 + AIOS commit (not pushed) |
+| Queryability | YES |
+| Prompt / Capability / Docs / Reports / Duplicate-risk / Source-map | N/A — one-line theme bug fix, covered by prompt step 9 |
+| Handover | Content team: photos are 800px (some 466px) — re-upload 1,200–1,600px, converter must not downsize |
+| Blockers | Photo resolution is content, not theme |
+| Next step | Step 2 text fixes (tab "re", English → French) — needs Piranav yes |
+| Status | PASS |

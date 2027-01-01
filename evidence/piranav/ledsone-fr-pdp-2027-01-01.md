@@ -35,3 +35,11 @@ Commit 60dae30 (includes prompt step 9), pushed `--only assets/custom-inner-demo
 
 ## Not in this step (needs Piranav yes)
 Tab names "Descriptionre / Shipping & Returnsre / Avis Des Clients Re"; English strings (viewing counter, FAQ/spec headings, compare texts, "People Also Bought").
+
+## Follow-up — blurry product photos (Piranav: "why product images are bluring..?" → fix OK)
+Causes found:
+1. Theme code `snippets/product-thumbnail.liquid` lines 98 + 151: gallery `<img sizes>` said quarter-page (~282px) while the photo shows ~551px desktop / full width phones → browser loaded 493–600px files for slides 2+ (upgraded only after the slide became active → blur while swiping).
+2. Source photos small: product ~1653 has 12 photos — 10 × 800×800, 1 × 466×466, 1 × 2000, 1 × 1500 (Admin `productByIdentifier`). Retina/phones need ~1,100px. `_AC_SL1254__conv.webp` names suggest the WebP converter shrank 1,254px originals to 800px.
+Fix (1): gallery images only (`gallery: true`) now `sizes="(min-width: 1500px) 700px, (min-width: 990px) 50vw, 100vw"`; thumbnails keep old value. Commit 307c2c8, pushed `--only snippets/product-thumbnail.liquid` after fresh pull.
+Verified live, all 5 first slides: 1366@1x → 713px files (was 493); 1366@2x, 390@2x, 390@3x → full original (was 600). Buy test 390: Rouge/Oui €21,69, qty 2, cart "2x Rouge / Oui = 43.38 EUR", test cart emptied.
+Open (content team): re-upload photos at 1,200–1,600px; converter must not downsize to 800px.

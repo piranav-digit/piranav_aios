@@ -12,3 +12,5 @@
 | 8 | Express payment area untouched (74px) | PASS |
 | 9 | Sticky ATC on phone; no horizontal scroll | PASS |
 | 10 | Spec table full width (tbody 978px) | PASS |
+| 11 | Photo blur: sizes fixed on gallery only (2 lines); commit 307c2c8 before push; live slides load 713px@1x / original@2x-3x (was 493/600) | PASS |
+| 12 | Buy flow retest after photo fix (390): cart 2x 43.38 EUR, cleared | PASS |
