@@ -6873,3 +6873,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Trust icons (icon-box), bento, testimonials, banner-with-text, blog |
 | Status | PASS |
+
+### LEDSFR-HOME-2027-01-01-010 — LED Sone FR homepage trust icons
+| Field | Value |
+|---|---|
+| Task | Trust icons as white cards (desktop + mobile); fix "Livrairson" typo; title for middle item |
+| Asset | `shopify_projects/ledsone-fr-theme/assets/custom-inner-demo.css`, `templates/index.json` |
+| Evidence | `evidence/piranav/ledsone-fr-trust-icons-2027-01-01.md` + `evidence/piranav/ledsone-fr-trust-2027-01-01/` |
+| Validation | `validation/piranav/ledsone-fr-trust-icons-2027-01-01.md` (5/5 PASS) |
+| GitHub commit | 3d21b14 + AIOS commit (not pushed) |
+| Queryability | YES |
+| Capability / Docs / Handover / Reports / Duplicate-risk / Source-map / Prompt | N/A — prompt steps reused |
+| Blockers | None |
+| Next step | Bento grid, testimonials, banner-with-text, blog |
+| Status | PASS |
