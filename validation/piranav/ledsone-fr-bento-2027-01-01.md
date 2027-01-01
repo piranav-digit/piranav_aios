@@ -9,3 +9,4 @@
 | 5 | Link covers whole card (420×320 of 422×322) | PASS |
 | 6 | No horizontal scroll | PASS |
 | 7 | Collection handles for missing links looked up in Admin (not guessed) | PASS |
+| 8 | Image change: file found in Admin; only 1 setting changed (JSON compare); commit d876ad2 before push; live shows new image 1366 + 390 | PASS |

@@ -22,3 +22,9 @@ Screenshots: `test-1366.png`, `test-390.png`, `live-1366.png`, `live-390.png`.
 
 ## Open (content — needs yes)
 Admin lookup (jedsz8-km): `ip67-transformateur-led` (IP67 Transformateur LED, 19 products), `ip45transformateur-led` (IP45 Transformateur LED, 2 products) → set as links of the 2 unlinked cards.
+
+## Follow-up — card image change (Piranav: "at bento grid the 24W_LED_Driver_30-40V_DC_Power_Supplies change this to Konstantspannungs-LED-Treiber_100W_1")
+- File looked up in Admin (jedsz8-km, not guessed): `Konstantspannungs-LED-Treiber_100W_1.webp`, MediaImage 46632306245707, 800×800, READY.
+- `templates/index.json`: block `feature_card_Jyhkyd` ("Constant current transformer") image `24W_LED_Driver_30-40V_DC_Power_Supplies.webp` → `Konstantspannungs-LED-Treiber_100W_1.webp`. JSON compare: only this one setting changed.
+- Commit d876ad2, pushed `--only templates/index.json` (fresh pull first). Live 1366 + 390: card 2 shows the new image. Screenshots `live-newimg-1366.png`, `live-newimg-390.png`.
+- Flag for Piranav: the new photo's box reads "CONSTANT VOLTAGE" (12V 100W), the card title is "Constant current transformer" and links to `transformateur-de-courant-constant` — image and title/link describe different product types.

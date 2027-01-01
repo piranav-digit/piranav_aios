@@ -6943,3 +6943,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Open: bento IP67/IP45 links (yes/no), banner text "lumiere-araignée"; push when instructed |
 | Status | PASS |
+
+### LEDSFR-HOME-2027-01-01-015 — LED Sone FR bento card image change
+| Field | Value |
+|---|---|
+| Task | Bento "Constant current transformer" card image → Konstantspannungs-LED-Treiber_100W_1.webp |
+| Asset | `shopify_projects/ledsone-fr-theme/templates/index.json` |
+| Evidence | `evidence/piranav/ledsone-fr-bento-2027-01-01.md` (Follow-up) |
+| Validation | `validation/piranav/ledsone-fr-bento-2027-01-01.md` (#8 PASS) |
+| GitHub commit | d876ad2 + AIOS commit (not pushed) |
+| Queryability | YES |
+| Capability / Docs / Handover / Reports / Duplicate-risk / Source-map / Prompt | N/A — content change on request |
+| Blockers | None |
+| Next step | Piranav: image says CONSTANT VOLTAGE vs card "Constant current" — keep or change title/link?; IP67/IP45 links; "lumiere-araignée" text |
+| Status | PASS |
