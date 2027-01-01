@@ -26,3 +26,16 @@ Screenshots: `test-*.png`, `live-top-1366.png`, `live-390.png`.
 
 ## Suggested (not done — content, needs yes)
 Category grid labels are typed with hyphens: "Applique-murale", "Lampes-suspendues", "Eclairage-de-table", "Transformateur-led" → "Applique murale", "Lampes suspendues", "Éclairage de table", "Transformateurs LED" (4 block titles in `templates/index.json`).
+
+## Follow-up — one grey for all sections + labels fixed (Piranav: "not need rhythm, I need professional website look, I just need grey for all bg, and change grid label also")
+- Alternating white/grey replaced by ONE light grey `#f4f6f9` on `main#MainContent` and every homepage section (inner section backgrounds cleared; product cards, banner-with-text card stay white). Even section padding kept (40px / 28px phones). The previous block was replaced in place (no duplicate rules).
+- Category grid labels (templates/index.json, 4 block titles only; all other sections verified identical by JSON compare): Applique-murale → Applique murale · Lampes-suspendues → Lampes suspendues · Eclairage-de-table → Éclairage de table · Transformateur-led → Transformateurs LED.
+- Commit 30fea70, pushed `--only assets/custom-inner-demo.css --only templates/index.json` (fresh pull of both first, no live changes).
+
+| Live check | Result |
+|---|---|
+| 1366 / 390: every section background | one value: rgb(244,246,249) |
+| Labels 1366 / 390 | new text shown |
+| Collection page main background | unchanged (transparent → white) |
+| Horizontal scroll | none |
+Screenshots: `grey-test-a/b/c-1366.png`, `grey-live-1366.png`, `grey-live-390.png`.

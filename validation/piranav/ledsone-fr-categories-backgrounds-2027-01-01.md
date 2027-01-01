@@ -9,3 +9,12 @@
 | 5 | Live pattern W/G alternating at 1366, 390, 1920 | PASS |
 | 6 | Category grid aligned with other sections at all 3 widths | PASS |
 | 7 | No horizontal scroll; collection pages unaffected | PASS |
+
+## Follow-up (all grey + labels)
+| # | Check | Result |
+|---|---|---|
+| 8 | Full-page test 1366: no wide white areas left | PASS |
+| 9 | index.json: only 4 titles changed (JSON compare of all other sections) | PASS |
+| 10 | Commit 30fea70 before push; push success | PASS |
+| 11 | Live: single grey background at 1366 + 390; labels correct | PASS |
+| 12 | Collection page background unaffected | PASS |

@@ -6859,3 +6859,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Piranav yes/no: fix 4 hyphenated category grid labels; then trust icons (icon-box), bento, testimonials, banner-with-text, blog |
 | Status | PASS |
+
+### LEDSFR-HOME-2027-01-01-009 — LED Sone FR homepage all-grey background + category grid labels
+| Field | Value |
+|---|---|
+| Task | One light-grey background for all homepage sections (no alternating); fix 4 hyphenated category grid labels |
+| Asset | `shopify_projects/ledsone-fr-theme/assets/custom-inner-demo.css`, `templates/index.json` |
+| Evidence | `evidence/piranav/ledsone-fr-categories-backgrounds-2027-01-01.md` (Follow-up) |
+| Validation | `validation/piranav/ledsone-fr-categories-backgrounds-2027-01-01.md` (12/12 PASS) |
+| GitHub commit | 30fea70 + AIOS commit (not pushed) |
+| Queryability | YES |
+| Capability / Docs / Handover / Reports / Duplicate-risk / Source-map | N/A |
+| Blockers | None |
+| Next step | Trust icons (icon-box), bento, testimonials, banner-with-text, blog |
+| Status | PASS |
