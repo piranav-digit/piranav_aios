@@ -43,3 +43,9 @@ Causes found:
 Fix (1): gallery images only (`gallery: true`) now `sizes="(min-width: 1500px) 700px, (min-width: 990px) 50vw, 100vw"`; thumbnails keep old value. Commit 307c2c8, pushed `--only snippets/product-thumbnail.liquid` after fresh pull.
 Verified live, all 5 first slides: 1366@1x → 713px files (was 493); 1366@2x, 390@2x, 390@3x → full original (was 600). Buy test 390: Rouge/Oui €21,69, qty 2, cart "2x Rouge / Oui = 43.38 EUR", test cart emptied.
 Open (content team): re-upload photos at 1,200–1,600px; converter must not downsize to 800px.
+
+## Follow-up 2 — photo still blurry, clear on hover (Piranav: "no still this show blur and when cuser move above it show clear image")
+Real cause: my own rule from commit 60dae30. Thumbnail fade `.bls__product-images [class*="thumb"] .swiper-slide{opacity:.75}` also matched the MAIN gallery (wrapper class `col_thumb` / `bls__product-thumbnails-left`) → big photo at 75% opacity (washed out / soft), my `:hover{opacity:1}` made it clear on hover.
+Fix: selectors now `.swiper-thumbs .swiper-slide` (only the real thumbnail strips, desktop + mobile). Commit 307f75d, pushed `--only assets/custom-inner-demo.css` after fresh pull.
+Verified live 1366 + 390: main slide opacity 1; thumbnails 1 (active) / 0.75 (others). Screenshots `photofix-1366.png`, `photofix-390.png`.
+Lesson: never use `[class*="thumb"]` in Umino — `col_thumb` wraps the main gallery.

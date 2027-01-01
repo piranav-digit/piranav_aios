@@ -6987,3 +6987,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | Photo resolution is content, not theme |
 | Next step | Step 2 text fixes (tab "re", English → French) — needs Piranav yes |
 | Status | PASS |
+
+### LEDSFR-PDP-2027-01-01-018 — LED Sone FR main product photo washed out (clear only on hover)
+| Field | Value |
+|---|---|
+| Task | Fix my thumbnail-fade selector that also faded the main gallery photo to 75% |
+| Asset | `shopify_projects/ledsone-fr-theme/assets/custom-inner-demo.css` (product page block) |
+| Evidence | `evidence/piranav/ledsone-fr-pdp-2027-01-01.md` (Follow-up 2) |
+| Validation | `validation/piranav/ledsone-fr-pdp-2027-01-01.md` #13 PASS |
+| GitHub commit | 307f75d + AIOS commit (not pushed) |
+| Queryability | YES |
+| Prompt / Capability / Docs / Handover / Reports / Duplicate-risk / Source-map | N/A — bug fix of own change |
+| Blockers | None |
+| Next step | Step 2 text fixes — needs Piranav yes |
+| Status | PASS |
