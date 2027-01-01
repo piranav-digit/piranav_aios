@@ -6929,3 +6929,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Homepage sections all done; open: bento IP67/IP45 links (yes/no), banner text "lumiere-araignée"; push when instructed |
 | Status | PASS |
+
+### LEDSFR-HOME-2027-01-01-014 — LED Sone FR homepage unwanted space between sections
+| Field | Value |
+|---|---|
+| Task | Find and fix uneven/extra space between homepage sections; cut heading found during fix |
+| Asset | `shopify_projects/ledsone-fr-theme/assets/custom-inner-demo.css` (one spacing block; old padding rules removed) |
+| Evidence | `evidence/piranav/ledsone-fr-spacing-2027-01-01.md` + `evidence/piranav/ledsone-fr-spacing-2027-01-01/` |
+| Validation | `validation/piranav/ledsone-fr-spacing-2027-01-01.md` (7/7 PASS) |
+| GitHub commit | 286cb37, 69ee722 + AIOS commit (not pushed) |
+| Queryability | YES |
+| Capability / Docs / Handover / Reports / Duplicate-risk / Source-map | N/A |
+| Blockers | None |
+| Next step | Open: bento IP67/IP45 links (yes/no), banner text "lumiere-araignée"; push when instructed |
+| Status | PASS |
