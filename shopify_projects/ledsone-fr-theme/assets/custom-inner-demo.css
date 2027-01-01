@@ -400,13 +400,6 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 /* whole homepage on one light grey (Piranav: grey for all backgrounds, no white/grey alternating); white cards stand out on it */
 .template-index main#MainContent,.template-index main#MainContent>.shopify-section{background:var(--fr-band)!important}
 .template-index main#MainContent>.shopify-section :is(.bls__section,.category-grid-section,.bento-grid-section,.color-default-color-scheme,.gradient):not(.bls__product-item):not([class*="card"]){background:transparent!important}
-/* even spacing between sections */
-.template-index .shopify-section:is([id*="__collection_list_"],[id*="__product_super_deal_"],[id*="__category_grid_"],[id$="__5727c44b-73b9-41f4-8157-2e2f82c0f9f8"],[id*="__testimonial_"],[id*="__icon_box_"]){padding-top:40px;padding-bottom:40px}
-.template-index .shopify-section[id*="__blog_posts_"]{padding-top:40px}
-@media (max-width:767px){
-.template-index .shopify-section:is([id*="__collection_list_"],[id*="__product_super_deal_"],[id*="__category_grid_"],[id$="__5727c44b-73b9-41f4-8157-2e2f82c0f9f8"],[id*="__testimonial_"],[id*="__icon_box_"]){padding-top:28px;padding-bottom:28px}
-.template-index .shopify-section[id*="__blog_posts_"]{padding-top:28px}
-}
 
 /* "Catégories populaires": round photos with white ring + soft shadow, hover lift + zoom, bolder names */
 .template-index [id*="__collection_list_"] .swiper{padding:8px 4px 4px;margin:-8px -4px -4px}
@@ -471,7 +464,6 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 /* === LEDSone FR homepage: bento grid ("Notre convertisseur de puissance") — uniform cards like product cards, 3x2 desktop / 2 columns phones, container width — 2027-01-01 === */
 .template-index main#MainContent [id*="__bento_grid_"] .bento-grid-section{padding:0!important}
 .template-index main#MainContent [id*="__bento_grid_"] .bento-wrapper{max-width:calc(var(--bls-container-fluid-width,1410px) + 60px);padding:0 30px}
-.template-index .shopify-section[id*="__bento_grid_"]{padding-top:40px;padding-bottom:40px}
 .template-index [id*="__bento_grid_"] .bento-section-header{margin-bottom:28px}
 .template-index [id*="__bento_grid_"] .bento-heading{font-size:28px!important;line-height:1.25}
 /* one size for every card */
@@ -487,7 +479,6 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 .template-index [id*="__bento_grid_"] .bento-card .bento-card__arrow{width:34px;height:34px;background:#fff!important;border:1px solid rgba(17,24,39,.12)!important;color:#111!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 .template-index [id*="__bento_grid_"] .bento-card:hover .bento-card__arrow,.template-index [id*="__bento_grid_"] .bento-card__link:hover .bento-card__arrow{background:#111!important;border-color:#111!important;color:#fff!important;transform:none}
 @media (max-width:767px){
-.template-index .shopify-section[id*="__bento_grid_"]{padding-top:28px;padding-bottom:28px}
 .template-index main#MainContent [id*="__bento_grid_"] .bento-wrapper{padding:0 15px}
 .template-index [id*="__bento_grid_"] .bento-section-header{margin-bottom:18px;padding:0}
 .template-index [id*="__bento_grid_"] .bento-heading{font-size:22px!important}
@@ -533,7 +524,6 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 
 /* === LEDSone FR homepage: banner with text ("Trouvez l'éclairage parfait") as one white card + blog ("Nos conseils produits") as article cards — desktop + mobile — 2027-01-01 === */
 /* banner with text: image + text inside ONE white card, text left-aligned */
-.template-index .shopify-section[id*="__banner_with_text_"]{padding-top:40px;padding-bottom:40px}
 .template-index [id*="__banner_with_text_"] .bls__banner-text--grid{--bs-gutter-x:0px!important;margin:0!important;padding:10px;background:#fff;border:1px solid rgba(17,24,39,.06);border-radius:14px;box-shadow:0 1px 2px rgba(17,24,39,.04);align-items:stretch!important}
 .template-index [id*="__banner_with_text_"] .bls__banner-text--grid>*{padding:0!important;margin:0!important}
 .template-index [id*="__banner_with_text_"] .bls__banner-text--des{margin-bottom:0!important}
@@ -565,7 +555,6 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 .template-index [id*="__blog_posts_"] .blog-posts-readmore:hover::after{margin-left:3px}
 .template-index [id*="__blog_posts_"] .swiper-arrow{width:40px;height:40px;border-radius:50%;background:#fff!important;border:1px solid rgba(17,24,39,.12);color:#111}
 @media (max-width:767px){
-.template-index .shopify-section[id*="__banner_with_text_"]{padding-top:28px;padding-bottom:28px}
 .template-index [id*="__banner_with_text_"] .bls__banner-text--grid{padding:8px;row-gap:0}
 .template-index [id*="__banner_with_text_"] .bls__banner-text--content-inner{padding:18px 8px 8px!important}
 .template-index [id*="__banner_with_text_"] .bls__banner-text--heading{font-size:21px!important;margin-bottom:10px!important}
@@ -573,4 +562,25 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 .template-index [id*="__blog_posts_"] .swiper-arrow{display:none!important}
 .template-index [id*="__blog_posts_"] .bls__blog-posts-item{padding:8px 8px 14px}
 .template-index [id*="__blog_posts_"] .bls__blog-posts-title{font-size:17px!important}
+}
+
+/* === LEDSone FR homepage: ONE spacing rule for all sections — equal gap between every section (56px desktop / 40px phones); theme's extra section spacing and empty divider lines removed — 2027-01-01 === */
+.template-index main#MainContent>.shopify-section{padding-top:28px!important;padding-bottom:28px!important;margin:0!important}
+.template-index main#MainContent>.shopify-section[id*="__responsive_banner_"]{padding-top:24px!important}
+.template-index main#MainContent>.shopify-section>:is(section,div).bls__section,.template-index main#MainContent>.shopify-section>section:is(.category-grid-section,.bento-grid-section){padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important}
+/* empty divider sections (thin grey lines + spacing) */
+.template-index main#MainContent>.shopify-section:has(>.bls__divider){display:none!important}
+/* carousels: only the room the card shadow needs */
+.template-index main#MainContent .swiper{padding-bottom:10px!important;margin-bottom:-10px!important}
+.template-index main#MainContent .swiper-pagination{position:relative!important;bottom:auto!important;margin-top:28px}
+/* headings: same space under every section title */
+.template-index main#MainContent>.shopify-section :is(.bls__section-header,.section-header,.bento-section-header){margin-bottom:24px!important}
+.template-index main#MainContent>.shopify-section :is(.bls__section-heading,.section-heading,.bento-heading){margin-bottom:0!important}
+@media (max-width:767px){
+.template-index main#MainContent>.shopify-section{padding-top:20px!important;padding-bottom:20px!important}
+.template-index main#MainContent>.shopify-section[id*="__responsive_banner_"]{padding-top:12px!important}
+.template-index main#MainContent>.shopify-section :is(.bls__section-header,.section-header,.bento-section-header){margin-bottom:16px!important}
+.template-index main#MainContent .swiper-pagination{margin-top:14px}
+/* Catégories populaires on phones: theme offsets its block by 10px — compensate so gaps stay 40px */
+.template-index main#MainContent>.shopify-section[id*="__collection_list_"]{padding-top:30px!important;padding-bottom:10px!important}
 }
