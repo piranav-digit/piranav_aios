@@ -6831,3 +6831,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Piranav review on live; push when instructed |
 | Status | PASS |
+
+### LEDSFR-HOME-2027-01-01-007 — LED Sone FR homepage section list + "Produits les mieux notés" cards
+| Field | Value |
+|---|---|
+| Task | List homepage sections; apply shared product card design to the "Produits les mieux notés" carousel |
+| Asset | `shopify_projects/ledsone-fr-theme/assets/custom-inner-demo.css` (shared product card block) |
+| Evidence | `evidence/piranav/ledsone-fr-toprated-carousel-2027-01-01.md` + `evidence/piranav/ledsone-fr-toprated-2027-01-01/` |
+| Validation | `validation/piranav/ledsone-fr-toprated-carousel-2027-01-01.md` (7/7 PASS) |
+| GitHub commit | 8e0baeb + AIOS commit (not pushed) |
+| Queryability | YES |
+| Capability / Docs / Handover / Reports / Duplicate-risk / Source-map / Prompt | N/A — prompt step 6 reused |
+| Blockers | None |
+| Next step | Catégories populaires + category grid tiles; icon-box trust bar + "Livrairson" typo; bento, testimonials, banner-with-text, blog |
+| Status | PASS |
