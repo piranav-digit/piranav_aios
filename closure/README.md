@@ -6789,3 +6789,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None. Noted: mobile chat bubble overlaps the right end of "Ajouter au panier" (pre-existing) |
 | Next step | Piranav choice: chat bubble position; more homepage steps; 7 match-ANY collections; filters |
 | Status | PASS |
+
+### LEDSFR-HOME-2027-01-01-004 — LED Sone FR homepage deal carousel UI/UX
+| Field | Value |
+|---|---|
+| Task | Proper card UI/UX (desktop + mobile) for the homepage product-super-deal carousel that had editor custom CSS |
+| Asset | `shopify_projects/ledsone-fr-theme/assets/custom-inner-demo.css` (deal carousel block); prompt `prompts/shopify/homingmbh-homepage-umino-redesign.md` (reuse step 6) |
+| Evidence | `evidence/piranav/ledsone-fr-deal-carousel-2027-01-01.md` + `evidence/piranav/ledsone-fr-deal-2027-01-01/` |
+| Validation | `validation/piranav/ledsone-fr-deal-carousel-2027-01-01.md` (7/7 PASS) |
+| GitHub commit | bbf89f6 + AIOS commit (not pushed) |
+| Queryability | YES |
+| Capability / Docs / Handover / Reports / Duplicate-risk / Source-map | N/A |
+| Blockers | None |
+| Next step | Piranav: heading "Tendances pour 2026" → 2027 and link text without colon (content, suggested); more homepage sections; 7 match-ANY collections; filters |
+| Status | PASS |

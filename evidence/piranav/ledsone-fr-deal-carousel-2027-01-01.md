@@ -1,0 +1,31 @@
+# LED Sone FR — homepage product deal carousel UI/UX — 2027-01-01
+
+Piranav: "at home page the product deal have custom css i need the proper ui/ux for it with mobile also".
+
+## Before
+- Section `product_super_deal_hE3Jzk` (type `product-super-deal`, heading "Tendances pour 2026", collection `nouveautes-derniers-produits-arrives`, 5 per row, autoplay, bullets). Section code = stock theme.
+- The custom look came from the section's **editor custom CSS** in `templates/index.json` → `custom_css`: `.bls__product-label{…background #012f6d}` and `.bls__product-item{background white; border-radius 12px; box-shadow 0 4px 15px rgba(0,0,0,.08)}`.
+- Problems: photo inset in a grey frame (20px inner padding), header row "Nouveautés" / "Découvrez nos derniers produits :" plain text at both ends, sale price not bold, titles uneven, on phones 3 large quick-action buttons stacked over the photo.
+Screenshots: `evidence/piranav/ledsone-fr-deal-2027-01-01/before-1366.png`, `before-390.png`.
+
+## Change
+`shopify_projects/ledsone-fr-theme/assets/custom-inner-demo.css` — block "LEDSone FR homepage: product deal carousel ("Tendances") — card UI/UX, desktop + mobile", scoped to `.template-index [id*="__product_super_deal_"]` (editor custom CSS left in place; label colour still comes from it):
+- Header: "Nouveautés" as a blue pill with dot; right link bold with underline-on-hover.
+- Cards: white, 1px #e8ecf3 border, radius 18 (16 mobile), soft shadow; photo full-bleed in rounded 14px box (padding 0); vendor small uppercase grey; title 600, 2-line clamp, equal height; price bold 17px (sale + regular), compare price small.
+- Hover (desktop only, `@media (hover:hover)`): lift 4px + glow in button colour, photo zoom 1.04.
+- Quick actions: frosted round buttons, blue on hover; phones: 32px, quick view hidden (heart + cart stay).
+- Bullets: active = blue pill.
+Commit bbf89f6, pushed `--only assets/custom-inner-demo.css --allow-live --nodelete` (success). Fresh pull before edit: no live changes.
+
+## Verified live
+| Check | Result |
+|---|---|
+| 1366 | card radius 18px, border #e8ecf3, image padding 0, quick view shown |
+| 390 | radius 16px, quick view hidden, no horizontal scroll (390) |
+| Hover (real mouse, first visible card) | transform translateY(-4px), blue glow shadow |
+| Collection page `/collections/plafonniers` | cards unchanged (scoped CSS) |
+Screenshots: `test-1366.png`, `test-390.png`, `live-1366.png`, `live-390.png`.
+
+## Open suggestions (not done, need Piranav)
+- Heading still says "Tendances pour 2026" → suggest "Tendances 2027".
+- Right link text "Découvrez nos derniers produits :" ends with a colon → suggest "Voir toutes les nouveautés →".
