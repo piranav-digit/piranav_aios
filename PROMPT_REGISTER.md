@@ -209,7 +209,7 @@ Single authoritative register of all reusable Claude/GPT prompt patterns used in
 | 2026-06-23 | `shopify-intent-layer-standalone-js` | implementation | PENDING | `closure/sessions/2026-06-23.md` | PENDING |
 | 2026-06-23 | `shopify-standalone-intent-advisor-widget` | implementation | PENDING | `closure/sessions/2026-06-23.md` | PENDING |
 | 2026-06-24 | `predictive-search-availability-filter-fix` | implementation | `prompts/implementation/shopify-predictive-search-field-fix.md` | `closure/sessions/2026-06-24.md` | ACTIVE |
-| 2026-06-24 | `ledsone-404-light-premium-2026` | implementation | PENDING | `closure/sessions/2026-06-24.md` | PENDING |
+| 2026-06-24 | `ledsone-404-light-premium-2026` | implementation | `prompts/shopify/ledsone-404-broken-bulb-page.md` (added 2027-01-01) | `closure/sessions/2026-06-24.md`; LED Sone FR 2027-01-01 | ACTIVE — UK built 2026-06-24; FR demo 2027-01-01 (awaiting approval) |
 | 2026-06-24 | `gmc-sales-channel-exclusion-fix` | implementation | PENDING | `closure/sessions/2026-06-24.md` | PENDING |
 | 2026-06-24 | `search-form-comment-block-recovery` | implementation | PENDING | `closure/sessions/2026-06-24.md` | PENDING |
 | 2026-06-24 | `shopify-product-id-audit` | discovery | PENDING | `closure/sessions/2026-06-24.md` | PENDING |

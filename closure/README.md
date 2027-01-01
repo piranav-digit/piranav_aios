@@ -7179,3 +7179,18 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | None |
 | Status | PASS |
+
+### LEDSFR-404-2027-01-01-031 — LED Sone FR 404 page: audit + broken-bulb demo
+| Field | Value |
+|---|---|
+| Task | Audit 404, plan + standalone demo HTML (broken bulb, search, categories, best-sellers) |
+| Asset | `evidence/piranav/ledsone-fr-404-2027-01-01/demo-404.html` |
+| Evidence | `evidence/piranav/ledsone-fr-404-2027-01-01.md` + screenshots |
+| Validation | Pending — after theme implementation |
+| GitHub commit | AIOS commit (not pushed) |
+| Queryability | YES |
+| Prompt | `prompts/shopify/ledsone-404-broken-bulb-page.md` + PROMPT_REGISTER row `ledsone-404-light-premium-2026` updated (extended, not duplicated) |
+| Capability / Docs / Handover / Duplicate-risk / Source-map / Reports | N/A — capability already logged 2026-06-24 |
+| Blockers | Awaiting Piranav approval of the demo |
+| Next step | Implement in `sections/page-404.liquid` + `snippets/icon-404.liquid` with editor settings |
+| Status | OPEN |
