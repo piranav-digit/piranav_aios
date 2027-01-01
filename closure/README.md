@@ -6845,3 +6845,17 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | Catégories populaires + category grid tiles; icon-box trust bar + "Livrairson" typo; bento, testimonials, banner-with-text, blog |
 | Status | PASS |
+
+### LEDSFR-HOME-2027-01-01-008 — LED Sone FR category sections + alternating section backgrounds
+| Field | Value |
+|---|---|
+| Task | White / light-grey alternating homepage backgrounds; Catégories populaires + category grid UI/UX (desktop + mobile) |
+| Asset | `shopify_projects/ledsone-fr-theme/assets/custom-inner-demo.css` (new block); prompt `prompts/shopify/homingmbh-homepage-umino-redesign.md` step 7 |
+| Evidence | `evidence/piranav/ledsone-fr-categories-backgrounds-2027-01-01.md` + `evidence/piranav/ledsone-fr-categories-2027-01-01/` |
+| Validation | `validation/piranav/ledsone-fr-categories-backgrounds-2027-01-01.md` (7/7 PASS) |
+| GitHub commit | 04b6e60 + AIOS commit (not pushed) |
+| Queryability | YES |
+| Capability / Docs / Handover / Reports / Duplicate-risk / Source-map | N/A |
+| Blockers | None |
+| Next step | Piranav yes/no: fix 4 hyphenated category grid labels; then trust icons (icon-box), bento, testimonials, banner-with-text, blog |
+| Status | PASS |
