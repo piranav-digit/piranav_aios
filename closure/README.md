@@ -7164,3 +7164,18 @@ The logs were checked for secrets before committing: none found.
 | Blockers | None |
 | Next step | SEO team edits article + meta description + excerpt |
 | Status | PASS |
+
+### LEDSFR-HOME-2027-01-01-030 — LED Sone FR homepage one content width (collection list + deal aligned to hero banner)
+| Field | Value |
+|---|---|
+| Task | Check collection list vs product deal width; unify all homepage section widths |
+| Asset | `shopify_projects/ledsone-fr-theme/assets/custom-inner-demo.css` |
+| Evidence | `evidence/piranav/ledsone-fr-width-2027-01-01.md` + folder |
+| Validation | `validation/piranav/ledsone-fr-width-2027-01-01.md` 7/7 PASS |
+| GitHub commit | f36aaa2 + AIOS commit (not pushed) |
+| Queryability | YES |
+| Prompt | `prompts/shopify/homingmbh-homepage-umino-redesign.md` step 13 + PROMPT_REGISTER updated |
+| Capability / Docs / Handover / Duplicate-risk / Source-map / Reports | N/A |
+| Blockers | None |
+| Next step | None |
+| Status | PASS |
