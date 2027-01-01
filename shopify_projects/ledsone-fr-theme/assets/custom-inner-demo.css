@@ -588,8 +588,8 @@ footer.footer .bls__footer-bottom{background:transparent!important}
 /* === LEDSone FR product page: design only (no buy logic touched) — gallery, buy box, discount + offers boxes, payment link, tabs, description, spec table, FAQ, compare heading; desktop + mobile — 2027-01-01 === */
 /* gallery: rounded white photo card, tidy thumbnails */
 .template-product .bls__product-images .product__media-list{border:1px solid rgba(17,24,39,.06);border-radius:14px;overflow:hidden;background:#fff}
-.template-product .bls__product-images [class*="thumb"] .swiper-slide{border-radius:10px;overflow:hidden;border:1px solid rgba(17,24,39,.08);opacity:.75;transition:opacity .2s,border-color .2s}
-.template-product .bls__product-images [class*="thumb"] .swiper-slide-thumb-active,.template-product .bls__product-images [class*="thumb"] .swiper-slide:hover{opacity:1;border-color:#111}
+.template-product .bls__product-images .swiper-thumbs .swiper-slide{border-radius:10px;overflow:hidden;border:1px solid rgba(17,24,39,.08);opacity:.75;transition:opacity .2s,border-color .2s}
+.template-product .bls__product-images .swiper-thumbs .swiper-slide-thumb-active,.template-product .bls__product-images .swiper-thumbs .swiper-slide:hover{opacity:1;border-color:#111}
 /* title + price */
 .template-product .product-title{font-size:28px!important;line-height:1.25;font-weight:700;letter-spacing:-.01em}
 .template-product .bls__template-main-product .bls__product-price{padding-top:12px!important;padding-bottom:12px!important}
